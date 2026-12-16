@@ -28,6 +28,10 @@ input{opacity:0;cursor:ew-resize;touch-action:pan-y}
 figure:focus-within{outline:3px solid #ae643c;outline-offset:2px}
 p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
 @media(max-width:640px){button,a{padding:0 11px;min-height:40px}nav{margin-top:15px}b{top:8px;left:8px;padding:4px 9px}b+b{right:8px}i:after{width:32px;font:18px/32px system-ui}figure{border-radius:8px}}
+details{margin:18px 0 8px;padding:14px 0;border-block:1px solid #d8d7c8}
+summary{font-weight:650;cursor:pointer;min-height:42px;line-height:42px}
+details img{position:static;display:block;width:min(100%,844px);height:auto;margin:14px auto;border-radius:12px;aspect-ratio:844/800}
+details small{display:block;margin-top:4px;letter-spacing:.09em}
 </style>
 <main>
 <header>
@@ -42,6 +46,11 @@ p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
 <p>Drag the divider to compare the same moment on the island. Choose Gulls or Crabs and open either island to watch them move. Tap the hammock or swing to give it a push.</p>
+<details id="motion">
+ <summary>Watch the island move</summary>
+ <small>Gulls and crabs · Grove and flag · Clothesline and hammock</small>
+ <div id="reel"></div>
+</details>
 <footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
 </main>
 <script>
@@ -76,7 +85,16 @@ for(const [key,title] of Object.entries(views)){
   if(location.protocol!=='file:')history.replaceState(null,'','#'+key)
  }
 }
+const motion=document.getElementById('motion');
+motion.ontoggle=()=>{
+ const reel=document.getElementById('reel');
+ if(!motion.open){reel.replaceChildren();return}
+ const img=new Image();
+ img.alt='Six animated game views showing the shore animals and the wind in Haven and Lagoon.';
+ img.src='motion/Island-breeze.webp';reel.replaceChildren(img)
+};
 const requested=location.hash.slice(1);
+if(requested==='motion'){motion.open=true;motion.scrollIntoView()}
 if(Object.hasOwn(views,requested))nav.querySelector('[data-view="'+requested+'"]').click();
 figure.querySelector('input').oninput=e=>figure.style.setProperty('--cut',e.target.value+'%');
 </script>
