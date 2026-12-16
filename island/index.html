@@ -26,7 +26,7 @@ aside{z-index:3}#steps{font-size:12px;padding:0 10px}
 body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-size:20px}
 @media(max-height:530px){#quiet{top:59px}} aside label[hidden]{display:none!important}#retryLook[hidden]{display:none!important}</style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
@@ -77551,12 +77551,24 @@ async function boot(){
  tag[i]=bytes[17+i*10]&15}
  const g=new T.BufferGeometry();
  const ground=new Uint8Array(nv);
- if(index===0){
+ if(index!==1){
   const slabs=new Set([0xd8be92,0xe6cb9d,0xd4af7e,0xefd8aa,0xc3bca5,0xdecfb1,0xbfb6a2,0xd4c4a8]);
-  const bank=new Set([0x887865,0x9c8c75,0xc4ab89,0xa5947e,0x6c7264,0x9e947f,0x716654,0x988972,0x7b8071,0x7f7965,0xceaf79]);
+  const stone=new Set([0xd7b994,0xeed3ae,0xe9c8a2,0xcfa882]);
+  const timber=new Set([0x844323,0xae6934,0xac7341,0xc58c53,0xa26433,0xb67636,0x482920,0xaf321b,0xbc3b21,0xc44223,0xb93519]);
+  const tiles=new Set([0xb74726,0xcb542d,0xe36531,0xe07b43,0xc14f26,0x1a716e,0x206261,0x367f7c,0x187485,0x208899,0x1b8799,0xf8b335,0xef7b29,0xf5a331,0xffa631,0xef842a]);
+  const bank=new Set([0xb59e87,0xb5977e,0xb3a393,0xaf9581,0xb2a38e,0xaf9286,0x887865,0x9c8c75,0xc4ab89,0xa5947e,0x6c7264,0x9e947f,0x716654,0x988972,0x7b8071,0x7f7965,0xceaf79]);
   for(let i=0;i<nv;i++){
    const rgb=(color[i*3]<<16)|(color[i*3+1]<<8)|color[i*3+2];
-   ground[i]=(bytes[i*10+17]>>4)===2&&slabs.has(rgb)?1:bank.has(rgb)?2:rgb===0xb1bb64?3:(bytes[i*10+17]>>4)===8?4:0;
+   const role=bytes[i*10+17]>>4;
+   ground[i]=role===2&&slabs.has(rgb)?1:bank.has(rgb)?2:rgb===0xb1bb64?3:0;
+   if(role===8||role===3||role===4){
+    if(stone.has(rgb))ground[i]=5;
+    else if(timber.has(rgb))ground[i]=6;
+    else if(tiles.has(rgb))ground[i]=posA[3*i+2]>1.54?7:6;
+    else if(rgb===0x384956)ground[i]=8;
+    else if(role===4&&rgb===0x473834)ground[i]=9;
+    else if(role===8)ground[i]=4;
+   }
   }
  }
  g.setAttribute('groundKind',new T.BufferAttribute(ground,1));
@@ -77623,6 +77635,9 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  }else
  if(zone>7.5){
  who=zone;
+ if(zone<9.5 && (haven>.5||lagoon>.5)){
+  p.y-=.173*smoothstep(3.11,3.79,v.y);
+ }
  if(zone<8.5){p.z+=.026*sin(5.1*clock+v.y*8.+v.x*6.);p.x+=.022*sin(clock*3.1+v.y*5.+v.x*4.);}
  else if(zone<9.5){p.z+=.038*sin(5.*clock+v.x*19.+v.y*11.);p.y+=.029*cos(6.*clock+v.x*6.);}
  else if(zone<10.5){
@@ -77669,6 +77684,74 @@ float wingShade(vec3 world) {
  r=vec2(-r.y,r.x);
  a+=textureLod(wingMask,q.xy+r,level).r+textureLod(wingMask,q.xy-r,level).r;
  return .25*a*smoothstep(.0,.036,margin)*(1.-smoothstep(2.75,3.5,world.z))*(1.-night)*(1.-.68*cloud);
+}
+
+// Use the actual pier plank spacing, arch radius and facade axes in the Blender scene.
+// This is restricted to the matching material classes. Paths stay softly bedded.
+vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,float light){
+ if(kind<1.5 || (kind>2.5&&kind<3.5)||light<.02)return c;
+ float a=x.x<0.?.14:-.22;
+ vec2 center=x.x<0.?vec2(-4.85,4.14):vec2(5.15,4.68);
+ vec3 house=vec3(mat2(cos(a),-sin(a),sin(a),cos(a))*(x.xy-center),x.z)*1.414214;
+ float close=1.-smoothstep(.019,.068,length(fwidth(x)));
+ vec2 slope=vec2(x.x+.63*x.y,x.z+.29*x.y-.22*x.x);
+ vec3 mineral=texture2D(patina,slope*.172).rgb;
+ vec3 dust=texture2D(patina,slope*.973).rgb;
+ float variegation=dot(mineral-.5,vec3(.6,.35,.19))+.48*(dust.b-.5);
+ float grain=variegation*mix(1.,.52,cel);
+ vec3 tint=c;
+ if(kind<2.5){
+  // Parallel mineral strata, cool wet edges, tiny lichen islands in upward pockets.
+  float u=x.z*6.3+sin(x.x*2.27+.72*x.y)*.383+.587*mineral.r+dust.r*.183;
+  float ledge=1.-smoothstep(.012,.075+fwidth(u),abs(fract(u)-.394));
+  float pitting=smoothstep(.668,.81,dust.g+.23*mineral.b);
+  float lichen=smoothstep(.518,.824,mineral.g+.274*dust.r)*smoothstep(.33,.89,normal.z);
+  tint*=1.+grain*.173+close*(.034*ledge-.073*pitting);
+  tint=mix(tint,tint*vec3(.761,.982,.615)+vec3(.047,.054,.004),lichen*.57);
+  tint*=mix(vec3(.907,.969,.977),vec3(1.),smoothstep(-.706,-.469,x.z+.072*grain));
+ }else if(kind>4.5&&kind<5.5){
+  vec2 vault=vec2(house.x,house.z-1.62);
+  float front=1.-smoothstep(.18,.48,abs(house.y+.14));
+  float span=length(vault);
+  float arch=front*smoothstep(.579,.667,span)*(1.-smoothstep(.83,.91,span))*step(0.,vault.y);
+  float cut=abs(fract(atan(vault.y,vault.x)*4.13803+.5)-.5);
+  float joint=1.-smoothstep(.006,.053+fwidth(cut)*.41,cut);
+  float inner=arch*(1.-smoothstep(.618,.727,span));
+  float scallop=smoothstep(.66,.847,dust.r+.152*mineral.g);
+  tint*=1.+grain*.183-.081*inner-.103*arch*joint-.058*close*scallop;
+  tint+=vec3(.059,.049,.029)*max(0.,normal.z)*(.42+mineral.r);
+ }else if(kind>5.5&&kind<6.5){
+  bool deck=x.y< -9.28&&x.y> -14.51&&abs(x.x+5.44)<.68&&abs(x.z-.346)<.053;
+  vec2 uv=deck?x.xy:abs(x.x)<3.2?vec2(x.x,x.z+.083*x.x*x.x):vec2(x.z,x.x+x.y*.37);
+  vec2 relative=vec2(abs(x.x+5.44)-.414,(fract((x.y+9.49)/.303+.5)-.5)*.303);
+  float bend=.015*sin(uv.x*7.21+3.*uv.y)+.036*(mineral.g-.5);
+  float ring=sin((uv.y+bend)*149.+1.35*sin(uv.x*2.1));
+  float thread=texture2D(patina,vec2(uv.x*.115,(uv.y+bend)*1.65)).r-.5;
+  float bolts=(1.-smoothstep(.011,.021+fwidth(x.x),length(relative)))*close;
+  tint*=1.+(.213*thread+.036*ring*close+.079*grain)*mix(1.,.67,cel);
+  if(deck){
+   tint*=1.-.115*smoothstep(.115,.15,abs(relative.y));
+   tint=mix(tint,vec3(.218,.146,.078),bolts*.639);
+   tint+=vec3(.142,.119,.079)*bolts*step(.0,relative.y);
+  }
+ }else if(kind>6.5&&kind<7.5){
+  float ridge=cos(20.4*(house.y+.299));
+  tint*=1.+.12*grain+.034*ridge*close;
+  tint+=vec3(.044,.029,.018)*max(.0,ridge)*max(.0,normal.z)*close;
+ }else if(kind>8.5){
+  // Under the steep overhead projection the thin barrel hoops lose their dark metal.
+  float side=.5+.5*dot(normal,normalize(vec3(-.7,-.36,.87)));
+  vec3 iron=mix(vec3(.14,.118,.105),vec3(.366,.299,.221),side);
+  tint=mix(c,iron,.724);
+  tint+=vec3(.116,.096,.054)*pow(side,13.);
+ }else if(kind>7.5&&kind<8.5){
+  float pane=1.-smoothstep(.012,.153,abs(house.x+.436*(house.z-3.187)+.113));
+  tint=mix(tint,vec3(.267,.532,.652),.161+.17*pane);
+  tint+=vec3(.085,.106,.125)*pane;
+ }else{
+  tint*=1.+.074*grain;
+ }
+ return mix(c,max(tint,vec3(.0)),light);
 }
 
 vec4 projectLight(mat4 vp,sampler2D dep,sampler2D d,sampler2D n,float weight){
@@ -77761,18 +77844,22 @@ if(haven>.5 && stage>.5 && who<7.5){
 }
 
 if(haven>.5 && stage>1.5 && who>7.5 && who<9.5){
- float run=p.y+.94*p.z;
+ float run=v.y+.94*v.z;
  float f=smoothstep(.035,.717,1.-abs(norm.z));
  vec2 uvR=vec2(1.71*p.x+.35*sin(.51*p.y),run*.198);
  vec3 wale=texture2D(patina,uvR*vec2(.63,.871)+vec2(.023*clock,clock*.274)).rgb;
  vec3 thread=texture2D(patina,uvR*vec2(2.715,.453)+vec2(.008*clock,clock*.423)).rgb;
  vec3 calm=texture2D(patina,vec2(p.x*.221+.017*clock,.361*p.y+.115*clock)).rgb;
- float toe=min(min(abs(p.y-7.64),abs(p.y-5.56)),abs(p.y-3.37));
+ float toe=min(min(abs(v.y-7.64),abs(v.y-5.56)),abs(v.y-3.37));
  float slip=smoothstep(.325,.759,thread.r*.82+wale.b*.33);
  vec3 fast=mix(vec3(.175,.431,.445),vec3(.892,.955,.914),slip);
  vec3 pool=mix(vec3(.057,.287,.295),vec3(.318,.682,.598),calm.g);
  pool+=vec3(.56,.619,.557)*smoothstep(.616,.734,calm.b*.681+calm.r*.374);
  vec3 cascade=mix(pool,fast,f);
+ vec3 scatter=texture2D(patina,vec2(p.x*1.78,run*.566+clock*.766)+thread.rg*.028).rgb;
+ float sprayLight=smoothstep(.57,.784,scatter.b*.645+thread.r*.446);
+ cascade+=vec3(.13,.161,.161)*sprayLight*f;
+ cascade=mix(cascade,vec3(.91,.973,.928),smoothstep(.633,.824,scatter.g)*.52*(1.-smoothstep(.114,.765,toe)));
  float lace=smoothstep(.14,.81,calm.g+.246*thread.g)*(1.-smoothstep(.028,.55,toe));
  cascade=mix(cascade,vec3(.951,.99,.929),lace);
  if(who>8.5)cascade=mix(vec3(.528,.745,.687),vec3(.97,1.,.945),.51+.28*thread.b+.125*sin(p.x*15.+clock*3.57));
@@ -77797,14 +77884,14 @@ if(haven>.5&&who<.5){
   vec3 vein=texture2D(patina,grainUV*.32).rgb;
   float fleck=smoothstep(.539,.83,vein.r+.181*vein.b);
   c+=vec3(.048,.051,.033)*fleck*sunFill*(.39+.61*abs(norm.z));
- }else if(ground>3.5){
+ }else if(ground>3.5&&ground<8.5&&abs(p.x)>3.18&&p.y>2.7){
   vec3 lightDir=normalize(vec3(-.84,-.343,.928));
   float slope=dot(lightDir,norm);
   float warmth=smoothstep(.079,.264,col.r-col.g);
   vec3 relief=mix(vec3(.847,.897,.935),vec3(1.042,1.012,.974),smoothstep(-.05,.79,slope));
   c*=mix(vec3(1.),relief,sunFill*(.46+.54*warmth));
   c+=sunFill*(c-.604)*.121;
- }else if(ground>2.5){
+ }else if(ground>2.5&&ground<3.5){
   vec3 turf=texture2D(patina,p.xy*.139).rgb;
   float detail=texture2D(patina,p.xy*.918).r-.5;
   float grassLight=(turf.g-.52)*.114+(turf.r-.5)*.07+detail*.061;
@@ -77822,6 +77909,7 @@ if(haven>.5&&who<.5){
  color=mix(vec3(chroma),color,1.085);
  color-=max(color-.79,.0)*.21;
  c=mix(c,color,sunFill);
+ c=finishSurface(c,v,norm,ground,col,.0,sunFill);
 }
 
 if(haven>.5&&casts>.5&&reflecting<.5&&night<.92){
@@ -77867,6 +77955,75 @@ float wingShade(vec3 world) {
  r=vec2(-r.y,r.x);
  a+=textureLod(wingMask,q.xy+r,level).r+textureLod(wingMask,q.xy-r,level).r;
  return .25*a*smoothstep(.0,.036,margin)*(1.-smoothstep(2.75,3.5,world.z))*(1.-night)*(1.-.68*cloud);
+}
+
+uniform sampler2D patina;varying float ground;
+// Use the actual pier plank spacing, arch radius and facade axes in the Blender scene.
+// This is restricted to the matching material classes. Paths stay softly bedded.
+vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,float light){
+ if(kind<1.5 || (kind>2.5&&kind<3.5)||light<.02)return c;
+ float a=x.x<0.?.14:-.22;
+ vec2 center=x.x<0.?vec2(-4.85,4.14):vec2(5.15,4.68);
+ vec3 house=vec3(mat2(cos(a),-sin(a),sin(a),cos(a))*(x.xy-center),x.z)*1.414214;
+ float close=1.-smoothstep(.019,.068,length(fwidth(x)));
+ vec2 slope=vec2(x.x+.63*x.y,x.z+.29*x.y-.22*x.x);
+ vec3 mineral=texture2D(patina,slope*.172).rgb;
+ vec3 dust=texture2D(patina,slope*.973).rgb;
+ float variegation=dot(mineral-.5,vec3(.6,.35,.19))+.48*(dust.b-.5);
+ float grain=variegation*mix(1.,.52,cel);
+ vec3 tint=c;
+ if(kind<2.5){
+  // Parallel mineral strata, cool wet edges, tiny lichen islands in upward pockets.
+  float u=x.z*6.3+sin(x.x*2.27+.72*x.y)*.383+.587*mineral.r+dust.r*.183;
+  float ledge=1.-smoothstep(.012,.075+fwidth(u),abs(fract(u)-.394));
+  float pitting=smoothstep(.668,.81,dust.g+.23*mineral.b);
+  float lichen=smoothstep(.518,.824,mineral.g+.274*dust.r)*smoothstep(.33,.89,normal.z);
+  tint*=1.+grain*.173+close*(.034*ledge-.073*pitting);
+  tint=mix(tint,tint*vec3(.761,.982,.615)+vec3(.047,.054,.004),lichen*.57);
+  tint*=mix(vec3(.907,.969,.977),vec3(1.),smoothstep(-.706,-.469,x.z+.072*grain));
+ }else if(kind>4.5&&kind<5.5){
+  vec2 vault=vec2(house.x,house.z-1.62);
+  float front=1.-smoothstep(.18,.48,abs(house.y+.14));
+  float span=length(vault);
+  float arch=front*smoothstep(.579,.667,span)*(1.-smoothstep(.83,.91,span))*step(0.,vault.y);
+  float cut=abs(fract(atan(vault.y,vault.x)*4.13803+.5)-.5);
+  float joint=1.-smoothstep(.006,.053+fwidth(cut)*.41,cut);
+  float inner=arch*(1.-smoothstep(.618,.727,span));
+  float scallop=smoothstep(.66,.847,dust.r+.152*mineral.g);
+  tint*=1.+grain*.183-.081*inner-.103*arch*joint-.058*close*scallop;
+  tint+=vec3(.059,.049,.029)*max(0.,normal.z)*(.42+mineral.r);
+ }else if(kind>5.5&&kind<6.5){
+  bool deck=x.y< -9.28&&x.y> -14.51&&abs(x.x+5.44)<.68&&abs(x.z-.346)<.053;
+  vec2 uv=deck?x.xy:abs(x.x)<3.2?vec2(x.x,x.z+.083*x.x*x.x):vec2(x.z,x.x+x.y*.37);
+  vec2 relative=vec2(abs(x.x+5.44)-.414,(fract((x.y+9.49)/.303+.5)-.5)*.303);
+  float bend=.015*sin(uv.x*7.21+3.*uv.y)+.036*(mineral.g-.5);
+  float ring=sin((uv.y+bend)*149.+1.35*sin(uv.x*2.1));
+  float thread=texture2D(patina,vec2(uv.x*.115,(uv.y+bend)*1.65)).r-.5;
+  float bolts=(1.-smoothstep(.011,.021+fwidth(x.x),length(relative)))*close;
+  tint*=1.+(.213*thread+.036*ring*close+.079*grain)*mix(1.,.67,cel);
+  if(deck){
+   tint*=1.-.115*smoothstep(.115,.15,abs(relative.y));
+   tint=mix(tint,vec3(.218,.146,.078),bolts*.639);
+   tint+=vec3(.142,.119,.079)*bolts*step(.0,relative.y);
+  }
+ }else if(kind>6.5&&kind<7.5){
+  float ridge=cos(20.4*(house.y+.299));
+  tint*=1.+.12*grain+.034*ridge*close;
+  tint+=vec3(.044,.029,.018)*max(.0,ridge)*max(.0,normal.z)*close;
+ }else if(kind>8.5){
+  // Under the steep overhead projection the thin barrel hoops lose their dark metal.
+  float side=.5+.5*dot(normal,normalize(vec3(-.7,-.36,.87)));
+  vec3 iron=mix(vec3(.14,.118,.105),vec3(.366,.299,.221),side);
+  tint=mix(c,iron,.724);
+  tint+=vec3(.116,.096,.054)*pow(side,13.);
+ }else if(kind>7.5&&kind<8.5){
+  float pane=1.-smoothstep(.012,.153,abs(house.x+.436*(house.z-3.187)+.113));
+  tint=mix(tint,vec3(.267,.532,.652),.161+.17*pane);
+  tint+=vec3(.085,.106,.125)*pane;
+ }else{
+  tint*=1.+.074*grain;
+ }
+ return mix(c,max(tint,vec3(.0)),light);
 }
 
 float keyLight(vec3 x,vec3 n){
@@ -77930,17 +78087,22 @@ void main(){
  if(who>7.5&&who<9.5){
   float slide=v.y+.85*v.z;
   float strands=sin(16.*v.x+sin(slide*2.21+clock*3.9))*.47+.54*sin(v.x*42.+clock*.731);
-  float phase=slide*9.+clock*7.58+strands;
+  vec3 current=texture2D(patina,vec2(v.x*.73,slide*.259+clock*.318)).rgb;
+  float phase=slide*6.6+clock*6.73+1.524*strands+current.g*5.24;
   float face=1.-smoothstep(.13,.988,n.z);
   float fall=min(abs(v.y-7.63),min(abs(v.y-5.54),abs(v.y-3.39)));
   float impact=(1.-smoothstep(.015,.37,fall))*(.64+.31*sin(v.x*22.+phase));
   float streaks=smoothstep(.46,.94,strands)*smoothstep(-.54,.66,sin(phase*.29));
   c=mix(vec3(.077,.699,.785),vec3(.71,.985,.979),clamp(.21+.31*face+.158*strands+.19*streaks,0.,1.));
   c*=.87+.13*openness;
-  c+=smoothstep(.881,.987,sin(phase))*(.141+.073*face);
+  float thread=smoothstep(.896,.983,sin(phase))*smoothstep(.309,.718,current.b);
+  float flick=smoothstep(.551,.746,current.r+.128*strands);
+  c+=vec3(.234,.166,.138)*thread+vec3(.198,.184,.163)*flick*face;
+  c=mix(c,vec3(.937,.991,.965),.351*flick*(1.-smoothstep(.17,.415,fall)));
   c=mix(c,vec3(.888,.994,1.),impact);
   if(who>8.5)c=vec3(.887,1.,.976)*(.952+.045*sin(clock*3.+v.x*18.));
  }
+ c=finishSurface(c,v,n,ground,col,1.,1.-night);
  float bounce=(1.-sun)*exp(-max(.0,p.z+.48)*2.);
  c+=vec3(.016,.095,.118)*bounce;
  c=mix(c,vec3(.313,.9,.926),.25*exp(-max(.0,p.z+.75)*8.));
@@ -78037,42 +78199,122 @@ void main(){
  el('quiet').onclick=()=>{el('quiet').setAttribute('aria-pressed',el('quiet').getAttribute('aria-pressed')==='true'?'false':'true');compact()};
  if(opening){el('quiet').setAttribute('aria-pressed','true');compact()}
  
- const body=new T.BufferGeometry(),pos=[],idx=[],anatomy=[];
-function vertex(x,y,z,f){pos.push(x,y,z);anatomy.push(f);return pos.length/3-1}
-for(let i=0;i<=36;i++){
- let u=i/36,x=.48-u*.85,w=.015+.151*Math.pow(Math.sin(Math.PI*u),.57)*(1.37-1.11*u);
- for(let j=0;j<20;j++){
- let a=j*Math.PI*.1;vertex(x,w*Math.cos(a),w*.95*Math.sin(a),0);
- if(i>0){let k=20*i+j,n=20*i+(j+1)%20;idx.push(k,n,n-20,k,n-20,k-20)}
- }}
-function fin(v){let a=v.map(p=>vertex(...p,1));for(let i=1;i<a.length-1;i++)idx.push(a[0],a[i],a[i+1])}
-for(let s of [-1,1]){
- fin([[-.31,0,.01],[-.48,s*.086,.047],[-.675,s*.139,.084],[-.546,s*.018,0],[-.43,0,0]]);
- fin([[.228,s*.094,0],[.087,s*.238,-.049],[-.081,s*.248,-.067],[.067,s*.094,0]]);
- fin([[-.14,s*.06,0],[-.296,s*.137,-.027],[-.231,s*.043,0]])
+ // All swimmers share one body. The eyes protrude slightly above the curved head.
+// "part" distinguishes the body, paired fins, caudal fin and left/right corneas.
+const body=new T.BufferGeometry(),pos=[],idx=[],parts=[],marks=[];
+function vertex(x,y,z,kind,u=0,v=0){
+ pos.push(x,y,z);parts.push(kind);marks.push(u,v);return parts.length-1
 }
-fin([[.18,0,.09],[-.06,0,.219],[-.224,0,.067]]);
-body.setAttribute('position',new T.Float32BufferAttribute(pos,3));body.setAttribute('fin',new T.Float32BufferAttribute(anatomy,1));body.setIndex(idx);body.computeVertexNormals();
+const nr=24;
+for(let i=0;i<=38;i++){
+ const u=i/38,x=.48-u*.87,w=.013+.152*Math.pow(Math.max(0,Math.sin(Math.PI*u)),.575)*(1.37-1.11*u);
+ for(let j=0;j<nr;j++){
+  const a=j*Math.PI*2/nr;
+  const k=vertex(x,w*Math.cos(a),w*.943*Math.sin(a),0);
+  if(i){const n=nr*i+(j+1)%nr;idx.push(k,n,n-nr,k,n-nr,k-nr)}
+ }
+}
+function membrane(type,n,m,sample){
+ for(let i=0;i<=n;i++)for(let j=0;j<=m;j++){
+  const u=i/n,v=j/m;
+  const k=vertex(...sample(u,v),type,u,v);
+  if(i&&j)idx.push(k-m-2,k-1,k,k-m-2,k,k-m-1)
+ }
+}
+for(const side of [-1,1]){
+ membrane(1,6,8,(u,v)=>{
+  const r=.156*Math.sin(Math.PI*(v*.79+.082));
+  return [.265-.165*v-u*(.07+.112*v),side*(.096+u*r),-.015-.055*u+.023*Math.sin(u*3.14)*v]
+ });
+ membrane(1,4,5,(u,v)=>[-.129-.068*v-.093*u,side*(.035+.094*u*Math.sin(.42+v*2.36)),-.008-.031*u]);
+ membrane(2,8,8,(u,v)=>{
+  // A forked, slightly cupped caudal fin with a rounded trailing edge.
+  const span=.142*Math.sin(v*1.47)+.035*Math.sin(3.14*u)*v;
+  const lobe=.174+.114*Math.sin(v*2.23)+.038*v;
+  const reach=u*(lobe+.018*Math.sin(3.14*v))+.022*Math.sin(3.14*u);
+  return [-.348-reach,side*(.018*v+Math.pow(u,.77)*span),.006+.113*u*v*side+.036*Math.sin(3.14*v)*u]
+ });
+ // Gold iris and dark pupil are drawn in the tangent plane on each raised eye.
+ membrane(3,6,10,(u,v)=>{
+  const a=u*Math.PI,b=v*Math.PI*2;
+  const h=.027*Math.sin(a)*Math.cos(b),d=.029*Math.cos(a),w=.026*Math.sin(a)*Math.sin(b);
+  return [.337+h,side*(.111+d*.822-w*.569),.071+d*.569+w*.822]
+ })
+}
+membrane(1,6,8,(u,v)=>[.174-.39*v-.076*u,0,.119-.063*v+u*(.114*Math.sin(.15+v*2.87))]);
+body.setAttribute('position',new T.Float32BufferAttribute(pos,3));
+body.setAttribute('part',new T.Float32BufferAttribute(parts,1));
+body.setAttribute('mark',new T.Float32BufferAttribute(marks,2));
+body.setIndex(idx);body.computeVertexNormals();
 const koi=[];
 for(let i=0;i<6;i++){
-const m=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{night,t:clock,seed:{value:i}},vertexShader:`
- uniform float t,seed;attribute float fin;varying vec3 p,N;varying float f;
- void main(){p=position;f=fin;vec3 a=p;float q=.47-p.x;
- a.y+=.155*q*q*sin(9.*t-5.8*q+seed*3.);
- a.z+=.025*fin*sin(t*8.+seed);
- N=normalMatrix*normal;gl_Position=projectionMatrix*modelViewMatrix*vec4(a,1.);}`,
- fragmentShader:`uniform float night;uniform float seed;varying vec3 p,N;varying float f;
+ const fishMaterial=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{night,t:clock,seed:{value:i},lagoon},
+ vertexShader:`
+ uniform float t,seed;
+ attribute float part;attribute vec2 mark;
+ varying vec3 p,N,world;varying vec2 st;varying float f;
  void main(){
- vec3 orange=mod(seed,2.)<.5?vec3(1.,.39,.03):vec3(.94,.21,.065);
- float pattern=sin(p.x*21.+seed*3.+sin(p.y*21.))+sin(33.*p.y+seed+cos(17.*p.x))*.69;
- vec3 c=mix(vec3(1.,.965,.812),orange,smoothstep(-.18,.01,pattern));
- if(seed==2.)c=vec3(1.,.64,.063);if(seed==3.)c=.85*vec3(.18,.29,.39)+.31*c;
- c=mix(c,vec3(1.,.773,.472),f*.64);
- if(distance(vec2(p.x,abs(p.y)),vec2(.342,.093))<.019&&p.z>.02)c=vec3(.042);
- c*=.72+.37*abs(dot(normalize(N),vec3(-.3,.51,.81)));
- gl_FragColor=vec4(c*mix(1.,.51,night),1.);}`});
-let obj=new T.Mesh(body,m);fishScene.add(obj);obj.scale.setScalar([1,.82,.61,.91,.66,.79][i]);koi.push(obj)
+  p=position;st=mark;f=part;
+  vec3 a=p;float q=max(.0,.436-p.x);
+  float phase=t*6.17-5.24*q+seed*3.21;
+  float s=sin(phase),c=cos(phase);
+  a.y+=.121*q*q*s;
+  a.x+=.022*q*q*(1.-c);
+  if(f>.5&&f<2.5)a.z+=st.x*(.021+.012*f)*sin(t*6.48+seed+.72*st.y);
+  vec3 bent=normal;
+  bent.x+=normal.y*.121*q*(2.*s-5.24*q*c);
+  N=normalMatrix*bent;
+  world=(modelMatrix*vec4(a,1.)).xyz;
+  gl_Position=projectionMatrix*viewMatrix*vec4(world,1.);
+ }`,
+ fragmentShader:`
+ uniform float night,seed,t,lagoon;
+ varying vec3 p,N,world;varying float f;varying vec2 st;
+ void main(){
+  vec3 n=normalize(N);if(n.z<.0)n=-n;
+  float top=smoothstep(-.146,.131,p.z);
+  float pattern=sin(p.x*21.+seed*3.+sin(p.y*21.))+sin(33.*p.y+seed+cos(17.*p.x))*.69;
+  vec3 orange=mod(seed,2.)<.5?vec3(.992,.348,.058):vec3(.942,.214,.054);
+  vec3 color=mix(vec3(.996,.956,.822),orange,smoothstep(-.26,.038,pattern));
+  if(seed==2.)color=mix(vec3(.928,.493,.041),vec3(1.,.821,.267),top);
+  if(seed==3.)color=mix(vec3(.126,.23,.314),color,.38);
+  float resolution=smoothstep(.0,.032,fwidth(p.x)+fwidth(p.y));
+  float wave=sin(world.x*11.+t*2.16+sin(world.y*6.7))+sin(world.y*19.-t*2.5+cos(world.x*8.));
+  if(f<.5){
+   float ring=atan(p.z,abs(p.y)+.0001);
+   vec2 scaleUV=vec2(22.*p.x,ring*3.66);
+   scaleUV.x+=.5*mod(floor(scaleUV.y),2.);
+   vec2 cell=fract(scaleUV)-.5;
+   float d=cell.x+.64*cell.y*cell.y;
+   float sheen=smoothstep(.24,.478,d)*(1.-smoothstep(.489,.584,d));
+   float scales=(1.-resolution)*(1.-smoothstep(.16,.26,p.x))*smoothstep(-.352,-.24,p.x);
+   color+=vec3(.115,.112,.093)*sheen*scales*(1.-.64*lagoon);
+   float gill=abs(p.x-.226+.031*pow(clamp(p.z*7.,-1.,1.),2.));
+   color*=1.-.173*(1.-smoothstep(.002,.011,gill))*smoothstep(.105,.146,abs(p.y));
+   float mouth=length(vec2((p.x-.47)*1.4,p.z+.009));
+   color=mix(color,vec3(.47,.193,.104),(1.-smoothstep(.008,.022,mouth))*.77);
+  }else if(f<2.5){
+   float ray=pow(.5+.5*cos(45.*st.y+st.x*.87),4.);
+   color=mix(vec3(.987,.554,.182),vec3(1.,.942,.741),.28+.445*st.x+.184*ray);
+   color=mix(color,vec3(.566,.811,.817),.224*st.x);
+  }
+  float light=clamp(dot(n,normalize(vec3(-.43,.72,.68))),.0,1.);
+  color*=.649+.305*light+.123*top;
+  color+=vec3(.118,.142,.111)*smoothstep(.998,1.69,wave);
+  color+=vec3(.121,.113,.105)*pow(light,18.);
+  if(f>2.5){
+   vec2 e=vec2(p.x-.337,.822*(p.z-.071)-.569*(abs(p.y)-.111))/.027;
+   float r=length(e);float fringe=clamp(fwidth(r)*.56,.034,.226);
+   vec3 iris=mix(vec3(.936,.674,.232),vec3(.19,.101,.049),smoothstep(.77-fringe,.95+fringe,r));
+   color=mix(vec3(.031,.047,.059),iris,smoothstep(.59-fringe,.59+fringe,r));
+   color+=vec3(.958,1.,.981)*(1.-smoothstep(.083,.218+fringe,length(e-vec2(.16,.295))));
+  }
+  gl_FragColor=vec4(color*mix(1.,.51,night),.46);
+ }`});
+ const fish=new T.Mesh(body,fishMaterial);fishScene.add(fish);
+ fish.scale.setScalar([1,.82,.61,.91,.66,.79][i]);koi.push(fish)
 }
+
 function swim(t){
  koi.forEach((o,i)=>{
  let u=.49*t+i*1.047;
@@ -78182,16 +78424,36 @@ vec3 paintBay(vec3 ray, vec2 edgePos, vec2 uv, vec3 pt, float z, float pixelWidt
  col+=band*vec3(.217,.287,.334)*sunPath;
  col+=nearWater*(.065*(w.y*.64+w.x*.53)+.027*(micro.b-.5))*vec3(.5,.96,1.);
  vec2 distort=w*vec2(.012/aspect,.012)*nearWater;
- vec3 below=texture2D(base,uv+distort*.4).rgb;
+ vec4 bed=texture2D(base,uv);
+ float scales=1.-ramp(.061,.227,abs(bed.a-.46));
+ vec3 below=texture2D(base,uv+distort*mix(.374,.063,scales)).rgb;
  if(z<.99999){
-  float fish=ramp(-1.408,-1.33,pt.z)*(1.-ramp(-.88,-.766,pt.z));
-  col=mix(col,below*vec3(.414,.836,.896)+vec3(.04,.16,.205),.294*channel);
-  col=mix(col,below*vec3(1.,.996,.914)+vec3(.003,.047,.047),.964*fish);
+  float fish=scales*(1.-ramp(-.81,-.736,pt.z));
+  col=mix(col,below*vec3(.414,.836,.896)+vec3(.04,.16,.205),.413*channel);
+  col=mix(col,below*vec3(.982,.967,.914)+vec3(.009,.032,.051),.973*fish);
  }
  vec4 mp=mirrorVP*vec4(edgePos,-.75,1.);
  vec2 mr=mp.xy/mp.w*.5+.5+distort;
  vec4 refl=texture2D(mirrorTex,clamp(mr,.0,1.));
- col=mix(col,refl.rgb*vec3(.47,.631,.77)+vec3(.012,.121,.159),.413*(1.-ramp(.72,4.,d))*refl.a);
+ col=mix(col,refl.rgb*vec3(.47,.631,.77)+vec3(.012,.121,.159),.413*(1.-ramp(.72,4.,d))*refl.a*(1.-.621*scales));
+ if(channel>.16&&scales<.6){
+  float shade=0.,ripples=0.;
+  for(int i=0;i<6;i++){
+   vec2 at=edgePos-schools[i].xy;
+   vec2 forward=vec2(cos(schools[i].z),sin(schools[i].z));
+   vec2 across=vec2(-forward.y,forward.x);
+   vec2 trail=vec2(dot(at,forward),dot(at,across));
+   vec2 dist=at-vec2(.118,.092);
+   vec2 zf=vec2(dot(dist,forward)*2.85,dot(dist,across)*6.1);
+   shade+=exp(-dot(zf,zf));
+   float tail=abs(abs(trail.y)+.364*trail.x-.036*sin(6.17*t));
+   ripples+=exp(-4.15*abs(trail.x+.536)-34.*tail);
+  }
+  col*=1.-.177*min(1.,shade);
+  col+=vec3(.131,.147,.145)*ripples;
+ }
+ float caustic=1.-ramp(.002,.059,abs(g.g+h.r*.614-.77+.141*micro.b));
+ col+=vec3(.037,.109,.094)*caustic*channel*(1.-scales)*nearWater;
  float curl=depth+.023*sin(p.x*8.23+t*1.78)+.068*(h.g-.5);
  float b=.079+.047*sin(t*1.6+g.b*5.3);
  float rim=1.-ramp(.007,.022+footprint*.39,abs(curl-b));
@@ -78199,7 +78461,7 @@ vec3 paintBay(vec3 ray, vec2 edgePos, vec2 uv, vec3 pt, float z, float pixelWidt
  float breaking=ramp(.31,.58,h.b+g.g*.163);
  float foam=max(rim*(.41+.55*breaking),second*.692*ramp(.412,.614,g.r+micro.b*.054));
  float sparkle=pow(clamp((micro.g-g.g*.585+h.r*.145)*1.287,0.,1.),9.);
- col=mix(col,vec3(.917,1.,1.),clamp(foam*nearWater*.912,0.,1.));
+ col=mix(col,vec3(.917,1.,1.),clamp(foam*nearWater*.918*(1.-.455*channel)*(.59+.41*breaking),0.,1.));
  col+=vec3(.881,.972,.981)*sparkle*nearWater*.714+vec3(.27,.348,.36)*max(.0,tapWave);
  col=mix(col,vec3(.139,.552,.772),.413*(1.-ramp(.0,.056,-up)));
  col+=vec3(.19,.203,.206)*(1.-smoothstep(.007,.019,abs(up)))*.445;
@@ -78281,7 +78543,7 @@ if(haven>.5 && stage>1.5 && down>.001){
  float front=length(delta)-timeSince*1.95;
  float arrival=sin(front*26.)*exp(-timeSince*.93-abs(front)*3.75);
  vec2 contactWave=delta/max(.005,length(delta))*arrival;
- vec2 fishWaves=vec2(.0);float bubbles=0.;
+ vec2 fishWaves=vec2(.0);float bubbles=0.,fishShade=0.;
  if(creek>.03){
   for(int i=0;i<6;i++){
    vec2 deltaK=h-schools[i].xy;
@@ -78290,12 +78552,17 @@ if(haven>.5 && stage>1.5 && down>.001){
    float wake=exp(-6.*abs(passage.x+.332)-12.*abs(abs(passage.y)+.35*passage.x));
    fishWaves+=deltaK*3.*wake*sin(length(deltaK)*34.-t*6.7);
    bubbles+=.14*wake;
+   vec2 offsetK=deltaK-vec2(.118,.088);
+   vec2 bodyK=vec2(dot(offsetK,dir)*2.98,dot(offsetK,vec2(-dir.y,dir.x))*6.56);
+   fishShade+=exp(-dot(bodyK,bodyK));
   }
  }
  vec2 normals=.834*(surface.rg-.5)+.461*(reefNoise.bg-.5)+.77*contactWave+.33*fishWaves;
  normals=mix(normals,.682*normals+.31*(streamlet.rg-.5)+contactWave*.43,creek);
  vec2 warp=normals*vec2(.014/aspect,.013)*waves;
- vec3 bottom=texture2D(base,uv+warp*.414).rgb;
+ vec4 under=texture2D(base,uv);
+ float scales=1.-smoothstep(.063,.224,abs(under.a-.46));
+ vec3 bottom=texture2D(base,uv+warp*mix(.414,.088,scales)).rgb;
  float depth=max(0.,bank+.215*normals.x+.154*normals.y);
  float shallow=1.-smoothstep(.032,2.24,depth);
  float angle=clamp(down,.0,1.);
@@ -78303,10 +78570,11 @@ if(haven>.5 && stage>1.5 && down>.001){
  offshore=mix(offshore,vec3(.322,.587,.527),shallow*.92);
  float causticMask=1.-smoothstep(.004,.062,abs(streamlet.b+.254*streamlet.r-.585));
  float caustics=(.06+.113*causticMask)*(.36+.64*shallow);
- float isKoi=(1.-step(.99998,z))*smoothstep(-1.398,-1.303,pt.z)*(1.-smoothstep(-.906,-.757,pt.z));
+ float isKoi=scales*(1.-step(.99998,z))*(1.-smoothstep(-.816,-.734,pt.z));
  vec3 tint=vec3(.298,.764,.740);
  vec3 river=bottom*tint+vec3(.014,.105,.145)+caustics*vec3(.414,.849,.731);
- river=mix(river,bottom*vec3(.949,.968,.933)+vec3(0.,.05,.033),isKoi*.95);
+ river*=1.-.243*min(1.,fishShade);
+ river=mix(river,bottom*vec3(.97,.95,.894)+vec3(.008,.035,.043),isKoi*.983);
  if(z<.99999&&creek<.95)offshore=mix(offshore,bottom*vec3(.855,.921,.852),.286+.565*isKoi);
  vec3 wetColor=mix(offshore,river,creek);
  // The reflected sky follows the view direction, not a repeating screen texture.
@@ -78337,7 +78605,7 @@ if(haven>.5 && stage>1.5 && down>.001){
  float fresnel=.611+.358*pow(1.-angle,1.76);
  float reflectMask=objects.a*smoothstep(.0,.02,min(min(reflectionUV.x,1.-reflectionUV.x),min(reflectionUV.y,1.-reflectionUV.y)));
  wetColor=mix(wetColor,skyReflection,skyLight*(1.-.65*isKoi));
- wetColor=mix(wetColor,objects.rgb*vec3(.721,.805,.859),fresnel*reflectMask);
+ wetColor=mix(wetColor,objects.rgb*vec3(.721,.805,.859),fresnel*reflectMask*(1.-.647*isKoi));
  wetColor+=vec3(.103,.151,.157)*(surface.b-.45)*waves;
  wetColor+=vec3(.029,.038,.05)*(silk.g-.449)*.92;
  vec2 scud=vec2(arc*2.73,down*19.)+vec2(-t*.004,t*.056);
@@ -79087,6 +79355,12 @@ function lifecycle(t,dt){
 
  U.contact=contact;U.gesture=gesture;
  const stops=[[0,0,0,0,32,.35],[0,5.71,.63,0,36,1.34],[-4.61,-1.5,-.71,-6,33,1.51],[9.85,1.32,-.35,4,34,1.51],[-5.44,-10.97,-1.11,6,42,1.29],[5.33,-10.69,-1.1,-6,42,1.34],[0,-3.06,-.46,0,42,.76],[-8.84,-1.29,-.54,-7,38,1.79],[8.91,-1.63,-.68,3,40,1.89],[-9.24,6.15,-.44,2,41,1.46],[9.14,6.21,-.62,-2,42,1.56],[0,-1.63,-.31,0,39,.569],[-9.54,-5.62,-.55,-4,39,1.41],[10.18,-5.62,-.55,4,39,1.41],[-5.42,-5.08,-.72,0,43,1],[5.42,-5.08,-.72,0,43,1]];
+ stops[19]=[-4.861,4.413,.376,7,24,2.06];
+ stops[20]=[5.146,4.802,.356,-10,24,2.06];
+ stops[21]=[.045,-4.037,-2.145,2,43,1.93];
+ stops[22]=[.117,.012,-.795,-7,23,2.12];
+ stops[23]=[-5.44,-11.384,-1.046,9,39,2.05];
+ let detailView=0;
  function leave(){coastLook=slowLook=0;displayPlot(0);focus=[0,0,0];el('place').value='16'}
  el('place').onchange=()=>{el('place').blur();
  const k=Number(el('place').value);coastLook=slowLook=0;
@@ -79145,8 +79419,13 @@ function lifecycle(t,dt){
  const fitW=Math.max(31.7,Math.sqrt(635*Math.sin(farE*rad)*ratio/.333),ratio*28.65);
  const guard=portrait?.092*Math.pow(Math.max(0,-ay/18),2):.082*Math.pow(ay/18,2)+.017*Math.max(0,(ap-32)/11);
  const fullH=fitW/ratio*(1+guard);
+ const selected=Number(el('place').value);
+ const focusScale=portrait
+  ?(selected===21?.985:selected===19||selected===20?1.56:selected===22?1.49:selected===23?1.12:1.)
+  :(selected===21?.497:selected===22?.832:selected===23?.712:selected===19||selected===20?.827:1.);
+ detailView=ease(detailView,(1.-focusScale)*T.MathUtils.smoothstep(az,.87,1.92),6.);
  const initF=(portrait?49:clamp(2*Math.atan(.555/ratio)/rad,29,47))/Math.max(1,az);
- const hh=2*14.21*Math.tan(initF*rad*.5);
+ const hh=2*14.21*Math.tan(initF*rad*.5)*(1.-detailView);
  cam.fov=2*Math.atan((hh+(fullH-hh)*travel)/(2*dist))/rad;
  cam.updateProjectionMatrix();
  look=ease(look,slowLook,4.6);
