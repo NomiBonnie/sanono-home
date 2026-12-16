@@ -24,9 +24,20 @@ body.quiet header,body.quiet footer,body.quiet aside,body.quiet #plotbar,body.qu
 body.quiet #quiet{top:max(16px,env(safe-area-inset-top));opacity:.77}#quiet svg{width:21px;stroke:currentColor;stroke-width:1.6;fill:none}
 aside{z-index:3}#steps{font-size:12px;padding:0 10px}
 body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-size:20px}
-@media(max-height:530px){#quiet{top:59px}} aside label[hidden]{display:none!important}#retryLook[hidden]{display:none!important}</style>
+@media(max-height:530px){#quiet{top:59px}} aside label[hidden]{display:none!important}#retryLook[hidden]{display:none!important}#place{max-width:138px}
+@media(max-width:620px){
+ #place{font-size:15px;flex:0 0 107px;padding-inline:8px 2px;max-width:107px}
+ #style{flex:0 0 86px;min-width:0;padding-inline:7px 1px}
+ #sky{flex:0 1 auto;min-width:0;padding-inline:7px;max-width:calc(100vw - 220px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+}
+@media(max-width:375px){
+ #place{flex-basis:96px;max-width:96px;font-size:14px;padding-left:5px}
+ #style{flex-basis:77px;font-size:12px;padding-left:5px}
+ #sky{max-width:calc(100vw - 199px);font-size:10px}
+}
+</style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">Bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
@@ -77501,7 +77512,7 @@ exports.ZeroSlopeEnding = ZeroSlopeEnding;
 exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 ;return exports})();
-const models=[{"plates": ["../3a1153b4f3353980.jpg", "../1ced97b9aba1f865.jpg", "../235a14dbdb25233d.jpg", "../c0dd6a1c74d468b2.jpg", "../b37ca834770a4c8f.jpg", "../c858dd54df5d83fa.jpg", "../a78d2a12d725c995.jpg", "../fc2a54e171460e48.jpg"], "high": "../d0ffd00b310e1cb0.bin", "packed": "../b8c39b7cc60d26fb.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../b57e5af2b279f4f6.bin", "packed": "../f8616f49dd08b255.bin"}];
+const models=[{"plates": ["../a3b961bdfb16c80f.jpg", "../b987a5ffd9b78f31.jpg", "../faba2b09acf59e38.jpg", "../d4f9ff578f99112e.jpg", "../315fb73e0ff46507.jpg", "../1f1270239e4865ff.jpg", "../8332f800f0a6e6b7.jpg", "../be6e416004db0363.jpg"], "high": "../5b21e3f565bdbd05.bin", "packed": "../6833ca4fb7b5c27b.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../51787b80f92d3558.bin", "packed": "../8e1e1a80c510f8be.bin"}];
 const $=q=>document.querySelector(q),el=id=>$('#'+id),canvas=$('canvas'),V=T.Vector3,rad=Math.PI/180,clamp=T.MathUtils.clamp;
 let focus=[0,0,0],shift=new V(),yaw=0,pitch=36,zoom=1.15,walking=false,follow=true,px=-3.56,dir=1,pace=0;
 let limit=12;const far={value:1};
@@ -77557,6 +77568,10 @@ async function boot(){
   const timber=new Set([0x844323,0xae6934,0xac7341,0xc58c53,0xa26433,0xb67636,0x482920,0xaf321b,0xbc3b21,0xc44223,0xb93519]);
   const tiles=new Set([0xb74726,0xcb542d,0xe36531,0xe07b43,0xc14f26,0x1a716e,0x206261,0x367f7c,0x187485,0x208899,0x1b8799,0xf8b335,0xef7b29,0xf5a331,0xffa631,0xef842a]);
   const bank=new Set([0xb59e87,0xb5977e,0xb3a393,0xaf9581,0xb2a38e,0xaf9286,0x887865,0x9c8c75,0xc4ab89,0xa5947e,0x6c7264,0x9e947f,0x716654,0x988972,0x7b8071,0x7f7965,0xceaf79]);
+  const bronzeTrim=new Set([0x403b3c,0xa86c37,0xeeb957]);
+  const upholstery=new Set([0x489393,0xd16a43,0xe89842,0x427d83,0xdb7243,0xf5ddb0,0xf2d69d,0x91b7ae]);
+  const cutTimber=new Set([0xbb7240,0x73402b,0x56352a,0xd69556,0x95603b,0xb97741,0xb17542,0xbd7945,0xbd7842,0x925039,0x815539,0xb83725,0x7d281b,0xd25331,0x166f78,0x124c58,0x328e8a]);
+  const fanGlass=new Set([0x264454,0x335764,0x4c717c]);
   for(let i=0;i<nv;i++){
    const rgb=(color[i*3]<<16)|(color[i*3+1]<<8)|color[i*3+2];
    const role=bytes[i*10+17]>>4;
@@ -77568,6 +77583,16 @@ async function boot(){
     else if(rgb===0x384956)ground[i]=8;
     else if(role===4&&rgb===0x473834)ground[i]=9;
     else if(role===8)ground[i]=4;
+   }
+   if(role===8||role===10){
+    if(cutTimber.has(rgb))ground[i]=10;
+    else if(bronzeTrim.has(rgb))ground[i]=11;
+    else if(fanGlass.has(rgb))ground[i]=15;
+    else if(role===10){
+     if(tag[i]===10&&(rgb===0xe6b979||rgb===0xf5ddb0||rgb===0xb88848||rgb===0xa9743c))ground[i]=14;
+     else if(upholstery.has(rgb))ground[i]=12;
+     else if(rgb!==0xffaf44)ground[i]=13;
+    }
    }
   }
  }
@@ -77599,6 +77624,23 @@ async function boot(){
  g.userData.kind=new Uint8Array(nv);for(let n=0;n<nv;n++)g.userData.kind[n]=bytes[n*10+17]>>4;
  for(let [n,a,s] of [['position',posA,3],['tint',color,3],['zone',tag,1]])g.setAttribute(n,new T.BufferAttribute(a,s,n==='tint'));
  g.setIndex(new T.BufferAttribute(new Uint32Array(buf.slice(8+nv*10),0,ni),1));
+ if(index!==1){
+  const blocks=[];let count=0;
+  for(let i=0;i<nv;){
+   if(tag[i]!==10){i++;continue}
+   const first=i;while(i<nv&&tag[i]===10)i++;
+   blocks.push({begin:3*first,rest:posA.slice(3*first,3*i)});count+=i-first;
+  }
+  if(count){
+   const faces=[],indices=g.index.array;
+   if(index===0)for(let i=0;i<ni;i+=3){
+    const id=indices[i];
+    if(tag[id]===10)faces.push(id,indices[i+1],indices[i+2])
+   }
+   g.userData.rig={blocks,faces:new Uint32Array(faces),count};
+   g.attributes.position.setUsage(T.DynamicDrawUsage)
+  }
+ }
  return {g,images}
  }
  let {g,images}=await decode(activeStyle);
@@ -77755,7 +77797,7 @@ void grow(){
  if(zone<8.5){p.z+=.026*sin(5.1*clock+v.y*8.+v.x*6.);p.x+=.022*sin(clock*3.1+v.y*5.+v.x*4.);}
  else if(zone<9.5){p.z+=.038*sin(5.*clock+v.x*19.+v.y*11.);p.y+=.029*cos(6.*clock+v.x*6.);}
  else if(zone<10.5){
- float swing=.126*wind*sin(1.78*clock);
+ float swing=.126*wind*sin(1.78*clock)*(1.-max(haven,lagoon));
  p.y+=sin(swing)*(1.953-v.z);p.z+=(1.-cos(swing))*(1.953-v.z);
  }else{
  float lean=.105*sin(2.24*clock);p.x+=.118*sin(clock*.76)+lean*(v.z+.69);p.z+=.052*sin(3.*clock)-lean*(v.x-.24);p.y+=.35*cos(.74*clock);
@@ -77803,6 +77845,7 @@ float wingShade(vec3 world) {
 // Use the actual pier plank spacing, arch radius and facade axes in the Blender scene.
 // This is restricted to the matching material classes. Paths stay softly bedded.
 vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,float light){
+ if(kind>9.5)return c;
  if(kind<1.5 || (kind>2.5&&kind<3.5)||light<.02)return c;
  float a=x.x<0.?.14:-.22;
  vec2 center=x.x<0.?vec2(-4.85,4.14):vec2(5.15,4.68);
@@ -77866,6 +77909,108 @@ vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,f
   tint*=1.+.074*grain;
  }
  return mix(c,max(tint,vec3(.0)),light);
+}
+
+// Preserve Cycles contact lighting at the table. Resolve the fine geometry using
+// actual surface normals rather than the small number of projected source pixels.
+vec3 finishJoinery(vec3 c,vec3 x,vec3 n,vec3 tint,float family,float moving,float toon){
+ if(family<9.5)return c;
+ vec3 L=normalize(vec3(-.71,-.442,.852));
+ vec3 eye=normalize(cameraPosition-x);
+ vec3 halfAngle=normalize(eye+L);
+ float up=clamp(.5+.5*n.z,.0,1.);
+ float sun=clamp(dot(n,L),.0,1.);
+ float broad=clamp(.5+.55*dot(n,L),.0,1.);
+ float low=mix(.811,1.,smoothstep(.04,.64,x.z));
+ vec3 indirect=mix(vec3(.542,.514,.466),vec3(.82,.869,.926),up);
+ vec3 paint=tint*low*(indirect*.715+.253*sun+.281*broad)+vec3(.029,.025,.017);
+ float glint=max(dot(n,halfAngle),0.);
+ vec2 uv=vec2(x.x+.28*x.z,x.y+.61*x.z);
+ float close=1.-smoothstep(.006,.031,length(fwidth(x)));
+ float spec=.032*pow(glint,14.);
+ if(family<10.5){
+  // Coarse bands follow the board. Finer pores disappear at distance.
+  bool table=x.x< -7.2&&x.y<.4;
+  vec2 xy=table?mat2(.98455,.17509,-.17509,.98455)*x.xy:x.xy;
+  vec2 woodUV=abs(n.z)>.42?xy:vec2(x.z,x.x+.84*x.y);
+  if(abs(n.y)>.55&&abs(n.z)<.45)woodUV=vec2(x.x,x.z);
+  float swirl=texture2D(patina,woodUV*vec2(.216,.793)).r-.5;
+  float line=woodUV.y+.009*sin(6.*woodUV.x+.281*woodUV.y)+.039*swirl;
+  float grain=texture2D(patina,vec2(.129*woodUV.x,2.66*line)).g-.5;
+  paint*=1.+.137*swirl+.22*grain+.042*close*sin(line*176.);
+  spec+=.046*pow(glint,7.);
+ }else if(family<11.5){
+  float edge=pow(1.-clamp(dot(n,eye),.0,1.),2.);
+  paint+=vec3(.069,.085,.108)*edge;
+  spec=.488*pow(glint,31.)+.134*pow(glint,6.);
+ }else if(family<12.5){
+  float weave=.021*close*sin(364.*uv.x)*sin(373.*uv.y);
+  paint*=1.+weave;
+  float fiber=pow(1.-clamp(dot(n,eye),.0,1.),2.);
+  paint+=fiber*vec3(.146,.121,.096);
+ }else if(family<13.5){
+  spec=.383*pow(glint,47.)+.082*pow(glint,12.);
+ }else if(family<14.5){
+  float winding=sin(245.*x.z+64.*x.x+46.*x.y);
+  paint*=1.+.069*close*winding;
+ }else{
+  vec2 glassPos=x.xz+vec2(.62*x.y,.0);
+  float sheen=smoothstep(.85,.997,cos(16.*glassPos.x+8.3*glassPos.y));
+  paint=mix(vec3(.147,.288,.366),vec3(.398,.663,.773),.16+.411*up+.327*sheen);
+  paint=mix(paint,vec3(1.,.684,.233),night*.943);
+ }
+ vec3 localColor=paint+vec3(1.,.926,.729)*spec;
+ if(family<14.5){
+  localColor*=mix(vec3(1.),vec3(.366,.452,.64),night);
+  localColor*=1.-cloud*.107;
+  localColor=mix(localColor,localColor*vec3(1.115,.879,.691)+vec3(.049,.018,.009),warm);
+ }
+ float w=mix(.635,.324,toon);
+ if(moving>.5)w=mix(1.,.327,toon);
+ if(family>14.5)w=.758;
+ if(family>10.5&&family<11.5)w=mix(.798,.448,toon);
+ if(night>.01&&moving<.5)w*=1.-.538*night;
+ return mix(c,localColor,w);
+}
+
+// Account for the six chair footprints even when a projection sees only the table top.
+float underTimber(vec2 delta,vec2 extent,float feather){
+ vec2 d=abs(delta)-extent;
+ return 1.-smoothstep(-feather,feather,length(max(d,0.))+min(max(d.x,d.y),0.));
+}
+vec3 courtyardLight(vec3 color,vec3 p,float illustrated,float light){
+ if(abs(p.z)>.013||light<.01)return color;
+ float contact=0.;
+ if(abs(p.x+8.84)<1.93&&abs(p.y+1.65)<1.68){
+  vec2 u=mat2(.98455,.17509,-.17509,.98455)*(p.xy+vec2(8.84,1.65))*1.414214;
+  vec2 chair=u-vec2(.866*clamp(floor(u.x/.866+.5),-1.,1.),sign(u.y)*.853);
+  vec2 feet=abs(chair)-vec2(.214,.159);
+  float chairFoot=exp(-dot(feet,feet)*118.);
+  vec2 trestle=abs(u)-vec2(.934,.394);
+  float tableFoot=exp(-dot(trestle,trestle)*76.);
+  float seat=underTimber(chair,vec2(.243,.182),.162);
+  float base=underTimber(u,vec2(1.102,.42),.328);
+  contact=.24*chairFoot+.233*tableFoot+.103*seat+.089*base;
+  if(illustrated<.5){
+   // Blend out occluded pixels near steep depth jumps without softening the legs.
+   float top=underTimber(u-vec2(.643,.414),vec2(1.374,.562),.178);
+   float seatCast=underTimber(chair-vec2(.31,.215),vec2(.265,.186),.113);
+   float blend=underTimber(u-vec2(.187,.044),vec2(1.653,1.117),.349);
+   vec3 turf=texture2D(patina,p.xy*.139).rgb;
+   float lightness=(turf.g-.514)*.154+(turf.r-.5)*.094+(texture2D(patina,p.xy*1.016).r-.5)*.078;
+   vec3 leafLight=vec3(.632,.745,.462)+lightness;
+   vec3 filteredShade=leafLight*(1.-vec3(.267,.213,.129)*max(top,seatCast*.731));
+   color=mix(color,filteredShade,blend*light*.823);
+  }
+ }else if(abs(p.x-9.851)<1.47&&abs(p.y-1.102)<1.){
+  vec2 u=abs(p.xy-vec2(9.851,1.102))-vec2(.871,.555);
+  contact=.302*exp(-dot(u,u)*57.);
+ }else if(abs(abs(p.x)-6.47)<1.041&&p.y>2.26&&p.y<4.19){
+  vec2 u=p.xy-(p.x<0.?vec2(-6.359,2.881):vec2(6.574,3.597));
+  vec2 leg=abs(u)-vec2(.46,.184);
+  contact=.076*underTimber(u,vec2(.522,.221),.17)+.243*exp(-dot(leg,leg)*91.);
+ }
+ return color*(1.-vec3(1.,.929,.782)*contact*light);
 }
 
 vec4 projectLight(mat4 vp,sampler2D dep,sampler2D d,sampler2D n,float weight){
@@ -78075,6 +78220,8 @@ if(haven>.5&&who>14.5){
  c=mix(c,c*vec3(.63,1.213,.647),moss*.73);
 }
 
+if(haven>.5&&ground>9.5)c=finishJoinery(c,p,norm,col,ground,1.-step(.4,abs(who-10.)),0.);
+if(haven>.5&&ground>2.5&&ground<3.5)c=courtyardLight(c,v,0.,daylight*(1.-.49*cloud));
 if(haven>.5&&casts>.5&&reflecting<.5&&night<.92){
  vec4 d=shadowVP*vec4(p,1.);
  vec3 q=d.xyz/d.w*.5+.5;
@@ -78124,6 +78271,7 @@ uniform sampler2D patina;varying float ground;
 // Use the actual pier plank spacing, arch radius and facade axes in the Blender scene.
 // This is restricted to the matching material classes. Paths stay softly bedded.
 vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,float light){
+ if(kind>9.5)return c;
  if(kind<1.5 || (kind>2.5&&kind<3.5)||light<.02)return c;
  float a=x.x<0.?.14:-.22;
  vec2 center=x.x<0.?vec2(-4.85,4.14):vec2(5.15,4.68);
@@ -78187,6 +78335,108 @@ vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,f
   tint*=1.+.074*grain;
  }
  return mix(c,max(tint,vec3(.0)),light);
+}
+
+// Preserve Cycles contact lighting at the table. Resolve the fine geometry using
+// actual surface normals rather than the small number of projected source pixels.
+vec3 finishJoinery(vec3 c,vec3 x,vec3 n,vec3 tint,float family,float moving,float toon){
+ if(family<9.5)return c;
+ vec3 L=normalize(vec3(-.71,-.442,.852));
+ vec3 eye=normalize(cameraPosition-x);
+ vec3 halfAngle=normalize(eye+L);
+ float up=clamp(.5+.5*n.z,.0,1.);
+ float sun=clamp(dot(n,L),.0,1.);
+ float broad=clamp(.5+.55*dot(n,L),.0,1.);
+ float low=mix(.811,1.,smoothstep(.04,.64,x.z));
+ vec3 indirect=mix(vec3(.542,.514,.466),vec3(.82,.869,.926),up);
+ vec3 paint=tint*low*(indirect*.715+.253*sun+.281*broad)+vec3(.029,.025,.017);
+ float glint=max(dot(n,halfAngle),0.);
+ vec2 uv=vec2(x.x+.28*x.z,x.y+.61*x.z);
+ float close=1.-smoothstep(.006,.031,length(fwidth(x)));
+ float spec=.032*pow(glint,14.);
+ if(family<10.5){
+  // Coarse bands follow the board. Finer pores disappear at distance.
+  bool table=x.x< -7.2&&x.y<.4;
+  vec2 xy=table?mat2(.98455,.17509,-.17509,.98455)*x.xy:x.xy;
+  vec2 woodUV=abs(n.z)>.42?xy:vec2(x.z,x.x+.84*x.y);
+  if(abs(n.y)>.55&&abs(n.z)<.45)woodUV=vec2(x.x,x.z);
+  float swirl=texture2D(patina,woodUV*vec2(.216,.793)).r-.5;
+  float line=woodUV.y+.009*sin(6.*woodUV.x+.281*woodUV.y)+.039*swirl;
+  float grain=texture2D(patina,vec2(.129*woodUV.x,2.66*line)).g-.5;
+  paint*=1.+.137*swirl+.22*grain+.042*close*sin(line*176.);
+  spec+=.046*pow(glint,7.);
+ }else if(family<11.5){
+  float edge=pow(1.-clamp(dot(n,eye),.0,1.),2.);
+  paint+=vec3(.069,.085,.108)*edge;
+  spec=.488*pow(glint,31.)+.134*pow(glint,6.);
+ }else if(family<12.5){
+  float weave=.021*close*sin(364.*uv.x)*sin(373.*uv.y);
+  paint*=1.+weave;
+  float fiber=pow(1.-clamp(dot(n,eye),.0,1.),2.);
+  paint+=fiber*vec3(.146,.121,.096);
+ }else if(family<13.5){
+  spec=.383*pow(glint,47.)+.082*pow(glint,12.);
+ }else if(family<14.5){
+  float winding=sin(245.*x.z+64.*x.x+46.*x.y);
+  paint*=1.+.069*close*winding;
+ }else{
+  vec2 glassPos=x.xz+vec2(.62*x.y,.0);
+  float sheen=smoothstep(.85,.997,cos(16.*glassPos.x+8.3*glassPos.y));
+  paint=mix(vec3(.147,.288,.366),vec3(.398,.663,.773),.16+.411*up+.327*sheen);
+  paint=mix(paint,vec3(1.,.684,.233),night*.943);
+ }
+ vec3 localColor=paint+vec3(1.,.926,.729)*spec;
+ if(family<14.5){
+  localColor*=mix(vec3(1.),vec3(.366,.452,.64),night);
+  localColor*=1.-cloud*.107;
+  localColor=mix(localColor,localColor*vec3(1.115,.879,.691)+vec3(.049,.018,.009),warm);
+ }
+ float w=mix(.635,.324,toon);
+ if(moving>.5)w=mix(1.,.327,toon);
+ if(family>14.5)w=.758;
+ if(family>10.5&&family<11.5)w=mix(.798,.448,toon);
+ if(night>.01&&moving<.5)w*=1.-.538*night;
+ return mix(c,localColor,w);
+}
+
+// Account for the six chair footprints even when a projection sees only the table top.
+float underTimber(vec2 delta,vec2 extent,float feather){
+ vec2 d=abs(delta)-extent;
+ return 1.-smoothstep(-feather,feather,length(max(d,0.))+min(max(d.x,d.y),0.));
+}
+vec3 courtyardLight(vec3 color,vec3 p,float illustrated,float light){
+ if(abs(p.z)>.013||light<.01)return color;
+ float contact=0.;
+ if(abs(p.x+8.84)<1.93&&abs(p.y+1.65)<1.68){
+  vec2 u=mat2(.98455,.17509,-.17509,.98455)*(p.xy+vec2(8.84,1.65))*1.414214;
+  vec2 chair=u-vec2(.866*clamp(floor(u.x/.866+.5),-1.,1.),sign(u.y)*.853);
+  vec2 feet=abs(chair)-vec2(.214,.159);
+  float chairFoot=exp(-dot(feet,feet)*118.);
+  vec2 trestle=abs(u)-vec2(.934,.394);
+  float tableFoot=exp(-dot(trestle,trestle)*76.);
+  float seat=underTimber(chair,vec2(.243,.182),.162);
+  float base=underTimber(u,vec2(1.102,.42),.328);
+  contact=.24*chairFoot+.233*tableFoot+.103*seat+.089*base;
+  if(illustrated<.5){
+   // Blend out occluded pixels near steep depth jumps without softening the legs.
+   float top=underTimber(u-vec2(.643,.414),vec2(1.374,.562),.178);
+   float seatCast=underTimber(chair-vec2(.31,.215),vec2(.265,.186),.113);
+   float blend=underTimber(u-vec2(.187,.044),vec2(1.653,1.117),.349);
+   vec3 turf=texture2D(patina,p.xy*.139).rgb;
+   float lightness=(turf.g-.514)*.154+(turf.r-.5)*.094+(texture2D(patina,p.xy*1.016).r-.5)*.078;
+   vec3 leafLight=vec3(.632,.745,.462)+lightness;
+   vec3 filteredShade=leafLight*(1.-vec3(.267,.213,.129)*max(top,seatCast*.731));
+   color=mix(color,filteredShade,blend*light*.823);
+  }
+ }else if(abs(p.x-9.851)<1.47&&abs(p.y-1.102)<1.){
+  vec2 u=abs(p.xy-vec2(9.851,1.102))-vec2(.871,.555);
+  contact=.302*exp(-dot(u,u)*57.);
+ }else if(abs(abs(p.x)-6.47)<1.041&&p.y>2.26&&p.y<4.19){
+  vec2 u=p.xy-(p.x<0.?vec2(-6.359,2.881):vec2(6.574,3.597));
+  vec2 leg=abs(u)-vec2(.46,.184);
+  contact=.076*underTimber(u,vec2(.522,.221),.17)+.243*exp(-dot(leg,leg)*91.);
+ }
+ return color*(1.-vec3(1.,.929,.782)*contact*light);
 }
 
 float keyLight(vec3 x,vec3 n){
@@ -78305,6 +78555,8 @@ void main(){
  c=mix(c,c*vec3(.325,.427,.766)+vec3(.028,.046,.105)+vec3(.81,.389,.069)*glow+glass*vec3(.99,.592,.126),night);
  c*=1.-cloud*vec3(.173,.109,.047);
  c=mix(c,vec3(.669,.829,.984),smoothstep(25.,83.,distance(cameraPosition,p))*.084*(1.-night));
+ if(ground>9.5)c=finishJoinery(c,p,n,col,ground,1.-step(.4,abs(who-10.)),1.);
+ if(ground>2.5&&ground<3.5)c=courtyardLight(c,v,1.,1.-.743*night);
  c*=1.-vec3(.118,.099,.079)*wingShade(p);
  if(mapEnabled>.5){
   float m=texture2D(legalGrid,(v.xy*8.+128.5)/257.).r;
@@ -78317,6 +78569,53 @@ void main(){
  const movingDepth=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,colorWrite:false,
   vertexShader:direct.vertexShader,fragmentShader:'void main(){gl_FragColor=vec4(1.);}'});
  movingDepth.allowOverride=false;
+// Only the carriage vertices move. Their shared position buffer also feeds picking
+// and the live sun pass. The baked views contain the trestle and empty space below it.
+const pendulum={angle:0,rate:.084,mesh:null,boost:0};
+const axleY=1.102,axleZ=2.437*1.07/Math.SQRT2;
+function connectCarriage(next){
+ const old=pendulum.mesh;
+ if(old){scene.remove(old);old.geometry.dispose();pendulum.mesh=null}
+ const g=land.geometry,rig=g.userData.rig;
+ if(!rig||next!==0)return;
+ const shadow=new T.BufferGeometry();
+ shadow.setAttribute('position',g.getAttribute('position'));
+ shadow.setIndex(new T.BufferAttribute(rig.faces,1));
+ const caster=new T.Mesh(shadow,shadowMat);caster.frustumCulled=false;
+ caster.layers.set(2);scene.add(caster);pendulum.mesh=caster
+}
+function nudgeSwing(){
+ pendulum.rate+=(pendulum.rate<-.04?-1:1)*.394;
+ pendulum.boost=.75;
+}
+function tickCarriage(t,dt){
+ const rig=land.geometry.userData.rig;if(!rig)return;
+ const steps=Math.max(1,Math.ceil(dt*100)),h=dt/steps;
+ const gust=.272*wind.value*(Math.cos(t*2.13)+.26*Math.sin(t*.933));
+ for(let j=0;j<steps;j++){
+  const q=pendulum.angle,w=pendulum.rate;
+  const spring=Math.sign(q)*Math.max(0,Math.abs(q)-.161)**2*633;
+  pendulum.rate+=h*(gust-6.692*Math.sin(q)-.51*w-spring);
+  pendulum.angle+=pendulum.rate*h;
+  if(Math.abs(pendulum.angle)>.198){
+   pendulum.rate*=-.36;pendulum.angle=Math.sign(pendulum.angle)*.198
+  }
+ }
+ pendulum.boost=Math.max(0,pendulum.boost-dt);
+ const ca=Math.cos(pendulum.angle),sa=Math.sin(pendulum.angle);
+ const position=land.geometry.attributes.position;
+ for(const block of rig.blocks){
+  const {begin,rest}=block;
+  for(let i=0;i<rest.length;i+=3){
+   const u=rest[i+1]-axleY,v=rest[i+2]-axleZ;
+   position.array[begin+i+1]=axleY+ca*u-sa*v;
+   position.array[begin+i+2]=axleZ+sa*u+ca*v
+  }
+  position.addUpdateRange(begin,rest.length)
+ }
+ position.needsUpdate=true;
+}
+
  const toggle=el('style');toggle.disabled=false;
  function label(){
   toggle.value=styles[activeStyle];toggle.dataset.style=activeStyle;
@@ -78324,7 +78623,7 @@ void main(){
  }
  function applyStyle(next){
   activeStyle=next;haven.value=+(next===0);lagoon.value=+(next===2);
-  land.material=lagoon.value?direct:plated;
+  land.material=lagoon.value?direct:plated;connectCarriage(next);
   if(lagoon.value){
    land.layers.enable(2);
    sunCam.position.set(-16.32,-12.24,21.36);sunCam.zoom=.84;
@@ -79483,6 +79782,9 @@ function pointTo(rx,ry){
  if(!solid||solid.point.z<-.729)return ripple();
  const p=solid.point,{x,y,z}=p;
  const layer=land.geometry.userData.kind[solid.face.a];
+ if(layer===10&&x>8.711&&x<10.992&&y>.315&&y<1.794&&z<2.22){
+  nudgeSwing();return
+ }
  if(layer===6)return z<-.56?ripple():deny();
  const flat=Math.abs(solid.face.normal.z)>.54;
  const decking=layer===4&&pier(x,y)&&z>.314&&z<.39;
@@ -79778,6 +80080,12 @@ function lifecycle(t,dt){
  stops[24]=[-8.12,8.29,2.99,-8,24,1.218];
  stops[25]=[-2.22,-4.859,-1.37,9,33,2.06];
  stops[26]=[5.02,3.85,.392,-9,25,1.65];
+ stops[27]=[-8.84,-1.375,-.513,8,32,2.06];
+ stops[28]=[9.851,1.269,-.212,-11,26,2.06];
+ stops[29]=[-6.366,3.239,-.627,-11,29,2.06];
+ stops[30]=[-4.885,4.189,.208,5,23,2.06];
+ stops[31]=[5.185,4.79,.233,-9,23,2.06];
+ stops[32]=[8.91,-1.693,-.743,-7,34,2.06];
  let detailView=0;
  function leave(){coastLook=slowLook=0;displayPlot(0);focus=[0,0,0];el('place').value='16'}
  el('place').onchange=()=>{el('place').blur();
@@ -79817,7 +80125,7 @@ function lifecycle(t,dt){
  el('follow').onclick=()=>{const on=!follow;let oldX=pan,oldY=panY;follow=on;el('follow').setAttribute('aria-pressed',on);if(on)leave();else if(zoom>=.78){focus=[oldX,oldY,0];shift.set(...focus);pan=panY=0}};
  el('home').onclick=()=>{stopTravel();recenter();yaw=0;pitch=36;zoom=1.15;hero.x=-4.32;hero.y=.125;hero.heading=.69;hero.z=.024};
  const startAt=new URLSearchParams(location.search).get('view');
- const chosen=new Map([['grove',24],['bank',25],['porch',26],['pool',21],['pier',23]]);
+ const chosen=new Map([['grove',24],['bank',25],['porch',26],['pool',21],['table',27],['swing',28],['bench',29],['west',30],['east',31],['sandpit',32],['pier',23]]);
  if(chosen.has(startAt)){
   el('place').value=String(chosen.get(startAt));el('place').onchange();
   coast=look=0;shift.set(...focus);
@@ -79844,7 +80152,8 @@ function lifecycle(t,dt){
  const guard=portrait?.092*Math.pow(Math.max(0,-ay/18),2):.082*Math.pow(ay/18,2)+.017*Math.max(0,(ap-32)/11);
  const fullH=fitW/ratio*(1+guard);
  const selected=Number(el('place').value);
- const focusScale=portrait
+ const craftScale=portrait?[1.125,1.041,.776,1.151,1.151,1.012]:[.476,.607,.371,.667,.667,.477];
+ const focusScale=selected>=27?craftScale[selected-27]:portrait
   ?(selected===21?.985:selected===19||selected===20?1.56:selected===22?1.49:selected===23?1.12:1.)
   :(selected===21?.497:selected===22?.832:selected===23?.712:selected===19||selected===20?.827:1.);
  detailView=ease(detailView,(1.-focusScale)*T.MathUtils.smoothstep(az,.87,1.92),6.);
@@ -79866,7 +80175,7 @@ function lifecycle(t,dt){
  U.turn.value=ay/20;
  post.uniforms.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);
  for(const [u,goal] of [[night,desiredNight],[warm,desiredWarm],[wind,desiredWind],[rain,kind===5?1.6:+(kind===2)],[snow,+(kind===3)],[fog,kind===4?1:kind===5?.38:0],[cloud,kind===0?0:1]])u.value=ease(u.value,goal,2);
- sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);swim(t);ocean(t);lifecycle(t,dt);drift(t,dt);environment();renderFringe();
+ sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);tickCarriage(t,dt);swim(t);ocean(t);lifecycle(t,dt);drift(t,dt);environment();renderFringe();
  r.setRenderTarget(output);r.render(scene,cam);
  maskPass.value=haven.value&&stage.value>=3&&quality.value>0?1:0;
  if(maskPass.value){
