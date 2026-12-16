@@ -48,12 +48,51 @@ body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-si
 #seating button[hidden]{display:none}
 #pump{color:#38291d!important;background:#ffda87!important}
 @media(min-aspect-ratio:6/5){#seating{bottom:calc(100% + 30px)}}
+#sky::before{content:"⚙︎";font-size:15px;margin-right:6px;vertical-align:-1px}
+aside h3{font-size:15px;margin:17px 1px 10px}
+#soundtrack{clear:both;background:#e4eddb;border-radius:18px;padding:13px 12px 8px;box-shadow:inset 0 0 0 1px #42745312}
+#soundtrack[hidden]{display:none}
+#soundtrack .musicHeading,#soundtrack .turntable,#soundtrack .volumeRow{display:flex;gap:5px;align-items:center;justify-content:space-between}
+#soundtrack .musicHeading{margin:0 4px 8px;font-size:15px}
+#trackState,#trackInfo,#volumeValue{color:#466259;font-size:12px;font-variant-numeric:tabular-nums}
+#trackState{font-weight:600}
+#soundtrack button{flex:0 0 44px;min-height:44px;display:grid;place-items:center;background:transparent;padding:0;margin:0;color:#245046}
+#soundtrack button:hover{background:#163e3210}
+#soundtrack button:active{background:#163e3226}
+#soundtrack svg{width:19px;height:19px;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;fill:currentColor}
+#soundtrack .pauseSong{stroke-width:3.5}
+#songToggle[data-on=true] .playSong,#songToggle:not([data-on=true]) .pauseSong{display:none}
+#soundtrack #songToggle{background:#22574b;color:#fff8de}
+#soundtrack #track{flex:1;min-width:0;max-width:100%;background:#fffbed;margin:0;font-size:15px;font-weight:650;text-align:center;text-align-last:center;padding:0 8px}
+#trackInfo{text-align:center;margin:5px 0 9px;min-height:17px}
+#musicVolume{flex:1;min-width:0;height:38px;accent-color:#286257;margin:0 6px;cursor:pointer}
+#volumeValue{min-width:36px;text-align:right;margin-right:4px}
+@media(max-width:365px){#soundtrack{padding-inline:6px}#soundtrack .turntable{gap:0}#soundtrack #track{font-size:13px;padding-inline:3px}}
 </style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="40">Starfish</option><option value="41">Butterflies</option><option value="42">Fireflies</option><option value="43">River mouth</option><option value="35">Hammock</option><option value="36">Gulls</option><option value="37">Crabs</option><option value="38">Rooftop</option><option value="39">Clothesline</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">West bench</option><option value="44">East bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button><button id="music" aria-label="Background music" aria-pressed="true" title="Mute Two Cups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6.1" cy="17.6" rx="2.9" ry="2.15"/><ellipse cx="17.1" cy="15.6" rx="2.9" ry="2.15"/><path class="mute" d="M3 3l18 18"/></svg></button>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="40">Starfish</option><option value="41">Butterflies</option><option value="42">Fireflies</option><option value="43">River mouth</option><option value="35">Hammock</option><option value="36">Gulls</option><option value="37">Crabs</option><option value="38">Rooftop</option><option value="39">Clothesline</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">West bench</option><option value="44">East bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon>Lagoon</option></select><button id=sky aria-label="Settings, music and weather" title="Settings, music and weather">Sunshine · Preview ▾</button><button id="music" aria-label="Background music" aria-pressed="true" title="Mute Two Cups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6.1" cy="17.6" rx="2.9" ry="2.15"/><ellipse cx="17.1" cy="15.6" rx="2.9" ry="2.15"/><path class="mute" d="M3 3l18 18"/></svg></button>
 </header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><div id="seating"><button id="seatAction" hidden>Stand on seat</button><button id="pump" hidden>Swing</button></div><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
-<aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
+<aside hidden><button id=close>✕</button><h2>Settings</h2>
+<section id="soundtrack" aria-label="Music">
+ <div class="musicHeading"><strong>Music</strong><span id="trackState" aria-live="polite"></span></div>
+ <div class="turntable">
+  <button id="previousSong" title="Previous track" aria-label="Previous track"><svg viewBox="0 0 24 24"><path d="M6 5v14M18 5 8 12l10 7Z"/></svg></button>
+  <select id="track" aria-label="Choose music"></select>
+  <button id="nextSong" title="Next track" aria-label="Next track"><svg viewBox="0 0 24 24"><path d="M18 5v14M6 5l10 7-10 7Z"/></svg></button>
+ </div>
+ <div id="trackInfo"></div>
+ <div class="volumeRow">
+  <button id="songToggle" aria-label="Play music">
+   <svg viewBox="0 0 24 24" class="playSong"><path d="M6 4 20 12 6 20Z"/></svg>
+   <svg viewBox="0 0 24 24" class="pauseSong"><path d="M8 5v14m8-14v14"/></svg>
+  </button>
+  <input type="range" id="musicVolume" min="0" max="100" step="1" aria-label="Music volume">
+  <output for="musicVolume" id="volumeValue"></output>
+ </div>
+</section>
+<h3>Light &amp; weather</h3>
+
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
 <p id=status aria-live=polite>Always sunny. Time and local weather are off.</p>
 <small>Local follows your position, sunrise and weather. Only rounded coordinates (0.01°) go to <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, every 15 minutes.</small>
@@ -80310,9 +80349,29 @@ function canSitHere(seat){
  const [u,v]=seat.entry;
  return Math.hypot(hero.x-u,hero.y-v)<.397&&clearPath(hero.x,hero.y,u,v)
 }
+// A tap in the gaps between the ropes or chair slats counts as a seat tap.
+// Ignore a cushion behind another solid and pick the nearest actual seat pad.
+const padA=new V(),padB=new V(),padHit=new V();
+function furnitureAt(ray,solid){
+ let best=null,closest=Infinity;
+ for(const seat of seats){
+  if(seat.hammock)continue;
+  const angle=seat.swing?pendulum.angle:0;
+  const x=seat.x-(seat.table||seat.swing?0:.181),y=seat.y+(axleZ-seat.z)*Math.sin(angle);
+  const z=seat.z+(seat.z-axleZ)*(Math.cos(angle)-1);
+  const w=seat.table?.126:seat.swing?.28:.419;
+  const dx=w*Math.cos(seat.yaw),dy=w*Math.sin(seat.yaw);
+  const radius=seat.swing?.205:seat.table?.139:.181;
+  const h=z+(seat.swing?.128:.063);
+  padA.set(x-dx,y-dy,h);padB.set(x+dx,y+dy,h);
+  if(ray.distanceSqToSegment(padA,padB,padHit)>radius*radius)continue;
+  const d=padHit.distanceTo(ray.origin);
+  if(d<closest&&d<=solid.distance+radius){closest=d;best=seat}
+ }
+ return best
+}
 function readyChair(){
  if(hero.path.length||held.size||resting.amount>0)return null;
- if(resting.approach&&canSitHere(resting.approach))return resting.approach;
  let found=null,dist=Infinity;
  for(const seat of seats){
   const d=(seat.entry[0]-hero.x)**2+(seat.entry[1]-hero.y)**2;
@@ -80341,6 +80400,14 @@ function chooseChair(seat,upright=false){
  if(!route.length)return;
  stand();resting.approach=seat;held.clear();hero.path=route;
  lastPick=seat.entry;el('tip').style.opacity=0
+}
+// Only a deliberate furniture tap carries an arrival action. Ordinary walking
+// to the same cell, an interrupted walk or a blocked route never mounts a seat.
+function finishApproach(){
+ const seat=resting.approach;
+ if(!seat||hero.path.length||resting.amount||held.size)return;
+ resting.approach=null;
+ if(Math.hypot(hero.x-seat.entry[0],hero.y-seat.entry[1])<.01&&canSitHere(seat))chooseChair(seat)
 }
 function progressSeat(dt){
  if(held.size||hero.path.length)resting.down=false;
@@ -80462,6 +80529,7 @@ function drive(t,dt){
   else{if(clearPath(u,v,u+dx,v))hero.x+=dx;if(clearPath(hero.x,v,hero.x,v+dy))hero.y+=dy}
   distance=Math.hypot(hero.x-u,hero.y-v);if(distance>.00001)hero.heading=Math.atan2(hero.x-u,v-hero.y)
  }else distance=go(hero,dt,2.14);
+ finishApproach();
  walking=distance>.0001;hero.phase+=distance*7.66;
  hero.turn+=Math.atan2(Math.sin(hero.heading-hero.turn),Math.cos(hero.heading-hero.turn))*(1-Math.exp(-dt*16));
  hero.z=hero.z===undefined?heightAt(hero.x,hero.y):T.MathUtils.lerp(hero.z,heightAt(hero.x,hero.y),1-Math.exp(-24*dt));
@@ -80482,6 +80550,7 @@ window.addEventListener('keyup',e=>held.delete(e.key.toLowerCase()));
 window.addEventListener('blur',()=>held.clear());
 // Reject the first solid hit. Never continue the ray to an invisible floor.
 function rejectPoint(rx,ry){
+ resting.approach=null;
  hero.path=[];goal.visible=false;lastPick=null;
  let mark=el('blocked');mark.style.left=((1+rx)*50)+'%';mark.style.top=((1-ry)*50)+'%';
  mark.getAnimations().forEach(a=>a.cancel());
@@ -80496,7 +80565,7 @@ function pointTo(rx,ry){
  const solid=land.geometry.userData.pick(ray);
  const pad=hit.intersectObjects(plots.filter(o=>o.visible),true)[0];
  if(pad&&pad.distance<(solid?.distance??Infinity))return deny();
- const ripple=()=>{const q=ray.intersectPlane(new T.Plane(new V(0,0,1),.75),new V());if(q)tap.value.set(q.x,q.y,clock.value);if(q)disturb(q,clock.value,clamp(.87+(performance.now()-downTime)*.00271,.86,2.27));hero.path=[];goal.visible=false;lastPick=null};
+ const ripple=()=>{resting.approach=null;const q=ray.intersectPlane(new T.Plane(new V(0,0,1),.75),new V());if(q)tap.value.set(q.x,q.y,clock.value);if(q)disturb(q,clock.value,clamp(.87+(performance.now()-downTime)*.00271,.86,2.27));hero.path=[];goal.visible=false;lastPick=null};
  if(wildTouch(ray,solid))return;
  if(!solid||solid.point.z<-.729)return ripple();
  const p=solid.point,{x,y,z}=p;
@@ -80512,6 +80581,10 @@ function pointTo(rx,ry){
  if(layer===10&&x>8.711&&x<10.992&&y>.315&&y<1.794&&z<2.22){
   if(!resting.down&&!canSitHere(swingPlace))nudgeSwing();
   chooseChair(swingPlace);return
+ }
+ if(layer===2||layer===10){
+  const target=furnitureAt(ray,solid);
+  if(target){chooseChair(target);return}
  }
  if(layer===6)return z<-.56?ripple():deny();
  const flat=Math.abs(solid.face.normal.z)>.54;
@@ -81318,77 +81391,119 @@ else if(saved==='local'){
 night.value=desiredNight;warm.value=desiredWarm;
 boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · '+e.message});
 
-// One source for the whole session. A trusted gesture unlocks audio on mobile.
-// The public build loads PCM separately. The standalone build carries the same bytes.
+// One persistent Web Audio graph. Switching a selection never restarts the island.
 (()=>{
- const button=el('music'),pref='island.music.v1',song='../dd1fe57cc4d43fbc.wav';
- let enabled=true,ctx=null,level=null,track=null,loading=null,suspendTimer=0;
- try{enabled=localStorage.getItem(pref)!=='off'}catch{}
+ const catalog=[{"id": "kite-day", "title": "Kite Day", "sound": "Flute & zither", "seconds": 48, "src": "../13837c213946ea9d.flac"}, {"id": "pier-cafe", "title": "Pier Caf\u00e9", "sound": "Guitar & brushed drums", "seconds": 40, "src": "../14ec645969d0bf72.flac"}, {"id": "lantern-waltz", "title": "Lantern Waltz", "sound": "Music box & strings", "seconds": 48, "src": "../d1ef2e48befa44cd.flac"}, {"id": "pocket-ferry", "title": "Pocket Ferry", "sound": "Chiptune & bells", "seconds": 48, "src": "../05495b71556e8022.flac"}, {"id": "moon-pool", "title": "Moon Pool", "sound": "Handpan & soft synths", "seconds": 60, "src": "../ed80d02a15cd8bd9.flac"}, {"id": "two-cups", "title": "Two Cups", "sound": "Piano & plucked strings", "seconds": 48, "src": "../9183ec725f045bfc.flac"}];
+ const button=el('music'),panel=el('soundtrack'),selector=el('track'),volume=el('musicVolume');
+ const toggle=el('songToggle'),status=el('trackState'),info=el('trackInfo');
  const Mixer=window.AudioContext||window.webkitAudioContext;
- if(!Mixer){button.hidden=true;return}
+ if(!Mixer){button.hidden=panel.hidden=true;return}
+ const read=key=>{try{return localStorage.getItem('island.music.'+key)}catch{return null}};
+ const save=(key,value)=>{try{localStorage.setItem('island.music.'+key,value)}catch{}};
+ let enabled=read('v1')!=='off',selected=Math.max(0,catalog.findIndex(s=>s.id===read('track')));
+ let ctx,master,current,request,timer,failed=false;
+ const buffers=new Map();
+ for(const song of catalog)selector.add(new Option(song.title,song.id));
+ volume.value=read('volume')??'45';
  function indicate(){
+  const song=catalog[selected],on=!!(enabled&&ctx&&ctx.state==='running'&&!document.hidden);
   button.setAttribute('aria-pressed',String(enabled));
-  button.dataset.playing=String(!!(enabled&&track&&ctx.state==='running'&&!document.hidden));
-  button.title=enabled?'Mute Two Cups':'Play Two Cups';
+  button.dataset.playing=String(!!(on&&current));
+  button.title=enabled?'Mute '+song.title:'Play '+song.title;
+  toggle.dataset.on=String(on);
+  toggle.setAttribute('aria-label',on?'Pause music':'Play music');
+  selector.value=song.id;
+  info.textContent=song.sound+' · '+Math.floor(song.seconds/60)+':'+String(song.seconds%60).padStart(2,'0');
+  status.textContent=failed?'Tap play to retry':!enabled?'Paused':request?'Loading…':on&&current?'Playing on repeat':'Ready';
+  el('volumeValue').textContent=volume.value+'%';
  }
- function fade(value){
-  const now=ctx.currentTime;
-  level.gain.cancelScheduledValues(now);
-  level.gain.setTargetAtTime(value,now,value?.1:.02)
+ function fade(gain,target,seconds){
+  gain.cancelScheduledValues(ctx.currentTime);
+  gain.setTargetAtTime(target,ctx.currentTime,seconds)
  }
  function quiet(){
-  clearTimeout(suspendTimer);
+  clearTimeout(timer);
   if(ctx){
-   fade(0);
-   suspendTimer=setTimeout(()=>{
-    if(!enabled||document.hidden)ctx.suspend().catch(()=>{})
-   },120)
+   fade(master.gain,0,.022);
+   timer=setTimeout(()=>{if(!enabled||document.hidden)ctx.suspend().catch(()=>{})},145)
   }
   indicate()
  }
- async function load(){
-  const response=await fetch(song);
-  if(!response.ok)throw Error('Music unavailable');
-  const decoded=await ctx.decodeAudioData(await response.arrayBuffer());
-  track=ctx.createBufferSource();track.buffer=decoded;track.loop=true;
-  track.connect(level);track.start();
+ async function switchSong(){
+  const song=catalog[selected];
+  if(request?.song===song)return;
+  request?.abort.abort();request=null;
+  if(current?.song===song){indicate();return}
+  const pending={song,abort:new AbortController()};
+  request=pending;indicate();
+  try{
+   let data=buffers.get(song.id);
+   if(!data){
+    const r=await fetch(song.src,{signal:pending.abort.signal});
+    if(!r.ok)throw Error('Track unavailable');
+    const raw=await r.arrayBuffer();
+    if(request!==pending)return;
+    data=await ctx.decodeAudioData(raw)
+   }
+   // Decoding cannot always be cancelled. Only the latest selection may play.
+   if(request!==pending)return;
+   buffers.delete(song.id);buffers.set(song.id,data);
+   if(buffers.size>2)buffers.delete(buffers.keys().next().value);
+   const source=ctx.createBufferSource(),bus=ctx.createGain();
+   bus.gain.value=0;source.buffer=data;source.loop=true;
+   source.connect(bus);bus.connect(master);
+   source.onended=()=>{source.disconnect();bus.disconnect()};
+   source.start();fade(bus.gain,1,.072);
+   if(current){
+    fade(current.bus.gain,0,.071);
+    current.source.stop(ctx.currentTime+.43)
+   }
+   current={song,source,bus};request=null;save('track',song.id);indicate()
+  }catch{
+   if(request!==pending)return;
+   request=null;enabled=false;failed=true;quiet()
+  }
  }
  function play(){
   if(!enabled||document.hidden)return;
-  clearTimeout(suspendTimer);
+  clearTimeout(timer);failed=false;
   if(!ctx){
    ctx=new Mixer({latencyHint:'playback'});
-   level=ctx.createGain();level.gain.value=0;level.connect(ctx.destination);
+   master=ctx.createGain();master.gain.value=0;master.connect(ctx.destination);
    ctx.onstatechange=indicate
   }
   if(ctx.state!=='running')ctx.resume().then(indicate).catch(indicate);
-  if(!loading){
-   loading=load().then(()=>{
-    if(enabled&&!document.hidden)fade(.27);
-    indicate()
-   }).catch(()=>{
-    loading=null;enabled=false;quiet();button.title='Retry music'
-   })
-  }else if(track)fade(.27);
-  indicate()
+  fade(master.gain,.006*Number(volume.value),.053);
+  switchSong();indicate()
  }
  function gesture(e){
-  if(!e.isTrusted||button.contains(e.target)||e.repeat||!enabled)return;
+  if(!e.isTrusted||button.contains(e.target)||panel.contains(e.target)||e.repeat||!enabled)return;
   if(!ctx||ctx.state!=='running')play()
  }
+ function select(i){
+  selected=(i+catalog.length)%catalog.length;
+  enabled=true;save('v1','on');selector.blur();play()
+ }
+ selector.onchange=()=>select(selector.selectedIndex);
+ el('nextSong').onclick=()=>select(selected+1);
+ el('previousSong').onclick=()=>select(selected-1);
+ volume.oninput=()=>{
+  save('volume',volume.value);
+  if(enabled&&ctx)fade(master.gain,.006*Number(volume.value),.025);
+  indicate()
+ };
+ function toggleSound(){
+  enabled=!enabled;save('v1',enabled?'on':'off');
+  if(enabled)play();else quiet()
+ }
+ toggle.onclick=()=>{if(enabled&&ctx?.state!=='running')play();else toggleSound()};
+ button.onclick=()=>{toggleSound();button.blur()};
  window.addEventListener('pointerup',gesture,{capture:true,passive:true});
  window.addEventListener('keydown',gesture,true);
- button.onclick=()=>{
-  enabled=!enabled;
-  try{localStorage.setItem(pref,enabled?'on':'off')}catch{}
-  if(enabled)play();else quiet();
-  button.blur()
- };
- document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)quiet();else if(ctx)play()
- });
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)quiet();else if(ctx)play()});
  window.addEventListener('pagehide',quiet);
  window.addEventListener('pageshow',()=>{if(ctx)play()});
+ if(new URLSearchParams(location.search).get('settings')==='music')$('aside').hidden=false;
  indicate()
 })();
 </script>

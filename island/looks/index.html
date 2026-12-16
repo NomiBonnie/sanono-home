@@ -36,16 +36,16 @@ details small{display:block;margin-top:4px;letter-spacing:.09em}
 <main>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../?v=porch13#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=porch13">Play Lagoon ↗</a></div>
+ <div><a href="../?v=radio14#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=radio14">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg?v=porch13" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg?v=porch13" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=radio14" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=radio14" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
-<p>Drag the divider to compare the same moment on the island. Open either island to see it move. Tap a resting gull, a butterfly or a starfish. Fireflies appear after dark. Tap a bench, chair, swing or hammock to walk over. Tap again to sit or lie down. Use Swing or Rock for a push, and tap the ground to leave. The music note toggles the soundtrack.</p>
+<p>Drag the divider to compare the same moment on the island. Open either island to see it move. Tap a resting gull, a butterfly or a starfish. Fireflies appear after dark. Tap a bench, chair, swing or hammock once to walk over and settle in. Use Swing or Rock for a push, and tap the ground to leave. Open Settings to choose a soundtrack. The music note toggles sound.</p>
 <details id="motion">
  <summary>Watch the island move</summary>
  <small>Gulls and crabs · Starfish and river fish · Butterflies and fireflies</small>
@@ -75,7 +75,7 @@ for(const [key,title] of Object.entries(views)){
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=porch13';return next
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=radio14';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
@@ -91,7 +91,7 @@ motion.ontoggle=()=>{
  if(!motion.open){reel.replaceChildren();return}
  const img=new Image();
  img.alt='Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.';
- img.src='motion/Island-breeze.webp?v=porch13';reel.replaceChildren(img)
+ img.src='motion/Island-breeze.webp?v=radio14';reel.replaceChildren(img)
 };
 const requested=location.hash.slice(1);
 if(requested==='motion'){motion.open=true;motion.scrollIntoView()}
