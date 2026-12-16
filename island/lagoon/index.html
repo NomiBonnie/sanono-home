@@ -77654,8 +77654,8 @@ sunCam.up.set(0,0,1);sunCam.position.set(-18,-7.28,20);sunCam.lookAt(0,0,0);sunC
 shadowVP.value.multiplyMatrices(sunCam.projectionMatrix,sunCam.matrixWorldInverse);
 const sunMap=new T.WebGLRenderTarget(2048,2048,{depthTexture:new T.DepthTexture(2048,2048)});
 const lakeMirror=new T.WebGLRenderTarget(1,1,{depthBuffer:true});
-const shaded=new T.WebGLRenderTarget(1,1,{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
-const quality={value:+el('quality').value},focusDepth={value:14.2},schools={value:Array.from({length:6},()=>new V())};
+const shaded=new T.WebGLRenderTarget(1,1,{depthBuffer:false,generateMipmaps:false,minFilter:T.LinearFilter});
+const quality={value:+el('quality').value},schools={value:Array.from({length:6},()=>new V())};
 const extraTextures=await Promise.all([aux.noise,aux.shore,aux.sea,aux.foam,aux.cloud].map(s=>new T.TextureLoader().loadAsync(s)));
 const patina={value:extraTextures[0]},bankDistance={value:extraTextures[1]};
 patina.value.wrapS=patina.value.wrapT=T.RepeatWrapping;patina.value.needsUpdate=true;
@@ -79169,17 +79169,18 @@ if(haven>.5&&stage>1.5){
  c=mix(c,distant*(1.-night*.532),(1.-smoothstep(-.045,.114,down)));
 }
 
- }else{
+ }else if(haven<.5){
  vec3 avg=texture2D(base,uv+texel*vec2(.57,.57)).rgb+texture2D(base,uv+texel*vec2(-.57,.57)).rgb+texture2D(base,uv+texel*vec2(.57,-.57)).rgb+texture2D(base,uv-texel*.57).rgb;
- c=mix(c,avg*.25,mix(mix(.39,.171,haven),.13,lagoon));
+ c=mix(c,avg*.25,mix(.39,.13,lagoon));
  }
- float haze=smoothstep(12.,38.,dist-length(eye)+14.)*(.097+.575*fog)+fog*.315; if(water)haze=.026+fog*.46;
- c=mix(c,sky,clamp(haze,0.,1.));
- if(haven>.5&&stage>1.5&&!water){
-  float scatter=smoothstep(.956,1.57,dist/max(8.,length(eye)));
-  vec3 airTint=mix(vec3(.744,.841,.878),vec3(.106,.127,.208),night);
-  c=mix(c,airTint,.14*scatter);
+ // The weather term is independent of camera zoom.
+ float reachAir=smoothstep(12.,38.,dist-length(eye)+14.);
+ float mist=water?.026+.46*fog:reachAir*(.097+.575*fog)+fog*.315;
+ if(haven>.5&&!water){
+  float distantAir=.041*smoothstep(.14,.92,far)*smoothstep(29.,72.,dist);
+  mist=distantAir+fog*(.315+.575*reachAir);
  }
+ c=mix(c,sky,clamp(mist,0.,1.));
  vec2 screen=uv*vec2(aspect,1.);
  if(rain>.01)c+=vec3(.75,.91,1.)*(drops(screen,1.,false)+drops(screen,1.74,false))*.41*rain;
  if(snow>.01)c=mix(c,vec3(.981,.984,1.),snow*clamp(drops(screen,1.,true)+drops(screen,1.94,true),0.,1.));
@@ -79441,17 +79442,17 @@ const edgeMat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{time:clock,tilt:
  fragmentShader:`varying vec3 C;void main(){gl_FragColor=vec4(C,1.);}`});
 const naturalFrame=new T.Mesh(crown,edgeMat);naturalFrame.frustumCulled=false;frameLayer.add(naturalFrame);
 function renderFringe(){
- edgeUniform.value=look*haven.value*(stage.value===3?1:0);
+ edgeUniform.value=slowLook*look*haven.value*(stage.value===3?1:0);
  if(edgeUniform.value<.004)return;
  edgeMat.uniforms.tilt.value=ay*.01745;edgeMat.uniforms.aspect.value=cam.aspect;
  r.setRenderTarget(vignetteRT);r.render(frameLayer,flat)
 }
 const fxScene=new T.Scene();
 const fx=new T.ShaderMaterial({
- depthTest:false,depthWrite:false,uniforms:{fringe:edgeUniform,nearLeaves:{value:vignetteRT.texture},stage,haven,night,quality,focusDepth,texel:post.uniforms.texel,colorMap:{value:shaded.texture},glowMap:{value:shaded.texture},depthMap:{value:output.depthTexture}},
+ depthTest:false,depthWrite:false,uniforms:{fringe:edgeUniform,nearLeaves:{value:vignetteRT.texture},stage,haven,night,quality,texel:post.uniforms.texel,colorMap:{value:shaded.texture},depthMap:{value:output.depthTexture}},
  vertexShader:post.vertexShader,fragmentShader:`
- varying vec2 uv0;uniform float fringe;uniform sampler2D nearLeaves;uniform sampler2D colorMap,glowMap,depthMap;uniform vec2 texel;
- uniform float night,haven,stage,focusDepth;uniform int quality;
+ varying vec2 uv0;uniform float fringe;uniform sampler2D nearLeaves;uniform sampler2D colorMap,depthMap;uniform vec2 texel;
+ uniform float night,haven,stage;uniform int quality;
  // Depth-aware finish. Occlusion stays in world scale as the camera changes.
 float linearZ(float z){return .8*160./(160.-z*159.2);}
 void main(){
@@ -79459,12 +79460,9 @@ void main(){
  vec4 src=texture2D(colorMap,uv);float z=linearZ(texture2D(depthMap,uv).r);
  vec3 col=src.rgb;
  if(haven>.5 && stage>2.5){
-  float focus=focusDepth;
-  float nearBlur=smoothstep(.0,.36,max(.0,(focus-z)/focus-.065));
-  float farBlur=smoothstep(.11,.62,(z-focus)/focus);
-  float coc=clamp(nearBlur*.92+farBlur*.58,.0,1.);
-  float radius=(.43+smoothstep(.041,.98,coc)*4.58)*min(2.2,float(quality)*.68);
-  vec3 sum=col;float weight=1.,occ=0.;vec3 highlights=vec3(0.);
+  // Never convolve the neighborhood color with the focus distance.
+  float occ=0.;
+  vec3 highlights=vec3(0.);
   int taps=quality==3?12:8;
   vec2 spoke=vec2(.843,.538);
   float localSize=clamp(62./z,1.,7.);
@@ -79478,16 +79476,14 @@ void main(){
    float dz=z-d1;float dz2=z-d2;
    float occluder=smoothstep(.041,.158,max(dz,dz2))*(1.-smoothstep(.14,.56,max(dz,dz2)));
    occ+=occluder*smoothstep(.029,.146,dz+dz2);
-   vec2 at=uv+texel*radius*offset;
-   float adj=linearZ(texture2D(depthMap,at).r);
-   float w=1.-.948*smoothstep(.11,.74,abs(z-adj));
-   vec3 sampled=texture2D(colorMap,at).rgb;
-   sum+=sampled*w;weight+=w;
-   vec3 l=texture2D(glowMap,uv+texel*offset*(10.+13.*night)).rgb;
-   highlights+=max(l-.655,.0)*smoothstep(.53,.88,max(l.r,l.g));
+   // Allow warm lamps to glow at night without spreading bright daylight colors.
+   if(night>.01){
+    vec3 l=texture2D(colorMap,uv+texel*offset*(7.+10.*night)).rgb;
+    float bright=smoothstep(.665,.929,l.r)*smoothstep(.054,.284,l.r-l.b);
+    highlights+=max(l-.605,.0)*bright;
+   }
    spoke=mat2(-.737369,.67549,-.67549,-.737369)*spoke;
   }
-  col=mix(col,sum/weight,clamp(.052+coc*1.39,0.,1.));
   if(src.a>.28&&src.a<.79){
    vec3 support=(texture2D(colorMap,uv+vec2(texel.x,0.)).rgb+texture2D(colorMap,uv-vec2(texel.x,0.)).rgb+
      texture2D(colorMap,uv+vec2(.0,texel.y)).rgb+texture2D(colorMap,uv-vec2(.0,texel.y)).rgb)*.25;
@@ -79497,7 +79493,8 @@ void main(){
    float cavity=clamp(occ/float(taps),.0,1.);
    col*=1.-vec3(.125,.107,.082)*cavity;
   }
-  col+=(.106+.814*night)*highlights/float(taps);
+  col+=.717*night*highlights/float(taps);
+  col+=.061*(1.-night)*col*max(vec3(0.),1.-col);
   vec2 mid=uv-.5;
   col*=1.-mix(.144,.352,night)*pow(length(mid),2.28);
   float value=dot(col,vec3(.2126,.7152,.0722));
@@ -80169,7 +80166,6 @@ function lifecycle(t,dt){
  const scenicHeight=Math.max(22.6,37.6/ratio);
  cam.fov=T.MathUtils.lerp(cam.fov,2*Math.atan(scenicHeight/(2*dist))/rad,look);
  cam.fov=T.MathUtils.lerp(cam.fov,2*Math.atan(seaHeight*.61/(2*dist*az))/rad,coast);cam.updateProjectionMatrix();
- focusDepth.value=dist;
  shift.lerp(new V(...focus),1.-Math.exp(-dt*5.1));
  orbit(cam,pan*(1-travel)+shift.x,T.MathUtils.lerp(-.28+travel*(portrait?.35:-1.72)+shift.y+panY*(1-travel)+look*.57,-.3,coast),T.MathUtils.lerp(1.15-travel*(portrait?.62:1.07)+shift.z+(follow?hero.z*.53:0)*(1-travel)+look*1.46,1.38,coast),elev*rad,ay*rad,dist);
  U.turn.value=ay/20;
