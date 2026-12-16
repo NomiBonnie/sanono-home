@@ -26,7 +26,7 @@ aside{z-index:3}#steps{font-size:12px;padding:0 10px}
 body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-size:20px}
 @media(max-height:530px){#quiet{top:59px}} aside label[hidden]{display:none!important}#retryLook[hidden]{display:none!important}</style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
@@ -77501,7 +77501,7 @@ exports.ZeroSlopeEnding = ZeroSlopeEnding;
 exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 ;return exports})();
-const models=[{"plates": ["../f6ff89a14d7a65ed.jpg", "../11b83c0a675687bf.jpg", "../fc68f2f181c57666.jpg", "../b8b4964e1f796334.jpg", "../3801f063986fe5e6.jpg", "../1b1dd3e2e8a09446.jpg", "../fd40d0c9d45a8e7a.jpg", "../2507141fdfcc3c93.jpg"], "high": "../9592cb16bc59fb0b.bin", "packed": "../71cce70433e2cc2c.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../b57e5af2b279f4f6.bin", "packed": "../f8616f49dd08b255.bin"}];
+const models=[{"plates": ["../3a1153b4f3353980.jpg", "../1ced97b9aba1f865.jpg", "../235a14dbdb25233d.jpg", "../c0dd6a1c74d468b2.jpg", "../b37ca834770a4c8f.jpg", "../c858dd54df5d83fa.jpg", "../a78d2a12d725c995.jpg", "../fc2a54e171460e48.jpg"], "high": "../d0ffd00b310e1cb0.bin", "packed": "../b8c39b7cc60d26fb.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../b57e5af2b279f4f6.bin", "packed": "../f8616f49dd08b255.bin"}];
 const $=q=>document.querySelector(q),el=id=>$('#'+id),canvas=$('canvas'),V=T.Vector3,rad=Math.PI/180,clamp=T.MathUtils.clamp;
 let focus=[0,0,0],shift=new V(),yaw=0,pitch=36,zoom=1.15,walking=false,follow=true,px=-3.56,dir=1,pace=0;
 let limit=12;const far={value:1};
@@ -77572,6 +77572,30 @@ async function boot(){
   }
  }
  g.setAttribute('groundKind',new T.BufferAttribute(ground,1));
+ // Each uncut seven-vertex blade has a stem-relative vector and a local point index.
+ if(index===0){
+  const joint=new Int16Array(nv*4);
+  let total=0;
+  const sprigs={high:[],low:[]};g.userData.sprigs=sprigs;
+  for(let i=0;i<nv;i++){
+   if(tag[i]===3){
+    if(i+6>=nv||tag[i+6]!==3)throw Error('Invalid leaf block');
+    for(let j=0;j<7;j++){
+     for(let a=0;a<3;a++)joint[(i+j)*4+a]=ints[(i+j)*5+a]-ints[i*5+a];
+     joint[(i+j)*4+3]=j;
+    }
+    const x=posA[i*3],y=posA[i*3+1],z=posA[i*3+2];
+    if(z>2.62&&Math.abs(x)<11.7&&y<10.3&&total%41===0)sprigs.high.push(new V(x,y,z));
+    if(z>.069&&z<1.56&&Math.abs(x)<2.61&&y<2.96&&y>-8.92&&Math.abs(y)>1.14&&total%7===0)sprigs.low.push(new V(x,y,z));
+    total++;i+=6;
+   }else if(!tag[i]){
+    const role=bytes[i*10+17]>>4;
+    // Small garden herbs and potted stems move independently of the stone underneath.
+    if((role===8||role===1||role===7||role===3)&&color[i*3+1]>color[i*3]+15&&color[i*3+1]>color[i*3+2]+31)tag[i]=2;
+   }
+  }
+  g.userData.leaves=total;g.setAttribute('leafPivot',new T.BufferAttribute(joint,4))
+ }
  g.userData.kind=new Uint8Array(nv);for(let n=0;n<nv;n++)g.userData.kind[n]=bytes[n*10+17]>>4;
  for(let [n,a,s] of [['position',posA,3],['tint',color,3],['zone',tag,1]])g.setAttribute(n,new T.BufferAttribute(a,s,n==='tint'));
  g.setIndex(new T.BufferAttribute(new Uint32Array(buf.slice(8+nv*10),0,ni),1));
@@ -77598,10 +77622,17 @@ const wingRT=new T.WebGLRenderTarget(512,512,{depthBuffer:false,generateMipmaps:
 const lightPass={wingMask:{value:wingRT.texture},reflecting,mirrorVP,casts,shadowVP,castDepth:{value:sunMap.depthTexture},stage,haven,patina};
 const [,,seaMap,foamMap,cloudMap]=extraTextures;
 seaMap.wrapS=seaMap.wrapT=cloudMap.wrapS=T.RepeatWrapping;
-const maskPass={value:0};
-const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamField:{value:foamMap},cloudSky:{value:cloudMap},quality,schools,mirrorVP,bankDistance,mirrorTex:{value:lakeMirror.texture},tissue:patina,touchPoint:tap};
+const rings={value:Array.from({length:10},()=>new T.Vector4(0,0,-50,0))};
+ let ringSlot=0;
+ function emitWave(x,y,size){
+  rings.value[ringSlot].set(x,y,clock.value,size);
+  ringSlot=(ringSlot+1)%rings.value.length;
+ }
+ const maskPass={value:0};
+const flowerCenters={value:Array.from({length:10},()=>new V())};
+const sceneColor={flowerCenters,rings,maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamField:{value:foamMap},cloudSky:{value:cloudMap},quality,schools,mirrorVP,bankDistance,mirrorTex:{value:lakeMirror.texture},tissue:patina,touchPoint:tap};
 
- const U={...lightPass,lagoon,mapEnabled:{value:0},legalGrid:{value:null},clock,night,warm,wind,cloud,pip,step,angle,far,turn:{value:0}};
+ const U={...lightPass,snow,rings,lagoon,mapEnabled:{value:0},legalGrid:{value:null},clock,night,warm,wind,cloud,pip,step,angle,far,turn:{value:0}};
  function orbit(c,x,y,z,e,a,d){
  c.position.set(x+d*Math.sin(a)*Math.cos(e),y-d*Math.cos(a)*Math.cos(e),z+d*Math.sin(e));c.lookAt(x,y,z);c.updateMatrixWorld()}
  const depths=[],probes=[];
@@ -77619,9 +77650,92 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  attribute vec3 tint;attribute float groundKind;varying float ground;attribute float zone; uniform vec4 contact;uniform vec3 gesture;uniform float stage,haven,lagoon;
  uniform float clock,wind,step,angle;uniform vec3 pip;
  varying vec3 v,p,col; varying float who;
+ attribute vec4 leafPivot;
+ varying vec2 bladeUV;
+ varying float herb;
+ uniform float snow;
+// A compact world-space wave field shared by water, floating flowers and plant tips.
+uniform vec4 rings[10];
+vec2 rippleSlope(vec2 xy,float time,out float height){
+ vec2 slope=vec2(0.);
+ height=0.;
+ for(int j=0;j<10;j++){
+  vec4 event= rings[j];
+  float age=time-event.z;
+  if(age<.0||age>3.8)continue;
+  vec2 spread=xy-event.xy;
+  float r=length(spread);
+  float d=r-1.56*age;
+  float strength=event.w*(1.-smoothstep(.0,3.75,age))*exp(-age*.84-abs(d)*4.05);
+  height+=cos(d*22.)*strength;
+  slope+=spread*(sin(d*22.)*strength/max(r,.014));
+ }
+ return slope;
+}
+// The same displacement drives the main view and its reflection.
+// v always remains at the baked rest coordinate, including during a gust.
+vec3 airOffset(vec3 root,float wave,float brush){
+ float height=max(.0,root.z);
+ float strength=.0039*height+.00243*height*height;
+ return vec3(1.,.374,-.118)*strength*wave*wind+vec3(gesture.xy,.0)*brush*min(.19,height*.092);
+}
+float flutterWave(vec3 root){
+ float w=clock*.912-1.024*root.x-.453*root.y;
+ return .63*sin(w+.63*sin(w*.418+root.z))+.279*sin(w*1.672+root.z*.81)+.142*sin(clock*2.73-root.y*.86);
+}
+float brushed(vec3 root){
+ float delay=length(root-contact.xyz);
+ float age=max(.0,clock-contact.w-delay*.108);
+ return sin(age*7.84)*exp(-age*2.66-delay*.82)*gesture.z;
+}
+void grow(){
+ vec3 base=v;
+ if(zone>2.5&&zone<3.5)base-=leafPivot.xyz/1700.;
+ float wave=flutterWave(base);
+ float brush=brushed(base);
+ float tall=smoothstep(.026,1.42,base.z);
+ if(zone>14.5){
+  p+=airOffset(base,wave,brush);
+  who=15.;
+  return;
+ }
+ if(zone>2.5){
+  float id=leafPivot.w;
+  bladeUV=id<.5?vec2(0.,0.):id<1.5?vec2(.28,.84):id<2.5?vec2(.655,.9):id<3.5?vec2(1.,0.):id<4.5?vec2(.655,-.9):id<5.5?vec2(.28,-.84):vec2(.477,0.);
+  float phi=dot(base,vec3(63.35,77.23,32.87));
+  float flicker=sin(phi+clock*4.34+wave*1.82)+.38*sin(clock*6.54-phi);
+  float swing=(.184*wave+.121*flicker)*wind*(1.-.73*snow)+.548*brush;
+  vec3 D=v-base;
+  // An exact rotation about a fixed horizontal petiole axis preserves blade length.
+  vec3 axis=normalize(vec3(.249*sin(phi)-.363,1.,.12*cos(phi)));
+  float ca=cos(swing),sa=sin(swing);
+  D=D*ca+cross(axis,D)*sa+axis*dot(axis,D)*(1.-ca);
+  p=base+airOffset(base,wave,brush)+D;
+  herb=1.;
+ }else{
+  float tip=clamp(v.z*.95,0.,1.);
+  vec3 offset=airOffset(v,wave,brush);
+  if(zone<1.5)offset+=vec3(.052,.017,-.006)*wave*wind;
+  else offset+=vec3(.091,.033,-.021)*wave*wind*min(.67,tip);
+  p+=offset;
+  if(v.z<-.38&&abs(v.x)<3.22){
+   float crest;
+   vec2 push=rippleSlope(v.xy,clock,crest);
+   float pad=smoothstep(-.749,-.674,v.z);
+   float green=sin(.92*clock+v.y*3.+v.x*.61);
+   p.xy+=pad*(vec2(.017,.009)*green*wind+push*.075);
+   p.z+=pad*(.011*green+.032*crest);
+  }else if(v.z<.46&&abs(v.x)<3.16&&v.z>0.){
+   float crest;
+   vec2 push=rippleSlope(v.xy,clock,crest);
+   p.xy+=.24*push*tip;
+  }
+ }
+}
+
  void main(){
- v=position; p=v; col=tint; who=0.;ground=groundKind;
- if(zone>11.5){
+ v=position; p=v; col=tint; who=0.;ground=groundKind;herb=0.;bladeUV=vec2(0.);
+ if(haven>.5&&((zone>.5&&zone<3.5)||zone>14.5)){grow();}else if(zone>11.5){
   who=zone;
   if(zone<12.5){
    float origin=v.x<.0?-4.57:5.11;
@@ -77666,10 +77780,10 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
  fragmentShader:`
  varying vec3 v,p,col;varying float who;
- varying float ground;uniform sampler2D patina,castDepth;uniform mat4 shadowVP;
+ varying float ground,herb;varying vec2 bladeUV;uniform float snow;uniform sampler2D patina,castDepth;uniform mat4 shadowVP;
  uniform float haven,stage,reflecting,casts;
  uniform float far; uniform mat4 vp3;uniform sampler2D d3,z3,n3; uniform mat4 vp0,vp1,vp2;uniform sampler2D z0,z1,z2,d0,d1,d2,n0,n1,n2;
- uniform float night,warm,turn,cloud,clock,mapEnabled;uniform sampler2D legalGrid; uniform vec3 pip;
+ uniform float night,warm,turn,cloud,clock,mapEnabled,wind;uniform sampler2D legalGrid; uniform vec3 pip;
  // The wing mask contains the actual silhouette, isolated from ground contact shadows.
 // At their flight height a broad penumbra lets the ground color show through.
 uniform sampler2D wingMask;
@@ -77802,6 +77916,13 @@ vec4 projectLight(mat4 vp,sampler2D dep,sampler2D d,sampler2D n,float weight){
  float windShadow=sin(.76*p.x+sin(p.y*.73+clock*.067)+clock*.103)+.47*cos(.41*p.y+.93*p.x+clock*.172)+.24*sin(2.66*p.y+.31*p.x+clock*.22);
  float shadeLeaf=1.-smoothstep(-.8,.57,windShadow);
  float earth=(1.-smoothstep(.0,.28,abs(p.z)))*smoothstep(.28,.92,abs(norm.z));
+ if(haven>.5&&earth>.05&&stage>1.5){
+  float proximity=max(smoothstep(5.55,8.38,abs(p.x))*smoothstep(.8,4.61,p.y),1.-smoothstep(.019,1.121,abs(abs(p.x)-2.21)));
+  vec2 flickUV=p.xy*.279+.021*wind*vec2(sin(.923*clock-.86*p.x),cos(.71*clock-.472*p.y));
+  vec3 pattern=texture2D(patina,flickUV).rgb;
+  float holes=smoothstep(.432,.68,pattern.g*.82+.273*pattern.b);
+  c*=1.+(.093*holes-.077)*earth*proximity*(1.-cloud)*(1.-night);
+ }
  // Retain soft sky fill without tinting the entire yard blue.
  float daylight=(1.-night)*(1.-warm);
  c*=mix(vec3(1.),vec3(.932,.956,.986),shadeLeaf*(1.-night)*(.08+.92*earth));
@@ -77912,6 +78033,48 @@ if(haven>.5&&who<.5){
  c=finishSurface(c,v,norm,ground,col,.0,sunFill);
 }
 
+if(haven>.5&&herb>.5){
+ // Keep sheltered leaves cool, with warm translucent upper edges and narrow veins.
+ vec3 leafN=normalize(cross(dFdx(p),dFdy(p)));
+ vec3 lightDir=normalize(vec3(-.67,-.371,.834));
+ float lit=abs(dot(leafN,lightDir));
+ float value=dot(c,vec3(.21,.715,.075));
+ float occlusion=smoothstep(.128,.693,value);
+ float height=smoothstep(.21,5.68,v.z);
+ float young=smoothstep(.25,.84,col.g);
+ vec3 transmitted=mix(vec3(.612,.772,.839),vec3(1.073,1.042,.949),.69*lit+.31*height);
+ vec3 layer=col*transmitted*(.613+.485*occlusion);
+ vec3 leaves=mix(c,layer,.408);
+ leaves*=mix(vec3(.686,.79,.821),vec3(.982,.988,1.032),smoothstep(.15,.61,value));
+ float point=bladeUV.x,vein=abs(bladeUV.y);
+ float downscale=1.-smoothstep(.114,.68,fwidth(vein));
+ float rib=(1.-smoothstep(.0,.067,vein))*(1.-point);
+ float veins=1.-smoothstep(.01,.129,abs(fract((point-vein*.218)*7.9)-.5));
+ float spec=pow(max(dot(leafN,normalize(lightDir+normalize(cameraPosition-p))),0.),13.);
+ leaves+=vec3(.075,.107,.027)*young*downscale*(rib+.43*veins);
+ leaves+=vec3(.166,.164,.083)*occlusion*(.36*point+.752*spec);
+ leaves+=vec3(.041,.056,.043)*lit*young*occlusion;
+ float sunPatch=texture2D(patina,v.xy*.159+vec2(v.z*.091,-v.z*.077)).g;
+ leaves=mix(vec3(dot(leaves,vec3(.213,.715,.072))),leaves,.864);
+ leaves*=.852+.227*sunPatch;
+ leaves+=vec3(.006,.023,.047)*(1.-occlusion);
+ leaves-=max(leaves-.783,vec3(0.))*.263;
+ leaves=mix(leaves,vec3(.793,.868,.918),snow*smoothstep(.39,.96,leafN.z)*.73);
+ c=mix(c,leaves,daylight*(1.-.35*cloud));
+}
+if(haven>.5&&who>14.5){
+ vec2 bark=vec2((v.x*.923+v.y*.618+.078*sin(v.z*3.3)),v.z);
+ vec3 streak=texture2D(patina,bark*vec2(.74,.083)).rgb;
+ vec3 furrow=texture2D(patina,bark*vec2(1.881,.254)+.128*streak.rg).rgb;
+ float trench=1.-smoothstep(.012,.079,abs(furrow.r+streak.g*.537-.652));
+ float moss=smoothstep(.56,.875,streak.b+.263*furrow.g)*smoothstep(.14,.714,norm.z);
+ float bounce=.43+.57*max(dot(norm,normalize(vec3(-.73,-.483,.768))),0.);
+ vec3 grainLight=col*vec3(.85,.886,.95)*bounce+vec3(.067,.072,.068);
+ c=mix(c,max(c,grainLight),.58*(1.-night));
+ c*=.918+.224*streak.g+.24*(furrow.r-.5)-.203*trench;
+ c=mix(c,c*vec3(.63,1.213,.647),moss*.73);
+}
+
 if(haven>.5&&casts>.5&&reflecting<.5&&night<.92){
  vec4 d=shadowVP*vec4(p,1.);
  vec3 q=d.xyz/d.w*.5+.5;
@@ -77933,7 +78096,7 @@ if(haven>.5&&casts>.5&&reflecting<.5&&night<.92){
   bool floorHit=abs(norm.z)>.55&&(abs(v.z-floorZ)<.094||(v.y< -4.6&&v.z<0.&&v.z>-.48));
   c=mask>.5&&floorHit?mix(c,vec3(.219,.932,.675),.55):mix(c,vec3(.047,.103,.15),.39);
  }
- gl_FragColor=vec4(c,1.);}`});
+ gl_FragColor=vec4(c,herb>.5&&reflecting<.5?.57:1.);}`});
  const direct=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:plated.vertexShader,
  fragmentShader:`// Same hand-painted light function as the tower study, in the neighborhood's Z-up coordinates.
 varying vec3 v,p,col; varying float who;
@@ -78027,17 +78190,44 @@ vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,f
 }
 
 float keyLight(vec3 x,vec3 n){
- vec3 q=(shadowVP*vec4(x+n*.019,1.)).xyz*.5+.5;
- if(casts<.5||min(q.x,q.y)<.003||max(q.x,q.y)>.997)return 1.;
- vec2 f=fract(q.xy*2048.-.5);vec2 a=q.xy-f/2048.;
- float visible=0.;
- for(int i=0;i<2;i++)for(int j=0;j<2;j++){
-  vec2 s=vec2(float(i),float(j));
-  float d=texture2D(castDepth,a+s/2048.).r;
-  vec2 k=mix(1.-f,f,s);
-  visible+=k.x*k.y*smoothstep(-.00065,.00056,d-q.z+.00045);
+ // Blocker search and receiver-plane compensation in the orthographic sun map.
+ // A canopy casts a wide penumbra. A step close to the turf still feels grounded.
+ vec3 q=(shadowVP*vec4(x+n*.009,1.)).xyz*.5+.5;
+ float border=min(min(q.x,q.y),min(1.-q.x,1.-q.y));
+ if(casts<.5||border<.002)return 1.;
+ vec3 L=normalize(vec3(-.68,-.51,.89));
+ vec3 U=vec3(.6,-.8,.0),V=cross(L,U);
+ float face=dot(n,L);
+ if(face<-.19)return 1.;
+ vec2 gradient=clamp(vec2(dot(n,U),dot(n,V))*(32.143/61.8)/max(.24,face),-1.64,1.64);
+ vec2 texel=vec2(1./2048.);
+ float bias=.00034+.00019*min(1.,length(gradient));
+ float total=.0,mean=.0;
+ vec2 spoke=vec2(1.,.0);
+ mat2 spin=mat2(-.737369,.67549,-.67549,-.737369);
+ for(int j=0;j<7;j++){
+  vec2 delta=texel*spoke*(float(j)*1.15);
+  float gap=q.z+dot(delta,gradient)-texture2D(castDepth,q.xy+delta).r;
+  float weight=smoothstep(bias,bias+.00043,gap);
+  mean+=min(.092,max(0.,gap))*weight;
+  total+=weight;spoke=spin*spoke;
  }
- return visible;
+ float blocker=61.8*mean/max(.53,total);
+ float radius=1.62+10.2*(1.-exp(-blocker*.83));
+ float shade=0.,weights=0.;
+ vec2 locator=vec2(.839,.544);
+ int taps=reflecting>.5?8:16;
+ for(int j=0;j<16;j++){
+  if(j==taps)break;
+  float area=(float(j)+.37)/float(taps);
+  vec2 delta=texel*locator*sqrt(area)*radius;
+  float gap=q.z+dot(gradient,delta)-texture2D(castDepth,q.xy+delta).r;
+  float w=1.-.68*area;
+  shade+=w*smoothstep(bias-.00033,bias+.00057,gap);
+  weights+=w;locator=spin*locator;
+ }
+ float amount=shade/weights;
+ return 1.-amount*(.835-.081*smoothstep(.3,1.65,blocker))*smoothstep(.002,.018,border)*(1.-.27*cloud);
 }
 float pool(vec2 xy,vec2 at,vec2 width){
  vec2 z=(xy-at)/width;
@@ -78050,7 +78240,7 @@ void main(){
  float skylight=.5+.5*n.z;
  float openness=keyLight(p,n);
  float raw=clamp(.79*incidence+.24,0.,1.);
- float sun=(.58*smoothstep(-.067,.23,incidence)+.42*raw)*openness;
+ float sun=(.414*smoothstep(-.174,.354,incidence)+.586*raw)*openness;
  vec3 paint=col;
  float foliage=smoothstep(.014,.105,col.g-col.r)*smoothstep(.12,.249,col.g-col.b);
  float turf=1.-smoothstep(.011,.033,abs(p.z));
@@ -78063,8 +78253,8 @@ void main(){
   if(col.b>col.r*1.3)paint=col*vec3(.816,1.19,1.34);
  }
  float glass=(1.-smoothstep(.028,.089,length(col-vec3(.218,.286,.337))))*step(13.5,who);
- vec3 fill=vec3(.33,.455,.69)+vec3(.24,.236,.198)*skylight;
- vec3 shadow=paint*(fill*.92)+vec3(.046,.066,.094);
+ vec3 fill=vec3(.415,.536,.739)+vec3(.197,.195,.171)*skylight;
+ vec3 shadow=paint*(fill*.957)+vec3(.048,.068,.091);
  vec3 lit=paint*vec3(1.038,.996,.944)*(.9+.155*raw)+vec3(.022,.016,.008);
  vec3 c=mix(shadow,lit,sun);
  c+=foliage*vec3(.076,.046,.001)*sun;
@@ -78072,7 +78262,7 @@ void main(){
  vec2 baseW=max(abs(p.xy-vec2(-5.,4.96))-vec2(1.58,1.54),vec2(0.));
  vec2 baseE=max(abs(p.xy-vec2(5.37,5.49))-vec2(1.58,1.54),vec2(0.));
  float contact=min(dot(baseW,baseW),dot(baseE,baseE));
- c*=1.-.17*exp(-contact*2.46)*(1.-smoothstep(.0,.42,abs(p.z)));
+ c*=1.-.134*exp(-contact*1.91)*(1.-smoothstep(.0,.42,abs(p.z)));
  if(who>13.5)c*=mix(.819,1.,smoothstep(.01,.825,p.z));
  if(who>11.5&&who<12.5){
   float west=1.-step(0.,v.x);
@@ -78358,7 +78548,26 @@ function swim(t){
  return (1.-smoothstep(.004,.047,abs(off.x)))*(1.-smoothstep(.08,.44,abs(off.y)))*smoothstep(.69,1.,v);}
 
  uniform sampler2D waterNoise,foamField,cloudSky;
- uniform float lagoon,maskPass;
+ uniform float lagoon,maskPass;uniform vec3 flowerCenters[10];
+// A compact world-space wave field shared by water, floating flowers and plant tips.
+uniform vec4 rings[10];
+vec2 rippleSlope(vec2 xy,float time,out float height){
+ vec2 slope=vec2(0.);
+ height=0.;
+ for(int j=0;j<10;j++){
+  vec4 event= rings[j];
+  float age=time-event.z;
+  if(age<.0||age>3.8)continue;
+  vec2 spread=xy-event.xy;
+  float r=length(spread);
+  float d=r-1.56*age;
+  float strength=event.w*(1.-smoothstep(.0,3.75,age))*exp(-age*.84-abs(d)*4.05);
+  height+=cos(d*22.)*strength;
+  slope+=spread*(sin(d*22.)*strength/max(r,.014));
+ }
+ return slope;
+}
+
 float ramp(float a,float b,float x){return smoothstep(a,b,x);}
 vec3 skyColor(vec3 dir){
  float yaw=atan(dir.x,-dir.z);
@@ -78542,7 +78751,9 @@ if(haven>.5 && stage>1.5 && down>.001){
  float timeSince=t-touchPoint.z;
  float front=length(delta)-timeSince*1.95;
  float arrival=sin(front*26.)*exp(-timeSince*.93-abs(front)*3.75);
- vec2 contactWave=delta/max(.005,length(delta))*arrival;
+ float ringHeight;
+ vec2 contactWave=rippleSlope(h,t,ringHeight);
+ arrival=ringHeight;
  vec2 fishWaves=vec2(.0);float bubbles=0.,fishShade=0.;
  if(creek>.03){
   for(int i=0;i<6;i++){
@@ -78560,6 +78771,7 @@ if(haven>.5 && stage>1.5 && down>.001){
  vec2 normals=.834*(surface.rg-.5)+.461*(reefNoise.bg-.5)+.77*contactWave+.33*fishWaves;
  normals=mix(normals,.682*normals+.31*(streamlet.rg-.5)+contactWave*.43,creek);
  vec2 warp=normals*vec2(.014/aspect,.013)*waves;
+ warp+=contactWave*vec2(.021/aspect,.018)*waves;
  vec4 under=texture2D(base,uv);
  float scales=1.-smoothstep(.063,.224,abs(under.a-.46));
  vec3 bottom=texture2D(base,uv+warp*mix(.414,.088,scales)).rgb;
@@ -78605,7 +78817,7 @@ if(haven>.5 && stage>1.5 && down>.001){
  float fresnel=.611+.358*pow(1.-angle,1.76);
  float reflectMask=objects.a*smoothstep(.0,.02,min(min(reflectionUV.x,1.-reflectionUV.x),min(reflectionUV.y,1.-reflectionUV.y)));
  wetColor=mix(wetColor,skyReflection,skyLight*(1.-.65*isKoi));
- wetColor=mix(wetColor,objects.rgb*vec3(.721,.805,.859),fresnel*reflectMask*(1.-.647*isKoi));
+ wetColor=mix(wetColor,objects.rgb*vec3(.721,.805,.859),fresnel*reflectMask*(1.-.647*isKoi)*(1.-.19*abs(ringHeight)));
  wetColor+=vec3(.103,.151,.157)*(surface.b-.45)*waves;
  wetColor+=vec3(.029,.038,.05)*(silk.g-.449)*.92;
  vec2 scud=vec2(arc*2.73,down*19.)+vec2(-t*.004,t*.056);
@@ -78617,6 +78829,22 @@ if(haven>.5 && stage>1.5 && down>.001){
  float phase=depth+.074*sin(2.32*h.x+1.079*h.y+t*1.335)+.116*(reefNoise.b-.5);
  float strand=1.-smoothstep(.009,.079+footprint*.22,abs(phase-.108));
  float roll=1.-smoothstep(.008,.056+footprint*.22,abs(phase-.216-.095*surface.g));
+ float shadeEdge=1.-smoothstep(.013,.629,bank+.069*surface.r);
+ float duck=texture2D(tissue,h*.179+warp*4.1+vec2(t*.003,0.)).b;
+ float canopyShade=shadeEdge*(.38+duck*.719)*(.74+.26*objects.a);
+ wetColor*=1.-vec3(.294,.187,.104)*canopyShade*(1.-.75*isKoi);
+ float shadowPetal=0.;
+ if(creek>.05){
+  for(int j=0;j<10;j++){
+   vec2 from=h-flowerCenters[j].xy;
+   float scale=flowerCenters[j].z;
+   vec2 shift=from-vec2(.037,.024);
+   shadowPetal+=1.-smoothstep(.21*scale,1.46*scale,length(shift));
+   float edge=abs(length(from)-scale*(1.145+.119*sin(t*2.236+float(j)*1.41)));
+   wetColor+=vec3(.141,.176,.153)*(1.-smoothstep(.002,.021+footprint*.41,edge))*waves;
+  }
+ }
+ wetColor*=1.-.254*min(1.,shadowPetal);
  float spume=(.64*strand+.38*roll)*smoothstep(.24,.66,reefNoise.r+.04)*waves;
  float crest=pow(clamp(dot(normalize(vec3(normals*.43,1.)),normalize(-ray+normalize(vec3(-.62,-.28,.775)))),.0,1.),130.);
  float spark=smoothstep(.64,.89,surface.r*.36+reefNoise.g*.733+.136*streamlet.g);
@@ -78656,7 +78884,9 @@ if(haven>.5&&stage>1.5){
  vec2 screen=uv*vec2(aspect,1.);
  if(rain>.01)c+=vec3(.75,.91,1.)*(drops(screen,1.,false)+drops(screen,1.74,false))*.41*rain;
  if(snow>.01)c=mix(c,vec3(.981,.984,1.),snow*clamp(drops(screen,1.,true)+drops(screen,1.94,true),0.,1.));
- gl_FragColor=vec4(c,water&&maskPass>.5?0.:1.);}`});
+ float coverage=texture2D(base,uv).a;
+ bool blade=!water&&abs(coverage-.57)<.171;
+ gl_FragColor=vec4(c,maskPass>.5?(water?0.:blade?.57:1.):1.);}`});
  screen.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 // Close branches use their own low-resolution pass. Their roots stay outside the playable area.
 const frameLayer=new T.Scene(),vignetteRT=new T.WebGLRenderTarget(360,240,{minFilter:T.LinearFilter,depthBuffer:true});
@@ -78683,44 +78913,224 @@ for(let flip of [-1,1])for(let limb=0;limb<10;limb++){
 }
 const crown=new T.BufferGeometry();
 crown.setAttribute('position',new T.Float32BufferAttribute(leaves,3));crown.setAttribute('color',new T.Float32BufferAttribute(tones,3));crown.setIndex(faces);
-// Pollen in direct light and a few falling leaves below the actual contact point.
+// Masses stay small and pooled. Ripples live in world space, including when the camera orbits.
 const contact={value:new T.Vector4(0,0,0,-20)},gesture={value:new T.Vector3(0,0,1)};
-let downTime=0;
+let downTime=0,fallCursor=0,releaseAt=0,emissions=0;
+let driftSeed=317;
+const natureRandom=()=>((driftSeed=Math.imul(driftSeed,1664525)+1013904223>>>0)/4294967296);
+const bankWidth=y=>2.16+.22*Math.sin(1.99*y)+.28*Math.cos(.941*y);
+const ferry=new T.Object3D();
+function floraMesh(flower,capacity){
+ const coords=[],colors=[],indices=[];
+ function add(x,y,z,color){coords.push(x,y,z);colors.push(...color);return coords.length/3-1}
+ function lamina(x,y,z,angle,length,w,bend,color){
+  const u=Math.cos(angle),v=Math.sin(angle);
+  const start=coords.length/3;
+  for(const [along,across,ridge] of [[0,0,0],[.31,.83,.11],[.76,.9,.23],[1,0,.43],[.76,-.9,.23],[.31,-.83,.11],[.47,0,.34]]){
+   const tone=.72+.226*along+.173*(across<=0?1:0);
+   add(x+length*along*u-w*across*v,y+length*along*v+w*across*u,z+ridge*bend,color.map(c=>c*tone))
+  }
+  for(let j=0;j<6;j++)indices.push(start+j,start+((j+1)%6),start+6)
+ }
+ if(flower){
+  for(let j=0;j<13;j++){
+   const inner=j>=8;
+   lamina(0,0,.008*j,2.4*j,inner?.764:1,.33,inner?1.54:.783,inner?[1,.771,.753]:[1,.62,.677])
+  }
+  const c=add(0,0,.294,[1,.89,.329]);
+  for(let j=0;j<10;j++){
+   add(.229*Math.cos(.62832*j),.229*Math.sin(.62832*j),.184,[1,.605,.081]);
+   indices.push(c,c+1+j,c+1+(j+1)%10)
+  }
+ }else lamina(-.5,0,0,0,1,.279,.139,[1,1,1]);
+ const g=new T.BufferGeometry();
+ g.setAttribute('position',new T.Float32BufferAttribute(coords,3));
+ g.setAttribute('petalColor',new T.Float32BufferAttribute(colors,3));g.setIndex(indices);
+ const mat=new T.ShaderMaterial({uniforms:{night,cloud,warm},side:T.DoubleSide,vertexShader:`
+  attribute vec3 petalColor;varying vec3 pigment;varying vec3 world;
+  void main(){
+   vec4 point=instanceMatrix*vec4(position,1.);world=point.xyz;
+   pigment=petalColor*instanceColor;gl_Position=projectionMatrix*viewMatrix*point;
+  }`,fragmentShader:`
+  uniform float night,cloud,warm;varying vec3 pigment,world;
+  void main(){
+   vec3 n=normalize(cross(dFdx(world),dFdy(world)));
+   float lum=.819+.233*abs(dot(n,normalize(vec3(-.7,-.35,1.))));
+   vec3 rgb=pigment*lum*mix(vec3(1.),vec3(.353,.475,.754),night);
+   rgb*=1.-.156*cloud;
+   gl_FragColor=vec4(rgb+vec3(.12,.032,.0)*warm,1.);
+  }`});
+ const instances=new T.InstancedMesh(g,mat,capacity);
+ instances.instanceMatrix.setUsage(T.DynamicDrawUsage);
+ instances.frustumCulled=false;instances.layers.enable(1);scene.add(instances);
+ instances.count=0;return instances
+}
+const floret=floraMesh(true,10),drifters=floraMesh(false,94);
+const colorsOfFall=[[.689,.748,.191],[.88,.68,.168],[.895,.746,.327],[.981,.731,.673],[.998,.941,.739],[.441,.691,.231]];
+const falling=Array.from({length:62},()=>({alive:false}));
+const blooms=Array.from({length:10},(_,i)=>({
+ k:i%2?1:-1, y:-8.61+i*1.218,y0:-8.61+i*1.218,
+ side:.319+.529*natureRandom(),r:.107+.066*natureRandom(),phase:6.28*natureRandom(),
+ x:0,dx:0,dy:0,vx:0,vy:0,tilt:0
+}));
+const loose=Array.from({length:31},(_,i)=>({x:(i%2?1:-1)*(.343+natureRandom()*.948),y:2.8-natureRandom()*12.77,s:.061+.069*natureRandom(),phase:i*2.42}));
+const tintTemp=new T.Color();
+function putFoliage(mesh,x,y,z,len,rx,ry,rz,rgb){
+ const i=mesh.count++;
+ ferry.position.set(x,y,z);ferry.rotation.set(rx,ry,rz,'ZYX');ferry.scale.setScalar(len);ferry.updateMatrix();
+ mesh.setMatrixAt(i,ferry.matrix);mesh.setColorAt(i,tintTemp.setRGB(...rgb))
+}
+function shed(x,y,z,gust,flower=false){
+ const leaf=falling[fallCursor++%falling.length];
+ const seed=natureRandom()*6.28;
+ Object.assign(leaf,{alive:true,x,y,z,phase:seed,age:0,ground:0,water:false,
+  tint:colorsOfFall[flower?3+(fallCursor%2):fallCursor%6],
+  size:(flower?.078:.164)+natureRandom()*.081,spin:natureRandom()*.95+.655,
+  vx:Math.cos(seed)*gust,vy:Math.sin(seed)*gust,vz:.074+gust*.289})
+}
 function touchLeaf(p,force){
  contact.value.set(p.x,p.y,p.z,clock.value);
  gesture.value.set(Math.cos(ay*rad),Math.sin(ay*rad),force);
+ if(haven.value)for(let j=0;j<6;j++)shed(p.x,p.y,p.z+.082,force*(.483+.695*natureRandom()),j%3===1);
 }
-const moteGeo=new T.BufferGeometry(),motes=new Float32Array(142*3);
-for(let i=0;i<motes.length;i+=3){motes[i]=rand2()*22-11;motes[i+1]=rand2()*17-9;motes[i+2]=rand2()*3.3+.126}
-moteGeo.setAttribute('position',new T.BufferAttribute(motes,3));
-const pollen=new T.Points(moteGeo,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{time:clock,night,wind,stage,haven,contact,gesture},
- vertexShader:`uniform float time,night,wind,stage,haven;
- uniform vec4 contact;uniform vec3 gesture;varying float a;varying float leaf;
- void main(){
- float i=float(gl_VertexID);
- vec3 p=position;
- bool burst=i<14.;
- leaf=burst?1.:0.;
- if(burst){
-  float d=clamp((time-contact.w-.039*i)*.36,0.,1.);
-  p=contact.xyz+vec3(.393*sin(17.*i),.389*cos(i*23.),.178);
-  p+=vec3((.88*gesture.z+.473*wind)*d+.22*sin(i+d*12.),d*cos(i*8.51),.39*sin(5.*d)-d*d*2.34);
-  a=smoothstep(.0,.11,d)*(1.-smoothstep(.57,.98,d))*smoothstep(.0,.24,p.z);
- }else{
-  p.xy+=vec2(.549*sin(time*.43+i*1.53),.44*cos(time*.61+i));
-  p.z+=.16*cos(time*1.25+i*7.);
-  a=.51*pow(.5+.5*sin(i*2.401+time*.894),1.5)+night*.24;
+function surfaceAt(x,y,t,answer){
+ let dx=0,dy=0,height=0;
+ for(const event of rings.value){
+  const age=t-event.z;
+  if(age<0||age>3.8)continue;
+  const a=x-event.x,b=y-event.y,r=Math.sqrt(a*a+b*b),d=r-1.56*age;
+  if(Math.abs(d)>1.38)continue;
+  const u=Math.min(age/3.75,1),weight=event.w*(1-u*u*(3-2*u))*Math.exp(-age*.84-Math.abs(d)*4.05);
+  const s=Math.sin(22*d)*weight/Math.max(.014,r);
+  dx+=a*s;dy+=b*s;height+=weight*Math.cos(d*22.)
  }
- vec4 mv=modelViewMatrix*vec4(p,1.);
- gl_Position=projectionMatrix*mv;
- gl_PointSize=clamp((burst?5.5:1.7)*24./max(1.,-mv.z),.872,10.);
- a*=haven*step(2.5,stage);
- }`,fragmentShader:`varying float a,leaf;uniform float time,night;
+ answer.set(dx,dy,height)
+}
+const waterMotion=new V();
+function drift(t,dt){
+ const show=!!haven.value&&stage.value>=2;
+ floret.visible=drifters.visible=show;
+ if(!show)return;
+ floret.count=drifters.count=0;
+ const breeze=wind.value;
+ const source=land.geometry.userData.sprigs;
+ if(t>=releaseAt&&source){
+  const brook=emissions%3===0;
+  const points=brook?source.low:source.high;
+  if(points.length){
+   const p=points[Math.floor(natureRandom()*points.length)];
+   shed(p.x,p.y,p.z,.14+.13*breeze,emissions%4===1);
+   if(brook){
+    const a=falling[(fallCursor-1)%falling.length];a.vx=-Math.sign(p.x)*1.36;a.vy=-.269;
+   }
+  }
+  releaseAt=t+(.376+.432*natureRandom())/(.846+.449*breeze);
+  emissions++;
+ }
+ for(const leaf of falling){
+  if(!leaf.alive)continue;
+  const S=leaf.phase,A=leaf.age+=dt;
+  let rx=.16,ry=.011,rz=S;
+  if(!leaf.ground){
+   const wave=A*3.14*leaf.spin+S;
+   leaf.vx+=((.328*breeze+.548*Math.cos(wave))-leaf.vx)*dt*1.13;
+   leaf.vy+=(.393*Math.sin(wave*.845)-leaf.vy)*dt*1.183;
+   leaf.vz+=(-2.65-(2.354+.879*Math.cos(wave))*leaf.vz)*dt;
+   leaf.x+=leaf.vx*dt;leaf.y+=leaf.vy*dt;leaf.z+=leaf.vz*dt;
+   rx=.79*Math.sin(wave);ry=.28+.787*Math.cos(wave*1.17);rz+=A*leaf.spin*2.56;
+   const wet=leaf.y<3.06&&Math.abs(leaf.x)<bankWidth(leaf.y)-.163;
+   if(leaf.z<=(wet?-.719:.036)){
+    leaf.ground=A;leaf.water=wet;
+    if(wet)emitWave(leaf.x,leaf.y,.33+.206*leaf.size);
+    else if(leaf.z<-.134){leaf.alive=false;continue}
+   }
+  }
+  const rest=A-leaf.ground;
+  const span=leaf.water?5.6:1.69;
+  if(leaf.ground){
+   if(rest>span){leaf.alive=false;continue}
+   if(leaf.water){
+    surfaceAt(leaf.x,leaf.y,t,waterMotion);
+    leaf.x+=dt*(.053*Math.sin(t+S)+waterMotion.x*.545);
+    leaf.y+=dt*(-.276+.583*waterMotion.y);
+    leaf.z=-.714+.009*Math.sin(S+t*3.4)+.019*waterMotion.z;
+    rx=waterMotion.x*.35;ry=waterMotion.y*.32;rz+=rest*.391;
+   }else{leaf.z=.034;rx=ry=0}
+  }
+  const fade=leaf.ground?Math.min(1,(span-rest)*1.51):Math.min(1,A*5);
+  putFoliage(drifters,leaf.x,leaf.y,leaf.z,leaf.size*fade,rx,ry,rz,leaf.tint)
+ }
+ for(let i=0;i<loose.length;i++){
+  const a=loose[i];
+  surfaceAt(a.x,a.y,t,waterMotion);
+  a.x+=(waterMotion.x*.86+.044*Math.sin(t*.871+a.phase))*dt;
+  a.y-=(.169+.068*breeze-.685*waterMotion.y)*dt;
+  a.x=clamp(a.x,-bankWidth(a.y)+.346,bankWidth(a.y)-.346);
+  if(a.y<-10.14)a.y=2.7;
+  let scale=clamp(Math.min(2.7-a.y,a.y+10.14)*1.8,.0,1.);
+  putFoliage(drifters,a.x,a.y,-.72+.016*waterMotion.z,a.s*scale,.105+waterMotion.x*.215,waterMotion.y*.271,a.phase+t*.426,colorsOfFall[i%6])
+ }
+ for(let i=0;i<blooms.length;i++){
+  const a=blooms[i];
+  a.y=a.y0+.187*Math.sin(.393*t+a.phase)+a.dy;
+  a.x=a.k*(bankWidth(a.y)-a.side-.164*Math.cos(.52*t+a.phase))+a.dx;
+  surfaceAt(a.x,a.y,t,waterMotion);
+  const damp=Math.exp(-dt*2.154);
+  a.vx=(a.vx+dt*(-a.dx*2.61+waterMotion.x*5.94))*damp;
+  a.vy=(a.vy+dt*(-a.dy*2.61+waterMotion.y*5.94))*damp;
+  a.dx+=dt*(a.vx+.266*waterMotion.x);a.dy+=dt*(a.vy+.266*waterMotion.y);
+  a.tilt=.115*Math.sin(1.67*t+a.phase)+waterMotion.z*.383;
+  flowerCenters.value[i].set(a.x,a.y,a.r);
+  putFoliage(floret,a.x,a.y,-.699+.009*Math.cos(1.93*t+a.phase)+waterMotion.z*.039,a.r,a.tilt,waterMotion.y*.377,t*.18+a.phase,i%3===0?[1.,1.27,1.15]:[1.,.908,.971])
+ }
+ for(const inst of [drifters,floret]){
+  inst.instanceMatrix.needsUpdate=true;
+  if(inst.instanceColor)inst.instanceColor.needsUpdate=true;
+ }
+}
+// Depth-tested additive motes drawn after the water pass. No changes to canvas alpha.
+const duskLayer=new T.Scene(),glowGeo=new T.BufferGeometry(),seeds=new Float32Array(166*3);
+for(let i=0;i<166;i++){
+ const side=i%2?1:-1,bank=i%3===0;
+ const y=-8.85+natureRandom()*17.32;
+ seeds.set([side*(bank?bankWidth(y)+natureRandom()*.69:2.51+8.09*natureRandom()),y,.229+natureRandom()*(y>3.4?3.453:1.918)],i*3)
+}
+glowGeo.setAttribute('position',new T.BufferAttribute(seeds,3));
+const glowMotes=new T.Points(glowGeo,new T.ShaderMaterial({
+ transparent:true,depthTest:false,depthWrite:false,blending:T.AdditiveBlending,
+ uniforms:{texel:post.uniforms.texel,depthTex:{value:output.depthTexture},clock,night,wind,rain,snow},
+ vertexShader:`
+ uniform float clock,night,wind,rain,snow;
+ varying float energy;
  void main(){
- vec2 d=gl_PointCoord-.5;
- if(leaf>.5){d=mat2(cos(time*4.),-sin(time*4.),sin(time*4.),cos(time*4.))*d;d.x*=2.5;}
- gl_FragColor=vec4(mix(vec3(1.,.945,.71),vec3(.859,.735,.341),leaf),a*(1.-smoothstep(.094,.5,length(d))));}`}));
-pollen.frustumCulled=false;scene.add(pollen);
+  float i=float(gl_VertexID);
+  vec3 p=position;
+  float phase=i*2.448+clock*(.623+.238*sin(i*7.61));
+  p+=vec3(.474*sin(phase*1.11)+.327*wind*sin(clock*.41+i),.349*cos(phase*.81),.204*sin(phase*1.64));
+  float glimmer=pow(.5+.5*sin(phase*2.57+.32*sin(phase*3.11)),4.);
+  vec4 mv=modelViewMatrix*vec4(p,1.);
+  gl_Position=projectionMatrix*mv;
+  energy=(.173+.842*glimmer)*(1.-.43*min(rain+snow,1.));
+  gl_PointSize=clamp((.036+.144*night+.092*glimmer)*projectionMatrix[1][1]*529./max(.1,-mv.z),2.,22.);
+ }`,fragmentShader:`
+ uniform sampler2D depthTex;
+ uniform vec2 texel;
+ uniform float night;
+ varying float energy;
+ void main(){
+  float z=texture2D(depthTex,gl_FragCoord.xy*texel).r;
+  if(z<gl_FragCoord.z-.000007)discard;
+  float d=length(gl_PointCoord-.5);
+  float head=1.-smoothstep(.012,.173,d);
+  float aura=exp(-d*d*13.7)*(1.-smoothstep(.368,.5,d));
+  vec3 rgb=mix(vec3(1.,.972,.777),vec3(.83,1.,.387),night);
+  gl_FragColor=vec4(rgb,(head+.484*aura)*energy*(.606+.587*night));
+ }`}));
+glowMotes.frustumCulled=false;duskLayer.add(glowMotes);
+function atmosphere(){
+ if(!haven.value||stage.value<3)return;
+ r.autoClear=false;r.render(duskLayer,cam);r.autoClear=true
+}
 
 const edgeMat=new T.ShaderMaterial({side:T.DoubleSide,uniforms:{time:clock,tilt:{value:0},wind,night,aspect:{value:1}},
  vertexShader:`attribute vec3 color; varying vec3 C;uniform float time,tilt,wind,night,aspect;
@@ -78779,7 +79189,12 @@ void main(){
    spoke=mat2(-.737369,.67549,-.67549,-.737369)*spoke;
   }
   col=mix(col,sum/weight,clamp(.052+coc*1.39,0.,1.));
-  if(src.a>.7){
+  if(src.a>.28&&src.a<.79){
+   vec3 support=(texture2D(colorMap,uv+vec2(texel.x,0.)).rgb+texture2D(colorMap,uv-vec2(texel.x,0.)).rgb+
+     texture2D(colorMap,uv+vec2(.0,texel.y)).rgb+texture2D(colorMap,uv-vec2(.0,texel.y)).rgb)*.25;
+   col-=max(col-support-vec3(.16),vec3(.0))*.65;
+  }
+  if(src.a>.79){
    float cavity=clamp(occ/float(taps),.0,1.);
    col*=1.-vec3(.125,.107,.082)*cavity;
   }
@@ -79191,9 +79606,9 @@ function detailActors(){
  groups.forEach((o,i)=>{o.geometry.dispose();o.geometry=geoFor(i,n)})
 }
 detailActors();
-const shadeMat=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,
+const shadeMat=new T.ShaderMaterial({uniforms:{lagoon},transparent:true,depthWrite:false,side:T.DoubleSide,
  vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
- fragmentShader:'varying vec2 q;void main(){float a=1.-smoothstep(.06,.48,length(q-.5));gl_FragColor=vec4(.063,.042,.031,a*.43);}'});
+ fragmentShader:'uniform float lagoon;varying vec2 q;void main(){float a=1.-smoothstep(.015,.51,length(q-.5));gl_FragColor=vec4(.091,.099,.126,a*mix(.43,.244,lagoon));}'});
 for(const o of [child,...crowd]){o.shadow=new T.Mesh(new T.PlaneGeometry(o.tail?.68:.84,.61),shadeMat);scene.add(o.shadow)}
 function pose(o,a,t,s){
  const sin=Math.sin,cos=Math.cos,k=a.index||0,w=sin(a.phase),sat=o.role==='music'||o.role==='sunhat',z=a.z??heightAt(a.x,a.y);
@@ -79313,7 +79728,7 @@ function heron(i){
 for(let i=0;i<3;i++)flock.push(heron(i));
 let disturbance=null;
 const fishMotion=Array.from({length:6},(_,i)=>({last:new V(),offset:new V(),velocity:new V(),a:0,seed:i}));
-function disturb(p,t,strength){disturbance={x:p.x,y:p.y,t,strength}}
+function disturb(p,t,strength){emitWave(p.x,p.y,strength);disturbance={x:p.x,y:p.y,t,strength}}
 function lifecycle(t,dt){
  const lively=lagoon.value||(haven.value&&stage.value>=3);
  for(let [i,o] of flock.entries()){
@@ -79360,6 +79775,9 @@ function lifecycle(t,dt){
  stops[21]=[.045,-4.037,-2.145,2,43,1.93];
  stops[22]=[.117,.012,-.795,-7,23,2.12];
  stops[23]=[-5.44,-11.384,-1.046,9,39,2.05];
+ stops[24]=[-8.12,8.29,2.99,-8,24,1.218];
+ stops[25]=[-2.22,-4.859,-1.37,9,33,2.06];
+ stops[26]=[5.02,3.85,.392,-9,25,1.65];
  let detailView=0;
  function leave(){coastLook=slowLook=0;displayPlot(0);focus=[0,0,0];el('place').value='16'}
  el('place').onchange=()=>{el('place').blur();
@@ -79398,7 +79816,13 @@ function lifecycle(t,dt){
  el('walk').onclick=()=>{stopTravel();recenter();zoom=1.15;pitch=36};
  el('follow').onclick=()=>{const on=!follow;let oldX=pan,oldY=panY;follow=on;el('follow').setAttribute('aria-pressed',on);if(on)leave();else if(zoom>=.78){focus=[oldX,oldY,0];shift.set(...focus);pan=panY=0}};
  el('home').onclick=()=>{stopTravel();recenter();yaw=0;pitch=36;zoom=1.15;hero.x=-4.32;hero.y=.125;hero.heading=.69;hero.z=.024};
- let last=0,ay=yaw,ap=pitch,az=zoom,pan=opening||seaside?0:-3.72,panY=seaside?0:.28,fps=0,stamp=0,cnt=0;
+ const startAt=new URLSearchParams(location.search).get('view');
+ const chosen=new Map([['grove',24],['bank',25],['porch',26],['pool',21],['pier',23]]);
+ if(chosen.has(startAt)){
+  el('place').value=String(chosen.get(startAt));el('place').onchange();
+  coast=look=0;shift.set(...focus);
+ }
+ let last=0,ay=yaw,ap=pitch,az=zoom,pan=!follow?0:-3.72,panY=!follow?0:.28,fps=0,stamp=0,cnt=0;
  function draw(now){
  requestAnimationFrame(draw);
  if(document.hidden||now-last<1000/(+el('quality').value>=2?60:30)-1)return;
@@ -79442,13 +79866,14 @@ function lifecycle(t,dt){
  U.turn.value=ay/20;
  post.uniforms.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);
  for(const [u,goal] of [[night,desiredNight],[warm,desiredWarm],[wind,desiredWind],[rain,kind===5?1.6:+(kind===2)],[snow,+(kind===3)],[fog,kind===4?1:kind===5?.38:0],[cloud,kind===0?0:1]])u.value=ease(u.value,goal,2);
- sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);swim(t);ocean(t);lifecycle(t,dt);environment();renderFringe();
+ sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);swim(t);ocean(t);lifecycle(t,dt);drift(t,dt);environment();renderFringe();
  r.setRenderTarget(output);r.render(scene,cam);
  maskPass.value=haven.value&&stage.value>=3&&quality.value>0?1:0;
  if(maskPass.value){
  r.setRenderTarget(shaded);r.render(screen,flat);
  r.setRenderTarget(null);r.render(fxScene,flat)
  }else{r.setRenderTarget(null);r.render(screen,flat)}
+ atmosphere();
  cnt++;if(now-stamp>1000){fps=Math.round(1000*cnt/(now-stamp));cnt=0;stamp=now}
  el('arc').value=yaw;el('readout').textContent='↔ '+Math.round(ay)+'°   ·   ↕ '+Math.round(elev)+'°   ·   '+az.toFixed(2)+'×   ·   '+fps+' fps';
  el('near').textContent=zoom<.8?'Closer':zoom>1.27?'Island':'Closer';el('scale').value=zoom;el('load').hidden=true;if(t>6)el('tip').style.opacity=0;el('you').style.opacity=t<4&&!walking&&follow?1:0;const pin=new V(hero.x,hero.y,hero.z+1.4).project(cam);el('you').style.left=((pin.x+1)*50)+'%';el('you').style.top=((1-pin.y)*50)+'%'}
