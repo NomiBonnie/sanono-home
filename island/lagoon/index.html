@@ -77531,7 +77531,8 @@ async function boot(){
  }
  let activeStyle=readStyle();
  const haven={value:+(activeStyle===0)},lagoon={value:+(activeStyle===2)},stage={value:3};
- const opening=location.hash==='#haven',seaside=activeStyle===2;
+ const startPlayer=new URLSearchParams(location.search).get('view')==='player';
+ const opening=!startPlayer&&location.hash==='#haven',seaside=!startPlayer&&activeStyle===2;
  el('style').value=styles[activeStyle];el('style').disabled=true;
  let slowLook=+opening,look=slowLook,coastLook=+seaside,coast=coastLook;
  if(opening||seaside){

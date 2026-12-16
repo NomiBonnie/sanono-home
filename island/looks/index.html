@@ -41,13 +41,13 @@ p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
-<p>Drag the divider to compare the same moment on the island. Choose Supper, Swing seat or Bench, then open either island to try that view. Tap the swing to give it a push.</p>
+<p>Drag the divider to compare the same moment on the island. Choose Player and open either island to walk around. Tap the swing to give it a push.</p>
 <footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
 </main>
 <script>
 const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',night:'Night'};
 const nav=document.querySelector('nav'),figure=document.querySelector('figure');
-const destinations=new Map(Object.entries({table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
+const destinations=new Map(Object.entries({player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
 const entries=Array.from(document.querySelectorAll('header a'),link=>[link,link.href]);
 function linkView(key){
  for(const [link,start] of entries){
