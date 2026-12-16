@@ -18,9 +18,10 @@
 @media(min-width:900px){#tip{display:block;position:fixed;bottom:65px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#113c39ad;padding:8px 16px;border-radius:24px}}
 @media(max-width:400px){nav button{padding:0 8px}}
 #blocked{pointer-events:none;position:fixed;left:-100px;top:-100px;color:white;background:#98462eef;border:2px solid #fff6e6;width:27px;height:27px;font:bold 21px/21px system-ui;text-align:center;border-radius:50%;opacity:0}#occupied{position:fixed;left:50%;top:33%;transform:translateX(-50%);padding:10px 18px;border-radius:20px;color:#fff;background:#184540ed;pointer-events:none}#lighting{display:flex;background:#e7ebdb;padding:3px;border-radius:28px;clear:both}#lighting button{flex:1;margin:0;padding:0 6px}#lighting button[aria-pressed=true]{background:#215447;color:#fff9e7}aside h2{font-size:23px;padding:7px 0}#status{font-size:13px;margin:12px 0 4px}details{border-block:1px solid #daded0;margin:14px 0}summary{padding:13px 0;cursor:pointer;font-weight:600}details[open]{padding-bottom:10px}aside select{padding-inline:10px}aside{padding:18px}aside #close{margin:0}
+#style{display:block;box-sizing:border-box;min-width:82px;max-width:118px;padding:0 11px;cursor:pointer}#style option{background:#fffbef;color:#154942}@media(max-width:440px){#style{font-size:12px;padding:0 5px;max-width:94px}}@media(max-width:360px){#place{max-width:72px}#sky{flex:1;min-width:0;font-size:10px;padding-inline:5px}}
 </style>
 <canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="16" selected>Player</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><button id=style>Miniature</button><button id=sky>Sunshine · Preview ▾</button></header>
+<div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="16" selected>Player</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Miniature</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
@@ -77635,13 +77636,13 @@ async function boot(){
  }
  gl_FragColor=vec4(c,1.);}`});
  const toggle=el('style');
- function label(){toggle.textContent=activeStyle?'Paper':'Miniature';toggle.setAttribute('aria-label',activeStyle?'Show miniature':'Show paper');toggle.dataset.style=activeStyle}
+ function label(){toggle.value=activeStyle?'paper':'miniature';toggle.dataset.style=activeStyle}
  label();
  let detailed=+el('quality').value===3;
  async function changeModel(next){
  if(toggle.disabled)return;
  el('quality').disabled=true;
- toggle.disabled=true;toggle.textContent='Loading…';
+ toggle.disabled=true;
  try{
  const result=await decode(next);
  const probe=new T.Scene(),obj=new T.Mesh(result.g,basic);probe.add(obj);
@@ -77653,7 +77654,11 @@ async function boot(){
  images.forEach(im=>im.dispose());images=result.images;activeStyle=next;detailed=+el('quality').value===3;detailActors();label()
  }catch(e){console.error(e);label()}finally{toggle.disabled=false;el('quality').disabled=false}
  };
- toggle.onclick=()=>changeModel(1-activeStyle);
+ toggle.onchange=()=>{
+  if(toggle.value==='lagoon'){label();location.href='./lagoon/';return}
+  changeModel(toggle.value==='paper'?1:0)
+ };
+ window.addEventListener('pageshow',label);
  const body=new T.BufferGeometry(),pos=[],idx=[],anatomy=[];
 function vertex(x,y,z,f){pos.push(x,y,z);anatomy.push(f);return pos.length/3-1}
 for(let i=0;i<=36;i++){
