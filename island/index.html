@@ -24,8 +24,8 @@ body.quiet header,body.quiet footer,body.quiet aside,body.quiet #plotbar,body.qu
 body.quiet #quiet{top:max(16px,env(safe-area-inset-top));opacity:.77}#quiet svg{width:21px;stroke:currentColor;stroke-width:1.6;fill:none}
 aside{z-index:3}#steps{font-size:12px;padding:0 10px}
 body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-size:20px}
-@media(max-height:530px){#quiet{top:59px}} aside label[hidden]{display:none!important}</style>
-<canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
+@media(max-height:530px){#quiet{top:59px}} aside label[hidden]{display:none!important}#retryLook[hidden]{display:none!important}</style>
+<button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
 <button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
@@ -77512,7 +77512,13 @@ async function boot(){
  const scene=new T.Scene(),fishScene=scene,cam=new T.PerspectiveCamera(40,1,.8,160);
  cam.up.set(0,0,1);
  const styles=['miniature','paper','lagoon'];
- let activeStyle=location.hash==='#lagoon'?2:location.hash==='#paper'?1:0;
+ const hashes=['#haven','#paper','#lagoon'];
+ function readStyle(){
+  const id=hashes.indexOf(location.hash.toLowerCase());
+  if(id>=0)return id;
+  return document.documentElement.dataset.entry==='lagoon'?2:0
+ }
+ let activeStyle=readStyle();
  const haven={value:+(activeStyle===0)},lagoon={value:+(activeStyle===2)},stage={value:3};
  const opening=location.hash==='#haven',seaside=activeStyle===2;
  el('style').value=styles[activeStyle];el('style').disabled=true;
@@ -77525,7 +77531,17 @@ async function boot(){
  const aux=HavenMaps;
  async function decode(index){
  const {plates}=models[index];const packed=models[index][+el('quality').value===3?'high':'packed'];
- const [images,raw]=await Promise.all([Promise.all(plates.map(src=>new T.TextureLoader().loadAsync(src))),fetch(packed).then(async result=>{if(!result.ok)throw Error('Model unavailable');return new Uint8Array(await result.arrayBuffer())})]);
+ const [images,raw]=await Promise.all([Promise.all(plates.map(src=>new T.TextureLoader().loadAsync(src))),(async()=>{
+ for(let i=0;i<2;i++){
+  try{
+   const result=await fetch(i?packed+'?retry=1':packed,{cache:i?'reload':'default'});
+   if(!result.ok)throw Error('Model unavailable');
+   const bytes=new Uint8Array(await result.arrayBuffer());
+   if(bytes[0]!==31||bytes[1]!==139)throw Error('Invalid model response');
+   return bytes;
+  }catch(e){if(i)throw e}
+ }
+})()]);
  for(const im of images)im.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy());
  
  const buf=await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer();
@@ -77890,18 +77906,39 @@ void main(){
  }
  r.setRenderTarget(null);land.geometry.dispose();land.geometry=result.g;
  images.forEach(im=>im.dispose());images=result.images;applyStyle(next);detailed=+el('quality').value===3;detailActors();label()
- }catch(e){console.error(e);label()}finally{toggle.disabled=false;el('quality').disabled=false}
+ }catch(e){
+  console.error(e);label();
+  const retry=el('retryLook');
+  retry.textContent='Could not load '+toggle.options[next].text+'. Tap to retry.';
+  retry.hidden=false;retry.onclick=()=>switchLook(next,true);
+ }finally{
+  toggle.disabled=false;el('quality').disabled=false;
+  if(pendingRoute){pendingRoute=false;queueMicrotask(syncLocation)}
+ }
  };
- toggle.onchange=async()=>{
-  const next=styles.indexOf(toggle.value);
-  toggle.blur();
-  if(next<0||next===activeStyle)return;
-  await changeModel(next);
-  if(activeStyle===next&&location.protocol!=='file:'){
-   history.replaceState(null,'',['#haven','#paper','#lagoon'][next])
+ let pendingRoute=false;
+ async function switchLook(next,writeURL){
+  if(toggle.disabled){pendingRoute=true;return}
+  if(next<0)return;
+  el('retryLook').hidden=true;
+  if(next!==activeStyle){
+   const from=location.href;
+   toggle.value=styles[next];
+   await changeModel(next);
+   if(next!==activeStyle||from!==location.href)return;
   }
- };
- window.addEventListener('pageshow',label);
+  if(writeURL&&location.protocol!=='file:')history.replaceState(null,'',hashes[next]);
+  label()
+ }
+ function syncLocation(){return switchLook(readStyle(),false)}
+ toggle.onchange=()=>{toggle.blur();return switchLook(styles.indexOf(toggle.value),true)};
+ window.addEventListener('hashchange',syncLocation);
+ window.addEventListener('pageshow',e=>{
+  if(e.persisted&&location.protocol!=='file:')syncLocation();
+  else if(!toggle.disabled)label()
+ });
+ // Re-read after initial model decoding, which can span a same-page navigation.
+ if(readStyle()!==activeStyle)queueMicrotask(syncLocation);
  const doc=document.body;
  function compact(){doc.classList.toggle('quiet',el('quiet').getAttribute('aria-pressed')==='true')}
  el('quiet').onclick=()=>{el('quiet').setAttribute('aria-pressed',el('quiet').getAttribute('aria-pressed')==='true'?'false':'true');compact()};
