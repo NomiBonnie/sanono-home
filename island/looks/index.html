@@ -41,12 +41,24 @@ p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
-<p>Drag the divider to compare the same moment on the island. In the game, use the style menu to switch while you walk.</p>
+<p>Drag the divider to compare the same moment on the island. Choose Supper, Swing seat or Bench, then open either island to try that view. Tap the swing to give it a push.</p>
 <footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
 </main>
 <script>
 const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',night:'Night'};
 const nav=document.querySelector('nav'),figure=document.querySelector('figure');
+const destinations=new Map(Object.entries({table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
+const entries=Array.from(document.querySelectorAll('header a'),link=>[link,link.href]);
+function linkView(key){
+ for(const [link,start] of entries){
+  const url=new URL(start);
+  if(destinations.has(key)){
+   url.searchParams.set('view',destinations.get(key));
+   if(url.hash==='#haven')url.hash='';
+  }
+  link.href=url.href
+ }
+}
 let pending=0;
 for(const [key,title] of Object.entries(views)){
  const button=document.createElement('button');button.dataset.view=key;
@@ -60,6 +72,7 @@ for(const [key,title] of Object.entries(views)){
   if(pending!==id)return;
   for(const img of images)document.getElementById(img.id).replaceWith(img);
   for(const item of nav.children)item.setAttribute('aria-pressed',item===button);
+  linkView(key);
   if(location.protocol!=='file:')history.replaceState(null,'','#'+key)
  }
 }
