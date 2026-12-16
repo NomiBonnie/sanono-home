@@ -37,7 +37,7 @@ body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-si
 }
 </style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">Bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=paper>Paper</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">Bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
@@ -77512,7 +77512,7 @@ exports.ZeroSlopeEnding = ZeroSlopeEnding;
 exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 ;return exports})();
-const models=[{"plates": ["../a3b961bdfb16c80f.jpg", "../b987a5ffd9b78f31.jpg", "../faba2b09acf59e38.jpg", "../d4f9ff578f99112e.jpg", "../315fb73e0ff46507.jpg", "../1f1270239e4865ff.jpg", "../8332f800f0a6e6b7.jpg", "../be6e416004db0363.jpg"], "high": "../5b21e3f565bdbd05.bin", "packed": "../6833ca4fb7b5c27b.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../5c4c346131ef055c.bin", "packed": "../e4f99886edd6cd59.bin"}];
+const models=[{"plates": ["../a3b961bdfb16c80f.jpg", "../b987a5ffd9b78f31.jpg", "../faba2b09acf59e38.jpg", "../d4f9ff578f99112e.jpg", "../315fb73e0ff46507.jpg", "../1f1270239e4865ff.jpg", "../8332f800f0a6e6b7.jpg", "../be6e416004db0363.jpg"], "high": "../5b21e3f565bdbd05.bin", "packed": "../6833ca4fb7b5c27b.bin"}, null, {"plates": [], "high": "../5c4c346131ef055c.bin", "packed": "../e4f99886edd6cd59.bin"}];
 const $=q=>document.querySelector(q),el=id=>$('#'+id),canvas=$('canvas'),V=T.Vector3,rad=Math.PI/180,clamp=T.MathUtils.clamp;
 let focus=[0,0,0],shift=new V(),yaw=0,pitch=36,zoom=1.15,walking=false,follow=true,px=-3.56,dir=1,pace=0;
 let limit=12;const far={value:1};
@@ -77526,7 +77526,9 @@ async function boot(){
  const hashes=['#haven','#paper','#lagoon'];
  function readStyle(){
   const id=hashes.indexOf(location.hash.toLowerCase());
-  if(id>=0)return id;
+  if(id>=0&&models[id])return id;
+  // Retired links use the current page's default without changing its viewpoint query.
+  if(id>=0&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search);
   return document.documentElement.dataset.entry==='lagoon'?2:0
  }
  let activeStyle=readStyle();
@@ -78841,7 +78843,8 @@ function tickCarriage(t,dt){
  }catch(e){
   console.error(e);label();
   const retry=el('retryLook');
-  retry.textContent='Could not load '+toggle.options[next].text+'. Tap to retry.';
+  const option=Array.from(toggle.options).find(item=>item.value===styles[next]);
+  retry.textContent='Could not load '+option.text+'. Tap to retry.';
   retry.hidden=false;retry.onclick=()=>switchLook(next,true);
  }finally{
   toggle.disabled=false;el('quality').disabled=false;
@@ -78851,7 +78854,7 @@ function tickCarriage(t,dt){
  let pendingRoute=false;
  async function switchLook(next,writeURL){
   if(toggle.disabled){pendingRoute=true;return}
-  if(next<0)return;
+  if(!models[next]){label();return}
   el('retryLook').hidden=true;
   if(next!==activeStyle){
    const from=location.href;
