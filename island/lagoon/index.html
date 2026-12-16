@@ -37,7 +37,7 @@ body.quiet #quiet svg{display:none}body.quiet #quiet:after{content:"☰";font-si
 }
 </style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">Bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="35">Hammock</option><option value="36">Gulls</option><option value="37">Crabs</option><option value="38">Rooftop</option><option value="39">Clothesline</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">Bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon>Lagoon</option></select><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
 <div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
@@ -77512,7 +77512,7 @@ exports.ZeroSlopeEnding = ZeroSlopeEnding;
 exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 ;return exports})();
-const models=[{"plates": ["../a3b961bdfb16c80f.jpg", "../b987a5ffd9b78f31.jpg", "../faba2b09acf59e38.jpg", "../d4f9ff578f99112e.jpg", "../315fb73e0ff46507.jpg", "../1f1270239e4865ff.jpg", "../8332f800f0a6e6b7.jpg", "../be6e416004db0363.jpg"], "high": "../5b21e3f565bdbd05.bin", "packed": "../6833ca4fb7b5c27b.bin"}, null, {"plates": [], "high": "../5c4c346131ef055c.bin", "packed": "../e4f99886edd6cd59.bin"}];
+const models=[{"plates": ["../e5c2e3d3325a9565.jpg", "../197dbf6372f930d6.jpg", "../e3b6977561738724.jpg", "../28db3308acd89a02.jpg", "../427b68ef8d4ea7fa.jpg", "../92525a2867ca6983.jpg", "../9def206ba638cd12.jpg", "../f3cd79a4b4ba095c.jpg"], "high": "../aa87fac91f81473f.bin", "packed": "../067dd6aeb46bf4d2.bin"}, null, {"plates": [], "high": "../6ba04834631621d3.bin", "packed": "../5eac0a35ca1767a0.bin"}];
 const $=q=>document.querySelector(q),el=id=>$('#'+id),canvas=$('canvas'),V=T.Vector3,rad=Math.PI/180,clamp=T.MathUtils.clamp;
 let focus=[0,0,0],shift=new V(),yaw=0,pitch=36,zoom=1.15,walking=false,follow=true,px=-3.56,dir=1,pace=0;
 let limit=12;const far={value:1};
@@ -77542,6 +77542,105 @@ async function boot(){
   el('place').value=seaside?'18':'17';el('follow').setAttribute('aria-pressed',false)
  }
  el('steps').onchange=()=>stage.value=+el('steps').value;
+// The same low-frequency gust moves from west to east. Heavy fabric follows late.
+function breezeAt(x,y,t){
+ const f=1.19*t-.434*x-.194*y;
+ return .72*Math.sin(f+.36*Math.sin(.469*t-.166*y))+.312*Math.sin(1.83*f+.77)+.169*Math.sin(.659*t+.242*y)
+}
+const sling={kick:-40,tilt:0};
+function bindCloth(geometry){
+ const role=geometry.userData.kind,src=geometry.attributes.position.array;
+ const bundles=[];
+ for(let i=0;i<role.length;){
+  if(role[i]<12){i++;continue}
+  const start=i,kind=role[i];while(i<role.length&&role[i]===kind)i++;
+  const rest=src.slice(3*start,3*i);
+  const link=new Float32Array(rest.length);
+  // Coincident corners occur in adjacent quads. Animate each unique attachment once.
+  const seen=new Map(),copy=[],active=[];
+  for(let j=0;j<rest.length;j+=3){
+   const x=rest[j],y=rest[j+1],z=rest[j+2];
+   const key=(Math.round(x*1700)+32768)*4294967296+(Math.round(y*1700)+32768)*65536+Math.round(z*1700)+32768;
+   if(seen.has(key)){
+    const ref=seen.get(key);copy.push(j,ref);link[j+2]=link[ref+2];continue
+   }
+   seen.set(key,j);
+   let anchor=z,u=0,span=1;
+   if(kind===12){
+    // The clothesline follows the actual curve through the eight cloth pins.
+    anchor=(1.713-.147*Math.sin((x+10.41)*Math.PI/2.34))*1.07/Math.SQRT2;
+    u=Math.max(0,anchor-z);span=clamp(u/.516,0,1)
+   }else if(kind===13){
+    anchor=1.194*1.07/Math.SQRT2;
+    u=clamp((x+11.247)/2.258,0,1);span=Math.sin(Math.PI*u)
+   }else if(kind===14){
+    const localX=Math.SQRT2*(.98455194*(x+8.84)-.175093*(y+1.65));
+    const along=clamp((localX+1.61)/3.22,0,1);
+    anchor=(.015+2.09-.296*Math.sin(Math.PI*along))/Math.SQRT2;
+    u=Math.max(0,anchor-z);span=clamp(u/.178,0,1)
+   }else{
+    const localX=Math.SQRT2*(Math.cos(.18)*(x-8.91)+Math.sin(.18)*(y+1.99));
+    u=Math.max(0,(localX+.509)/Math.SQRT2);
+    span=clamp(u/.2425,0,1)
+   }
+   if(span<.008)span=0;else active.push(j);
+   link[j]=anchor;link[j+1]=u;link[j+2]=span
+  }
+  bundles.push({kind,begin:start*3,rest,link,copy:new Uint32Array(copy),active:new Uint32Array(active)})
+ }
+ geometry.userData.fabric=bundles
+}
+function dressIsland(t){
+ const attr=land.geometry.attributes.position,dst=attr.array;
+ for(let i=0;i<coastObjects.length;i++){
+  const cap=coastObjects[i][0].userData.canopy;
+  if(plots[i].visible&&coastObjects[i][0].visible){
+   const lift=breezeAt(plots[i].position.x,-5.9,t-.26)*wind.value;
+   cap.rotation.set(.033*lift,.061*lift,.026*Math.sin(t*.893)*wind.value);
+  }
+ }
+ const air=wind.value,cloth=Math.min(1.52,air)*(.999-.47*snow.value-.124*rain.value);
+ const age=t-sling.kick,impulse=.413*Math.sin(4.38*age)*Math.exp(-1.04*age);
+ sling.tilt=.294*cloth*breezeAt(-10.12,1.06,t-.44)+.065*cloth*Math.sin(2.521*t)+impulse;
+ for(const b of land.geometry.userData.fabric){
+  const src=b.rest,link=b.link;
+  for(let n=0;n<b.active.length;n++){
+   const j=b.active[n];
+   const k=b.begin+j,u=link[j+1],span=link[j+2],anchor=link[j];
+   if(!span)continue;
+   const x=src[j],y=src[j+1],z=src[j+2];
+   if(b.kind===13){
+    const angle=sling.tilt+.08*cloth*Math.sin(t*1.84-4*u);
+    const c=Math.cos(angle),s=Math.sin(angle);
+    dst[k+1]=1.06+(y-1.06)*c-(z-anchor)*s;
+    dst[k+2]=anchor+(y-1.06)*s+(z-anchor)*c+.024*span*cloth*Math.sin(1.713*t-u);
+   }else if(b.kind===15){
+    const wave=6.13*span-5.17*t;
+    dst[k]=x-u*(.052+.047*Math.cos(wave)*cloth)*cloth;
+    dst[k+1]=y+.084*span*cloth*(Math.sin(wave)+.29*Math.sin(wave*1.62));
+    dst[k+2]=z+span*cloth*(.043*Math.sin(wave-.71)+.033*breezeAt(x,y,t));
+   }else{
+    const towel=b.kind===12;
+    const bulk=breezeAt(x,y,t-.23*span);
+    const ripple=Math.sin((towel?3.741:5.791)*t-3.3*span-4.73*x+.58*y);
+    const angle=cloth*((towel?.48:.871)*bulk+(towel?.136:.319)*ripple*span);
+    const lateral=cloth*(.167*bulk+.077*ripple);
+    dst[k]=x+u*Math.sin(lateral);
+    dst[k+1]=y+u*Math.sin(angle)*Math.cos(lateral);
+    dst[k+2]=anchor-u*Math.cos(angle)*Math.cos(lateral)
+   }
+  }
+  // Neighbouring quads use distinct indices for their material colors. Copy the
+  // displaced endpoints too, so the cloth never separates at a stripe or seam.
+  for(let n=0;n<b.copy.length;n+=2){
+   const k=b.begin+b.copy[n],ref=b.begin+b.copy[n+1];
+   dst[k]=dst[ref];dst[k+1]=dst[ref+1];dst[k+2]=dst[ref+2]
+  }
+  attr.addUpdateRange(b.begin,src.length)
+ }
+ attr.needsUpdate=true
+}
+
  const aux=HavenMaps;
  const sodMap={value:null};
 // Blender already exports connected patches together. Bound consecutive triangle
@@ -77553,20 +77652,20 @@ function indexIsland(g){
  while(start<count)start*=2;
  const bounds=new Float32Array(12*start);
  for(let block=0;block<count;block++){
-  let ax=Infinity,ay=Infinity,az=Infinity,bx=-Infinity,by=-Infinity,bz=-Infinity,moves=false;
+  let ax=Infinity,ay=Infinity,az=Infinity,bx=-Infinity,by=-Infinity,bz=-Infinity,moves=false,drapes=false;
   const end=Math.min(tri.length,(block+1)*stride);
   for(let j=block*stride;j<end;j++){
    const i=tri[j],k=i*3,x=pos[k],y=pos[k+1],z=pos[k+2];
    ax=Math.min(x,ax);ay=Math.min(y,ay);az=Math.min(z,az);
    bx=Math.max(x,bx);by=Math.max(y,by);bz=Math.max(z,bz);
-   moves=moves||zone[i]===10
+   moves=moves||zone[i]===10;drapes=drapes||g.userData.kind[i]>=12
   }
   // The suspension and seat sway around the same axle, within ±0.198 radians.
   // Sweep their bounds once. Narrow-phase tests still use their current positions.
   const p=6*(start+block);
-  bounds[p]=ax;bounds[p+3]=bx;
-  bounds[p+1]=ay-(moves?.4:0);bounds[p+4]=by+(moves?.4:0);
-  bounds[p+2]=az-(moves?.18:0);bounds[p+5]=bz+(moves?.18:0)
+  bounds[p]=ax-(drapes?.27:0);bounds[p+3]=bx+(drapes?.27:0);
+  bounds[p+1]=ay-(drapes?.81:moves?.4:0);bounds[p+4]=by+(drapes?.81:moves?.4:0);
+  bounds[p+2]=az-(drapes?.61:moves?.18:0);bounds[p+5]=bz+(drapes?.61:moves?.18:0)
  }
  // Unused leaves have an empty box. Merge each level bottom up.
  for(let node=start+count;node<2*start;node++){
@@ -77752,7 +77851,7 @@ function elevatedFoot(x,y,base){
    const faces=[],indices=g.index.array;
    if(index===0)for(let i=0;i<ni;i+=3){
     const id=indices[i];
-    if(tag[id]===10)faces.push(id,indices[i+1],indices[i+2])
+    if(tag[id]===10||g.userData.kind[id]>=12)faces.push(id,indices[i+1],indices[i+2])
    }
    g.userData.rig={blocks,faces:new Uint32Array(faces),count};
    g.attributes.position.setUsage(T.DynamicDrawUsage)
@@ -77762,6 +77861,8 @@ function elevatedFoot(x,y,base){
   g.computeVertexNormals();
   g.userData.heights=terrainHeights(g)
  }
+ for(let i=0;i<nv;i++)if(g.userData.kind[i]>=12)ground[i]=16;
+ bindCloth(g);
  g.userData.pick=indexIsland(g);
  return {g,images}
  }
@@ -77840,12 +77941,13 @@ vec2 rippleSlope(vec2 xy,float time,out float height){
 // v always remains at the baked rest coordinate, including during a gust.
 vec3 airOffset(vec3 root,float wave,float brush){
  float height=max(.0,root.z);
- float strength=.0039*height+.00243*height*height;
- return vec3(1.,.374,-.118)*strength*wave*wind+vec3(gesture.xy,.0)*brush*min(.19,height*.092);
+ float strength=.016*height+.0051*height*height;
+ return vec3(1.,.469,-.185)*strength*wave*min(1.64,wind)+vec3(gesture.xy,.0)*brush*min(.19,height*.092);
 }
 float flutterWave(vec3 root){
- float w=clock*.912-1.024*root.x-.453*root.y;
- return .63*sin(w+.63*sin(w*.418+root.z))+.279*sin(w*1.672+root.z*.81)+.142*sin(clock*2.73-root.y*.86);
+ float f=1.19*clock-.434*root.x-.194*root.y;
+ float wave=.72*sin(f+.36*sin(.469*clock-.166*root.y))+.312*sin(1.83*f+.77)+.169*sin(.659*clock+.242*root.y);
+ return wave+.096*sin(root.z*1.42+clock*2.72-.629*root.x);
 }
 float brushed(vec3 root){
  float delay=length(root-contact.xyz);
@@ -77857,7 +77959,7 @@ void grow(){
  if(zone>2.5&&zone<3.5)base-=leafPivot.xyz/1700.;
  float wave=flutterWave(base);
  float brush=brushed(base);
- float tall=smoothstep(.026,1.42,base.z);
+
  if(zone>14.5){
   p+=airOffset(base,wave,brush);
   who=15.;
@@ -77868,7 +77970,7 @@ void grow(){
   bladeUV=id<.5?vec2(0.,0.):id<1.5?vec2(.28,.84):id<2.5?vec2(.655,.9):id<3.5?vec2(1.,0.):id<4.5?vec2(.655,-.9):id<5.5?vec2(.28,-.84):vec2(.477,0.);
   float phi=dot(base,vec3(63.35,77.23,32.87));
   float flicker=sin(phi+clock*4.34+wave*1.82)+.38*sin(clock*6.54-phi);
-  float swing=(.184*wave+.121*flicker)*wind*(1.-.73*snow)+.548*brush;
+  float swing=(.302*wave+.176*flicker)*wind*(1.-.73*snow)+.548*brush;
   vec3 D=v-base;
   // An exact rotation about a fixed horizontal petiole axis preserves blade length.
   vec3 axis=normalize(vec3(.249*sin(phi)-.363,1.,.12*cos(phi)));
@@ -77879,8 +77981,15 @@ void grow(){
  }else{
   float tip=clamp(v.z*.95,0.,1.);
   vec3 offset=airOffset(v,wave,brush);
-  if(zone<1.5)offset+=vec3(.052,.017,-.006)*wave*wind;
-  else offset+=vec3(.091,.033,-.021)*wave*wind*min(.67,tip);
+  if(zone<1.5){
+   float bend=smoothstep(.10,2.63,max(0.,base.z));
+   offset+=vec3(.081,.038,-.021)*bend*wave*wind;
+   if(lagoon>.5){
+    float highBank=(1.-smoothstep(2.86,4.96,abs(base.x)))*smoothstep(3.4,6.4,base.y);
+    offset=mix(offset+vec3(.063,.048,.022)*wave*wind*bend,.34*offset,highBank);
+   }
+  }
+  else offset+=vec3(.221,.087,-.039)*wave*wind*min(.56,tip);
   p+=offset;
   if(v.z<-.38&&abs(v.x)<3.22){
    float crest;
@@ -77899,16 +78008,18 @@ void grow(){
 
  void main(){
  softNormal=normal;v=position; p=v; col=tint; who=0.;ground=groundKind;herb=0.;bladeUV=vec2(0.);
- if(haven>.5&&((zone>.5&&zone<3.5)||zone>14.5)){grow();}else if(zone>11.5){
+ if((haven>.5&&((zone>.5&&zone<3.5)||zone>14.5))||(lagoon>.5&&zone>.5&&zone<2.5)){grow();}else if(zone>11.5){
   who=zone;
   if(zone<12.5){
-   float origin=v.x<.0?-4.57:5.11;
-   float u=clamp((v.x-origin)/1.21,.0,1.);
-   float q=6.74*u-3.52*clock-.365*v.z;
-   float breeze=.188*u*(.66+.421*wind);
-   p.y+=breeze*(sin(q)+.3*sin(2.*q+.614*u));
-   p.z+=.086*u*(sin(q-.62)-.46);
-   p.x-=u*(.09-.036*cos(q));
+   float origin=v.x<.0?-4.570:5.110;
+   float u=clamp((v.x-origin)/1.213,.0,1.);
+   float gust=flutterWave(vec3(origin,v.y,3.));
+   float cloth=min(1.44,wind)*(.993-.44*snow);
+   float phase=7.95*u-5.83*clock+.836*gust-.871*v.z+.277*origin;
+   float fold=sin(phase)+.273*sin(phase*1.855+.61*u);
+   p.y+=cloth*u*(.284*fold+.097*gust);
+   p.z+=cloth*u*(.166*sin(phase-.65)+.165*gust+.042*cos(phase*1.78))-.126*u*(1.-smoothstep(.0,.8,wind));
+   p.x-=u*cloth*(.105-.061*cos(phase));
   }
  }else
  if(zone>7.5){
@@ -78037,6 +78148,7 @@ vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,f
 // actual surface normals rather than the small number of projected source pixels.
 vec3 finishJoinery(vec3 c,vec3 x,vec3 n,vec3 tint,float family,float moving,float toon){
  if(family<9.5)return c;
+ if(family>15.5){family=12.;moving=1.;}
  vec3 L=normalize(vec3(-.71,-.442,.852));
  vec3 eye=normalize(cameraPosition-x);
  vec3 halfAngle=normalize(eye+L);
@@ -78463,6 +78575,7 @@ vec3 finishSurface(vec3 c,vec3 x,vec3 normal,float kind,vec3 pigment,float cel,f
 // actual surface normals rather than the small number of projected source pixels.
 vec3 finishJoinery(vec3 c,vec3 x,vec3 n,vec3 tint,float family,float moving,float toon){
  if(family<9.5)return c;
+ if(family>15.5){family=12.;moving=1.;}
  vec3 L=normalize(vec3(-.71,-.442,.852));
  vec3 eye=normalize(cameraPosition-x);
  vec3 halfAngle=normalize(eye+L);
@@ -78781,7 +78894,7 @@ function nudgeSwing(){
 function tickCarriage(t,dt){
  const rig=land.geometry.userData.rig;if(!rig)return;
  const steps=Math.max(1,Math.ceil(dt*100)),h=dt/steps;
- const gust=.272*wind.value*(Math.cos(t*2.13)+.26*Math.sin(t*.933));
+ const gust=wind.value*(.458*breezeAt(9.85,1.1,t-.274)+.171*Math.cos(2.164*t+.53));
  for(let j=0;j<steps;j++){
   const q=pendulum.angle,w=pendulum.rate;
   const spring=Math.sign(q)*Math.max(0,Math.abs(q)-.161)**2*633;
@@ -79768,10 +79881,12 @@ function environment(){
   for(let j=0;j<13;j++)box(g,j%2===0?wood:mat(0xca915e),0,(j-6)*.146,0,2.15,.14,.09)
   for(let k of [-1,1])for(let l of [-1,1])stick(g,dark,k*.948,l*.794,-.416,.061,1.086)
   stick(shade,wood,0,.28,.881,.041,1.776);
+  const canopy=new T.Group();canopy.position.set(0,.28,1.89);
+  shade.add(canopy);shade.userData.canopy=canopy;
   for(let j=0;j<12;j++){
    const a=j*Math.PI/6,b=(j+1)*Math.PI/6;
    const p=(t,r,z)=>[Math.sin(t)*r,.28+Math.cos(t)*r,z];
-   const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute([0,.28,1.89,...p(a,.977,1.52),...p(b,.977,1.52),...p(a,.977,1.52),...p(b,.977,1.52),...p((a+b)/2,.962,1.34)],3));q.computeVertexNormals();put(shade,q,j%2?stripe:white,0,0,0)
+   const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute([0,.28,1.89,...p(a,.977,1.52),...p(b,.977,1.52),...p(a,.977,1.52),...p(b,.977,1.52),...p((a+b)/2,.962,1.34)],3));q.computeVertexNormals();put(canopy,q,j%2?stripe:white,0,-.28,-1.89)
   }
   for(let k of [-1,1]){
    box(shade,wood,k*.53,-.25,.211,.49,1.139,.111);box(shade,white,k*.53,-.31,.287,.461,.892,.071);
@@ -79979,6 +80094,7 @@ function pointTo(rx,ry){
  if(!solid||solid.point.z<-.729)return ripple();
  const p=solid.point,{x,y,z}=p;
  const layer=land.geometry.userData.kind[solid.face.a];
+ if(layer===13){sling.kick=clock.value;return}
  if(layer===10&&x>8.711&&x<10.992&&y>.315&&y<1.794&&z<2.22){
   nudgeSwing();return
  }
@@ -80105,6 +80221,191 @@ function detailActors(){
  groups.forEach((o,i)=>{o.geometry.dispose();o.geometry=geoFor(i,n)})
 }
 detailActors();
+// Shore animals are tiny joint hierarchies. All body parts share two instanced
+// draws, so a leg, feather or blink never needs its own material or draw call.
+const coastRoot=new T.Group(),coastParts=[[],[]];
+function oval(batch,parent,color,x,y,z,sx,sy,sz){
+ const part=joint(parent,x,y,z);
+ part.scale.set(sx,sy,sz);
+ coastParts[batch].push([part,color]);
+ return part
+}
+const birdPart=(...args)=>oval(0,...args),crabPart=(...args)=>oval(1,...args);
+function gull(id){
+ const root=joint(coastRoot),body=joint(root),head=joint(body,.169,0,.063);
+ const flying=id<2,white=0xfff6df,pearl=0xe5e5d9,gray=0x91a5b6,charcoal=0x30384a;
+ const eyes=[],wings=[],legs=[];
+ birdPart(body,white,0,0,0,.239,.113,.112);
+ birdPart(body,pearl,-.064,0,.036,.202,.107,.094);
+ birdPart(head,white,.029,0,.027,.113,.099,.107);
+ birdPart(head,0xf8a327,.148,0,.012,.076,.04,.022);
+ birdPart(head,0xf4771a,.192,0,.01,.034,.025,.017);
+ for(const sign of [-1,1]){
+  const eye=birdPart(head,0x221d1b,.088,.08*sign,.045,.016,.011,.018);
+  eyes.push(eye);
+  birdPart(body,white,-.25,sign*.042,.029,.121,.049,.019).rotation.z=-sign*.167;
+  const foot=joint(body,-.043,.047*sign,-.065);
+  birdPart(foot,0xcd7223,0,0,-.043,.011,.012,.057);
+  birdPart(foot,0xee8c25,.029,0,-.1,.051,.021,.012);
+  legs.push(foot);
+  const arm=joint(body,.006,sign*.067,.044);
+  if(flying){
+   // Three segments per wing. The outer fan follows the wrist a little later.
+   const elbow=joint(arm,0,sign*.215,.018),wrist=joint(elbow,.013,sign*.208,0);
+   birdPart(arm,pearl,-.026,sign*.119,.003,.136,.179,.034);
+   birdPart(elbow,0xd9e0e3,-.018,sign*.096,0,.126,.173,.025);
+   for(let j=0;j<6;j++){
+    const node=j<3?arm:elbow;
+    const tip=birdPart(node,white,-.069,sign*(.036+.069*(j%3)),.002,.108,.048,.018);
+    tip.rotation.z=-sign*.246
+   }
+   for(let j=0;j<6;j++){
+    const rad=.17+.197*j,len=.193-.015*j;
+    const color=j<2?charcoal:j<4?gray:white;
+    const feather=birdPart(wrist,color,-.021-Math.sin(rad)*len*.7,sign*Math.cos(rad)*len*.712,.0,.048,len,.015);
+    feather.rotation.z=sign*rad
+   }
+   birdPart(wrist,0xb3c0c9,-.037,sign*.078,.012,.092,.135,.026).rotation.z=sign*.28;
+   wings.push({sign,arm,elbow,wrist});
+  }else{
+   const wing=birdPart(arm,gray,-.093,.024*sign,.002,.179,.044,.078);
+   wing.rotation.y=.22;
+   birdPart(arm,charcoal,-.21,.017*sign,.017,.105,.028,.024);
+   wings.push({sign,arm});
+  }
+ }
+ root.scale.setScalar([1.09,.923,1.023,.924][id]);
+ return {root,body,head,wings,eyes,legs,flying,id}
+}
+const gulls=[0,1,2,3].map(gull);
+function flyGull(b,t){
+ const i=b.id;
+ // Share the orbit clock, not the wing cycle. The second gull can trail or close
+ // the gap a little, but cannot catch the first after a long session.
+ const a=.321*t+1.19+.076*Math.sin(.519*t)-i*(.968+.138*Math.sin(.472*t+1.51));
+ const x=8.49+3.465*Math.cos(a),y=-10.832+2.131*Math.sin(a)+.348*Math.sin(2*a+.8*i);
+ const glide=T.MathUtils.smoothstep(.5+.5*Math.cos(1.276*t+.93+2.11*i),.342,.877);
+ const phase=12.85*t+i*3.76+.7*Math.sin(2.14*t+i);
+ const beat=.732*(1.-glide)+.041;
+ const z=1.27+i*.414+.369*Math.sin(2*a+.83)+.34*Math.cos(.89*t+1.35*i)+.048*beat*Math.sin(phase-.561);
+ const heading=Math.atan2(2.131*Math.cos(a)+.696*Math.cos(2*a+.8*i),-3.465*Math.sin(a));
+ b.root.position.set(x,y,z);
+ b.root.rotation.set(.127+.163*Math.sin(2*a+1.6),-.074*Math.cos(t*.89+i),heading,'ZYX');
+ b.head.rotation.set(.015*Math.sin(t),.15+.147*Math.sin(t*.97+i),.128*Math.sin(1.89*t+i));
+ for(const {sign,arm,elbow,wrist} of b.wings){
+  arm.rotation.x=sign*(.122+beat*Math.sin(phase));
+  elbow.rotation.x=sign*(.158+.396*beat*Math.sin(phase-.84));
+  wrist.rotation.x=sign*(-.226+.537*beat*Math.sin(phase-1.328));
+  wrist.rotation.z=sign*(.095+.198*beat*(1.-Math.sin(phase-.21)))
+ }
+ for(const foot of b.legs)foot.rotation.y=1.34;
+}
+function perchGull(b,t){
+ const pier=b.id===2,phase=t*(pier?1.13:.931)+b.id*3.643;
+ // Feet stay locked to the top of each post as the bird looks, preens and blinks.
+ b.root.position.set(pier?-4.861:10.37,pier?-11.005:7.747,pier?.739+.164*b.root.scale.x:.8*1.07/Math.SQRT2+.164*b.root.scale.x);
+ b.root.rotation.z=(pier?-.403:-2.132)+.139*Math.sin(phase*.78);
+ const peck=Math.pow(Math.max(0,Math.sin(phase*1.42)),11);
+ const preen=Math.pow(Math.max(0,Math.cos(phase*.685)),6);
+ b.body.rotation.y=.049*Math.sin(phase*2.374)+.252*peck;
+ b.head.position.z=.067-.047*peck+.014*Math.cos(phase*3.12);
+ b.head.rotation.set(.129*Math.sin(phase*1.73),.728*peck+.621*preen-.132+.091*Math.cos(phase*1.37),.633*Math.cos(phase*1.39)+1.712*preen);
+ for(const {arm,sign} of b.wings)arm.rotation.x=sign*(.074*Math.sin(phase*3.31)+.436*preen)
+}
+function makeCrab(id){
+ const root=joint(coastRoot),shell=joint(root,0,0,.11),claws=[],feet=[],eyes=[];
+ const red=id?0xef4e27:0xf4602d,apricot=0xff8c43;
+ crabPart(shell,red,0,0,0,.195,.151,.096);
+ crabPart(shell,0xff8751,0,.004,.048,.168,.125,.066);
+ crabPart(shell,0xffc28d,0,-.07,-.038,.14,.084,.061);
+ for(let side of [-1,1]){
+  const stalk=joint(shell,side*.092,-.096,.06);
+  crabPart(stalk,red,0,0,.053,.019,.018,.062);
+  crabPart(stalk,0xfff4cb,0,-.003,.108,.04,.036,.043);
+  crabPart(stalk,0x332327,.002,-.032,.111,.021,.014,.027);
+  eyes.push(stalk);
+  for(let j=0;j<4;j++){
+   const hip=joint(root,side*.125,(j-1.5)*.061,.084);
+   const thigh=crabPart(hip,red,side*.061,0,.015,.083,.019,.023);thigh.rotation.y=-side*.279;
+   const knee=joint(hip,side*.124,0,.035);
+   const shin=crabPart(knee,apricot,side*.025,0,-.056,.018,.016,.069);shin.rotation.y=-side*.418;
+   feet.push({hip,knee,side,j})
+  }
+  const arm=joint(shell,side*.111,-.088,.008);
+  crabPart(arm,red,side*.05,-.039,0,.077,.038,.035).rotation.z=-side*.61;
+  const palm=joint(arm,side*.097,-.071,.014);
+  crabPart(palm,red,0,0,.013,.066,.067,.058);
+  crabPart(palm,apricot,side*.031,-.055,.028,.029,.054,.034).rotation.z=-side*.18;
+  const finger=joint(palm,-side*.027,-.032,.023);
+  crabPart(finger,0xff8e51,0,-.035,.014,.026,.055,.028);
+  claws.push({side,arm,finger})
+ }
+ return {id,root,shell,claws,eyes,feet}
+}
+const crabs=[makeCrab(0),makeCrab(1)];
+function beachZ(x,y){
+ // Haven already has an eighth-unit beach mesh sample grid. Lagoon has new dunes.
+ const h=land.geometry.userData.heights;
+ const X=x*8+128,Y=y*8+128,i=Math.floor(X),j=Math.floor(Y),k=i+257*j;
+ const z=n=>h?h[n]:beach[n]/200-.987;
+ const a=z(k)*(1-X+i)+z(k+1)*(X-i),b=z(k+257)*(1-X+i)+z(k+258)*(X-i);
+ return a*(1-Y+j)+b*(Y-j)
+}
+const routes=[
+ [[6.36,-11.14],[7.116,-10.92],[6.654,-10.48],[5.69,-10.713],[6.098,-11.392]],
+ [[-4.467,-11.57],[-3.483,-11.23],[-3.185,-10.738],[-4.021,-10.499],[-4.478,-10.796]]
+];
+function scuttle(c,t){
+ const route=routes[c.id];
+ const cycle=t/(c.id?3.43:2.83)+c.id*.251;
+ const k=Math.floor(cycle)%route.length;
+ const from=route[k],to=route[(k+1)%route.length];
+ const fraction=cycle-Math.floor(cycle);
+ const step=T.MathUtils.smoothstep(fraction,.039,.663);
+ const gait=Math.sin(Math.PI*step),x=from[0]+step*(to[0]-from[0]),y=from[1]+step*(to[1]-from[1]);
+ const phase=t*1.53+c.id*3.14;
+ const look=Math.sin(phase*.779);
+ const slopeX=(beachZ(x+.087,y)-beachZ(x-.087,y))/.174;
+ const slopeY=(beachZ(x,y+.087)-beachZ(x,y-.087))/.174;
+ c.root.position.set(x,y,beachZ(x,y)+.006);
+ c.root.rotation.set(Math.atan(slopeY),-Math.atan(slopeX),.227*look+.193*Math.sign(to[0]-from[0])*gait,'XYZ');
+ c.shell.position.z=.118+.009*Math.sin(phase*2.3)+gait*.018*Math.abs(Math.sin(step*17.28));
+ c.shell.rotation.y=.035*look+.065*gait*Math.sin(25.*step);
+ for(const {side,j,hip,knee} of c.feet){
+  const beat=step*25.13+j*2.53+side*1.77;
+  hip.rotation.z=side*((j-1.5)*.282+.319*gait*Math.cos(beat));
+  knee.rotation.y=side*(-.169+.622*gait*Math.max(0,Math.sin(beat)))
+ }
+ const near=1-T.MathUtils.smoothstep(Math.hypot(hero.x-x,hero.y-y),.52,1.84);
+ for(const {side,arm,finger} of c.claws){
+  const lift=Math.pow(Math.max(0,Math.cos(phase*1.22+side*1.71)),4)*(1.-.39*gait);
+  arm.rotation.y=-side*(.14+1.045*lift+.514*near);
+  finger.rotation.z=side*(.153+.351*(1.+Math.sin(phase*3.66+side))*(.23+lift+.29*near))
+ }
+ c.eyes[0].rotation.x=.206*Math.sin(phase*2.3);c.eyes[1].rotation.x=.248*Math.sin(phase*2.3+.78)
+}
+const shoreBatches=coastParts.map((list,index)=>{
+ const batch=new T.InstancedMesh(new T.SphereGeometry(1,12,8),suit,list.length);
+ batch.instanceMatrix.setUsage(T.DynamicDrawUsage);
+ list.forEach(([piece,col],i)=>batch.setColorAt(i,new T.Color(col)));
+ batch.layers.enable(1);batch.layers.enable(index===0?3:2);batch.frustumCulled=false;
+ scene.add(batch);return batch
+});
+function shorelineLife(t){
+ for(const b of gulls){
+  if(b.flying)flyGull(b,t);else perchGull(b,t);
+  const blink=1.-.911*Math.pow(Math.max(.0,Math.sin(t*1.731+3.3*b.id)),136);
+  for(const e of b.eyes)e.scale.z=.018*blink
+ }
+ for(const c of crabs)scuttle(c,t);
+ coastRoot.updateMatrixWorld(true);
+ for(let j=0;j<shoreBatches.length;j++){
+  const batch=shoreBatches[j],parts=coastParts[j];
+  for(let i=0;i<parts.length;i++)batch.setMatrixAt(i,parts[i][0].matrixWorld);
+  batch.instanceMatrix.needsUpdate=true
+ }
+}
+
 const shadeMat=new T.ShaderMaterial({uniforms:{lagoon},transparent:true,depthWrite:false,side:T.DoubleSide,
  vertexShader:'varying vec2 q;void main(){q=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
  fragmentShader:'uniform float lagoon;varying vec2 q;void main(){float a=1.-smoothstep(.015,.51,length(q-.5));gl_FragColor=vec4(.091,.099,.126,a*mix(.43,.244,lagoon));}'});
@@ -80285,6 +80586,11 @@ function lifecycle(t,dt){
  stops[32]=[8.91,-1.693,-.743,-7,34,2.06];
  stops[33]=[-5.408,-4.605,-.856,-11,32,1.257];
  stops[34]=[5.607,-10.327,-1.134,8,31,1.433];
+ stops[35]=[-10.118,1.29,-.516,-9,28,2.076];
+ stops[36]=[8.326,-10.492,-.468,6,29,1.197];
+ stops[37]=[6.415,-10.872,-1.069,7,34,2.09];
+ stops[38]=[-4.455,4.691,2.287,6,24,1.978];
+ stops[39]=[-9.22,5.792,-.347,-7,27,1.943];
  let detailView=0;
  function leave(){coastLook=slowLook=0;displayPlot(0);focus=[0,0,0];el('place').value='16'}
  el('place').onchange=()=>{el('place').blur();
@@ -80324,7 +80630,7 @@ function lifecycle(t,dt){
  el('follow').onclick=()=>{const on=!follow;let oldX=pan,oldY=panY;follow=on;el('follow').setAttribute('aria-pressed',on);if(on)leave();else if(zoom>=.78){focus=[oldX,oldY,0];shift.set(...focus);pan=panY=0}};
  el('home').onclick=()=>{stopTravel();recenter();yaw=0;pitch=36;zoom=1.15;hero.x=-4.32;hero.y=.125;hero.heading=.69;hero.z=.024};
  const startAt=new URLSearchParams(location.search).get('view');
- const chosen=new Map([['grove',24],['bank',25],['porch',26],['pool',21],['table',27],['swing',28],['bench',29],['west',30],['east',31],['sandpit',32],['meadow',33],['shore',34],['pier',23]]);
+ const chosen=new Map([['grove',24],['bank',25],['porch',26],['pool',21],['table',27],['swing',28],['bench',29],['west',30],['east',31],['sandpit',32],['meadow',33],['shore',34],['hammock',35],['gulls',36],['crabs',37],['flags',38],['wash',39],['pier',23]]);
  if(chosen.has(startAt)){
   el('place').value=String(chosen.get(startAt));el('place').onchange();
   coast=look=0;shift.set(...focus);
@@ -80352,7 +80658,8 @@ function lifecycle(t,dt){
  const fullH=fitW/ratio*(1+guard);
  const selected=Number(el('place').value);
  const craftScale=portrait?[1.125,1.041,.776,1.151,1.151,1.012]:[.476,.607,.371,.667,.667,.477];
- const focusScale=selected>=27&&selected<=32?craftScale[selected-27]:portrait
+ const shoreScale=portrait?[1.075,1.925,.991,1.085,1.124]:[.55,1.,.482,.721,.623];
+ const focusScale=selected>=35?shoreScale[selected-35]:selected>=27&&selected<=32?craftScale[selected-27]:portrait
   ?(selected===21?.985:selected===19||selected===20?1.56:selected===22?1.49:selected===23?1.12:1.)
   :(selected===21?.497:selected===22?.832:selected===23?.712:selected===19||selected===20?.827:1.);
  detailView=ease(detailView,(1.-focusScale)*T.MathUtils.smoothstep(az,.87,1.92),6.);
@@ -80373,7 +80680,7 @@ function lifecycle(t,dt){
  U.turn.value=ay/20;
  post.uniforms.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);
  for(const [u,goal] of [[night,desiredNight],[warm,desiredWarm],[wind,desiredWind],[rain,kind===5?1.6:+(kind===2)],[snow,+(kind===3)],[fog,kind===4?1:kind===5?.38:0],[cloud,kind===0?0:1]])u.value=ease(u.value,goal,2);
- sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);tickCarriage(t,dt);swim(t);ocean(t);lifecycle(t,dt);drift(t,dt);environment();renderFringe();
+ sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);dressIsland(t);tickCarriage(t,dt);shorelineLife(t);swim(t);ocean(t);lifecycle(t,dt);drift(t,dt);environment();renderFringe();
  r.setRenderTarget(output);r.render(scene,cam);
  maskPass.value=haven.value&&stage.value>=3&&quality.value>0?1:0;
  if(maskPass.value){

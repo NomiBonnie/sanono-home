@@ -32,22 +32,22 @@ p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
 <main>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../?v=pair10#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=pair10">Play Lagoon ↗</a></div>
+ <div><a href="../?v=breeze11#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=breeze11">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg?v=pair10" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg?v=pair10" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=breeze11" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=breeze11" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
-<p>Drag the divider to compare the same moment on the island. Choose Player and open either island to walk around. Tap the swing to give it a push.</p>
+<p>Drag the divider to compare the same moment on the island. Choose Gulls or Crabs and open either island to watch them move. Tap the hammock or swing to give it a push.</p>
 <footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
 </main>
 <script>
-const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',meadow:'Meadow',shore:'Shell bay',night:'Night'};
+const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',meadow:'Meadow',shore:'Shell bay',hammock:'Hammock',gulls:'Gulls',crabs:'Crabs',flags:'Rooftop',wash:'Clothesline',night:'Night'};
 const nav=document.querySelector('nav'),figure=document.querySelector('figure');
-const destinations=new Map(Object.entries({meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
+const destinations=new Map(Object.entries({hammock:'hammock',gulls:'gulls',crabs:'crabs',flags:'flags',wash:'wash',meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
 const entries=Array.from(document.querySelectorAll('header a'),link=>[link,link.href]);
 function linkView(key){
  for(const [link,start] of entries){
@@ -66,7 +66,7 @@ for(const [key,title] of Object.entries(views)){
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=pair10';return next
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=breeze11';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
