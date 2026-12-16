@@ -17,18 +17,22 @@
 #you{position:fixed;transform:translate(-50%,-100%);pointer-events:none;color:white;background:#143c3dde;border-radius:20px;font:bold 10px system-ui;letter-spacing:.14em;padding:6px 11px;transition:opacity .45s}#you:after{content:"";position:absolute;left:calc(50% - 4px);top:100%;border:4px solid transparent;border-top-color:#143c3dde}#quality{max-width:146px}nav button{white-space:nowrap}
 @media(min-width:900px){#tip{display:block;position:fixed;bottom:65px;left:50%;transform:translateX(-50%);white-space:nowrap;background:#113c39ad;padding:8px 16px;border-radius:24px}}
 @media(max-width:400px){nav button{padding:0 8px}}
-#blocked{pointer-events:none;position:fixed;left:-100px;top:-100px;color:white;background:#98462eef;border:2px solid #fff6e6;width:27px;height:27px;font:bold 21px/21px system-ui;text-align:center;border-radius:50%;opacity:0}#occupied{position:fixed;left:50%;top:33%;transform:translateX(-50%);padding:10px 18px;border-radius:20px;color:#fff;background:#184540ed;pointer-events:none}</style>
+#blocked{pointer-events:none;position:fixed;left:-100px;top:-100px;color:white;background:#98462eef;border:2px solid #fff6e6;width:27px;height:27px;font:bold 21px/21px system-ui;text-align:center;border-radius:50%;opacity:0}#occupied{position:fixed;left:50%;top:33%;transform:translateX(-50%);padding:10px 18px;border-radius:20px;color:#fff;background:#184540ed;pointer-events:none}#lighting{display:flex;background:#e7ebdb;padding:3px;border-radius:28px;clear:both}#lighting button{flex:1;margin:0;padding:0 6px}#lighting button[aria-pressed=true]{background:#215447;color:#fff9e7}aside h2{font-size:23px;padding:7px 0}#status{font-size:13px;margin:12px 0 4px}details{border-block:1px solid #daded0;margin:14px 0}summary{padding:13px 0;cursor:pointer;font-weight:600}details[open]{padding-bottom:10px}aside select{padding-inline:10px}aside{padding:18px}aside #close{margin:0}
+</style>
 <canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
 <div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="16" selected>Player</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Swing</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><button id=style>Miniature</button><button id=sky>Sunshine · Preview ▾</button></header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
-<aside hidden><button id=close>✕</button><h2>Scene</h2><small>WASD or arrows to walk. Tap a destination. Drag to orbit. Pinch or scroll to zoom.</small>
+<aside hidden><button id=close>✕</button><h2>Light &amp; weather</h2>
+<div id=lighting role=group aria-label="Light mode"><button data-mode=day aria-label="Always day">Day</button><button data-mode=night aria-label="Always night">Night</button><button data-mode=local aria-label="Follow my location">Local</button></div>
+<p id=status aria-live=polite>Always sunny. Time and local weather are off.</p>
+<small>Local follows your position, sunrise and weather. Only rounded coordinates (0.01°) go to <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>, every 15 minutes.</small>
+<details><summary>Weather preview</summary>
 <label>Light<select id=phase><option value=day>Day</option><option value=sunset>Dusk</option><option value=night>Night</option></select></label>
 <label>Weather<select id=weather><option>Sunshine</option><option>Clouds</option><option>Rain</option><option>Snow</option><option>Fog</option><option>Storm</option></select></label>
 <label>Wind<input id=wind type=range min=0 max=2 step=.1 value=.8></label>
-<button id=city>Suzhou now</button> <button id=loc>Use my location</button>
-<p id=status>Preview mode. Choose a place to sync local light and weather.</p>
-<small>Location mode sends coordinates rounded to 0.01° to <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>. Forecast refreshes every 15 minutes. Location requires a secure browser context. Manual changes stop sync.</small>
-<label>Orbit limit<select id=angleLimit><option value=12>±12°</option><option value=18>±18°</option></select></label><label>Walkable ground<input type=checkbox id=showGrid></label><label>Rendering<select id=quality><option value=1>Balanced</option><option value=2 selected>Fine</option><option value=3>Finest</option><option value=0>Eco</option></select></label></aside>
+<button id=city>Suzhou now</button>
+</details>
+<label>Orbit limit<select id=angleLimit><option value=12>±12°</option><option value=18>±18°</option></select></label><label>Walkable ground<input type=checkbox id=showGrid></label><label>Rendering<select id=quality><option value=1>Balanced</option><option value=2>Fine</option><option value=3 selected>Finest</option><option value=0>Eco</option></select></label></aside>
 <button hidden id=routesOff style="position:fixed;top:90px;left:50%;transform:translateX(-50%);background:#13614d">Walkable ground · ×</button><span id=blocked aria-hidden=true>×</span><span id=occupied hidden>Clear the plot before placing an item.</span><div id=load>Opening the island…</div>
 <script>/*! The MIT License
 
@@ -77491,7 +77495,7 @@ exports.ZeroSlopeEnding = ZeroSlopeEnding;
 exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 ;return exports})();
-const models=[{"plates": ["./b6f21d02b23a7b25.jpg", "./9ac7f1e8472384eb.jpg", "./02a49fa1ab0431da.jpg", "./62585a5a49165e87.jpg", "./b3615fae2dbeeca2.jpg", "./c2fd8b8bbcabb0ab.jpg", "./53d2c7efad223aef.jpg", "./286e78ce4a3a3185.jpg"], "high": "./903c13fc9bd5ec04.bin", "packed": "./51c611a3a711a689.bin"}, {"plates": ["./7bbc298cf2f71ff1.jpg", "./b4c135df5be69113.jpg", "./43e5a5b0f0075eb4.jpg", "./18dee9b8e45363e0.jpg", "./c6ecee01f091266f.jpg", "./cf38b5c8325e8b0c.jpg", "./69b886116fc25d58.jpg", "./1dc6fbf4f3ede6d4.jpg"], "high": "./05b5d63308ce65fb.bin", "packed": "./635dad1356816183.bin"}];
+const models=[{"plates": ["./a22dc3792c1c5a3f.jpg", "./7f0ed4058ed9f8d2.jpg", "./4b8a30d8a063367e.jpg", "./bbda4e50f391a3e2.jpg", "./b3615fae2dbeeca2.jpg", "./c2fd8b8bbcabb0ab.jpg", "./53d2c7efad223aef.jpg", "./286e78ce4a3a3185.jpg"], "high": "./903c13fc9bd5ec04.bin", "packed": "./51c611a3a711a689.bin"}, {"plates": ["./d3fde835687e4310.jpg", "./cce5987e49a092dc.jpg", "./ef76bde3a4b7b5f4.jpg", "./769a9d2862e482e2.jpg", "./c6ecee01f091266f.jpg", "./cf38b5c8325e8b0c.jpg", "./69b886116fc25d58.jpg", "./1dc6fbf4f3ede6d4.jpg"], "high": "./05b5d63308ce65fb.bin", "packed": "./635dad1356816183.bin"}];
 const $=q=>document.querySelector(q),el=id=>$('#'+id),canvas=$('canvas'),V=T.Vector3,rad=Math.PI/180,clamp=T.MathUtils.clamp;
 let focus=[0,0,0],shift=new V(),yaw=0,pitch=36,zoom=1.15,walking=false,follow=true,px=-3.56,dir=1,pace=0;
 let limit=12;const far={value:1};
@@ -77614,10 +77618,10 @@ async function boot(){
  float earth=(1.-smoothstep(.0,.28,abs(p.z)))*smoothstep(.28,.92,abs(norm.z));
  // Retain soft sky fill without tinting the entire yard blue.
  float daylight=(1.-night)*(1.-warm);
- c*=mix(vec3(1.),vec3(.898,.916,.945),shadeLeaf*(1.-night)*(.12+.88*earth));
+ c*=mix(vec3(1.),vec3(.932,.956,.986),shadeLeaf*(1.-night)*(.08+.92*earth));
  float value=dot(c,vec3(.2126,.7152,.0722));
  vec3 sunlit=mix(vec3(value),c,1.047);
- sunlit*=1.-.076*smoothstep(.25,.82,value);
+ sunlit*=1.-.059*smoothstep(.39,.84,value);
  c=mix(c,sunlit,daylight);
  c=mix(c,c*vec3(1.31,.83,.57)+vec3(.06,.021,.018),warm);
  float shadeCloud=.5+.5*sin(.5*p.x+.47*p.y+clock*.31);
@@ -77633,7 +77637,7 @@ async function boot(){
  const toggle=el('style');
  function label(){toggle.textContent=activeStyle?'Paper':'Miniature';toggle.setAttribute('aria-label',activeStyle?'Show miniature':'Show paper');toggle.dataset.style=activeStyle}
  label();
- let detailed=false;
+ let detailed=+el('quality').value===3;
  async function changeModel(next){
  if(toggle.disabled)return;
  el('quality').disabled=true;
@@ -77801,7 +77805,7 @@ function swim(t){
  const pointers=new Map();let first=null,gap=0;
  const setZoom=n=>{zoom=clamp(n,.35,2.18);if(zoom<.5){displayPlot(0);focus=[0,0,0];el('place').value='0'}};
  const sunlight=new T.DirectionalLight(0xffefd0,2.55),ambient=new T.HemisphereLight(0xfff6e6,0xadd5d5,1.54);
- sunlight.position.set(-8,-1.9,8.2);scene.add(sunlight,ambient);
+ sunlight.position.set(-7.1,-3.35,9.6);scene.add(sunlight,ambient);
  const plots=[new T.Group(),new T.Group()],choices=[0,0];
  const coastObjects=[];
  for(let i=0;i<2;i++){
@@ -78266,53 +78270,109 @@ spray.frustumCulled=false;scene.add(spray);
  U.turn.value=ay/20;
  post.uniforms.inv.value.multiplyMatrices(cam.matrixWorld,cam.projectionMatrixInverse);
  for(const [u,goal] of [[night,desiredNight],[warm,desiredWarm],[wind,desiredWind],[rain,kind===5?1.6:+(kind===2)],[snow,+(kind===3)],[fog,kind===4?1:kind===5?.38:0],[cloud,kind===0?0:1]])u.value=ease(u.value,goal,2);
- sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.41*(1-night.value*.88);ambient.intensity=1.69*(1-night.value*.74);swim(t);ocean(t);r.setRenderTarget(output);r.render(scene,cam);
+ sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);swim(t);ocean(t);r.setRenderTarget(output);r.render(scene,cam);
  r.setRenderTarget(null);r.render(screen,flat);
  cnt++;if(now-stamp>1000){fps=Math.round(1000*cnt/(now-stamp));cnt=0;stamp=now}
  el('arc').value=yaw;el('readout').textContent='↔ '+Math.round(ay)+'°   ·   ↕ '+Math.round(elev)+'°   ·   '+az.toFixed(2)+'×   ·   '+fps+' fps';
  el('near').textContent=zoom<.8?'Closer':zoom>1.27?'Island':'Closer';el('scale').value=zoom;el('load').hidden=true;if(t>6)el('tip').style.opacity=0;el('you').style.opacity=t<4&&!walking?1:0;const pin=new V(hero.x,hero.y,hero.z+1.4).project(cam);el('you').style.left=((pin.x+1)*50)+'%';el('you').style.top=((1-pin.y)*50)+'%'}
  requestAnimationFrame(draw)
 }
-let city=null,seq=0,forecast=null;
-function sky(){
- const light=el('phase').value;
- desiredNight=light==='night'?1:light==='sunset'?.58:0;desiredWarm=light==='sunset'?1:0;
- kind=el('weather').selectedIndex;desiredWind=Number(el('wind').value);
- el('sky').textContent=(forecast?city.name+' '+forecast.current.temperature_2m+'°':light==='day'?'Day':light==='night'?'Night':'Dusk')+' · '+(kind===0&&light!=='day'?'Clear':el('weather').value)+' ▾'
+// A pinned sky never reads a location or schedules a weather request.
+let seq=0,forecast=null,city=null,activeLight='day',pending=null,refreshed=0;
+const preference='island.light.v1';
+const buttons=[...document.querySelectorAll('#lighting button')];
+function remember(mode){try{localStorage.setItem(preference,mode)}catch{}}
+function cancelWeather(){
+ seq++;pending?.abort();pending=null;forecast=null;city=null;refreshed=0;
+}
+function paint(light,weather,windValue){
+ desiredNight=light==='night'?1:light==='sunset'?.58:0;
+ desiredWarm=light==='sunset'?1:0;
+ kind=weather;desiredWind=windValue;
+ el('phase').value=light;el('weather').selectedIndex=weather;el('wind').value=windValue;
+ const tag=light==='day'?'Day':light==='night'?'Night':'Dusk';
+ const skyName=weather===0&&light!=='day'?'Clear':el('weather').value;
+ el('sky').textContent=(activeLight==='local'&&forecast?city.name+' '+forecast.current.temperature_2m+'°':tag)+' · '+skyName+' ▾';
+ buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===activeLight));
+}
+function fixed(mode,note=''){
+ cancelWeather();activeLight=mode;remember(mode);
+ paint(mode,0,.8);
+ el('status').textContent=note||(mode==='day'?'Always sunny. Time and local weather are off.':'Always night. Time and local weather are off.');
+}
+function localTime(){
+ let now=Date.now()/1000;
+ const f=forecast,offset=f?.utc_offset_seconds??city.offset;
+ const instant=new Date((now+offset)*1000),hr=instant.getUTCHours()+instant.getUTCMinutes()/60;
+ let phase=hr>=6&&hr<18?'day':'night';
+ if(f){
+  const day=instant.toISOString().slice(0,10);
+  const i=f.daily.time.findIndex(v=>new Date((v+offset)*1000).toISOString().startsWith(day));
+  const start=f.daily.sunrise[i],end=f.daily.sunset[i];
+  if(start&&end)phase=Math.min(Math.abs(now-start),Math.abs(now-end))<1320?'sunset':now>=start&&now<end?'day':'night';
+  else phase=f.current.is_day?'day':'night';
+ }
+ return [phase,instant.toISOString().slice(11,16)]
 }
 function syncTime(){
- if(!city)return;
- const offset=forecast?.utc_offset_seconds??city.offset;
- const now=Date.now()/1000,local=new Date(1000*(now+offset)),hour=local.getUTCHours()+local.getUTCMinutes()/60;
- let rise=forecast?.daily.sunrise[0],set=forecast?.daily.sunset[0];
- let sun=rise?((now-rise)%86400+86400)%86400:(hour-6+24)%24*3600;
- let length=rise?set-rise:43200;
- el('phase').value=sun<1480||sun>84920||Math.abs(sun-length)<1500?'sunset':sun<length?'day':'night';sky()
+ if(activeLight!=='local'||!city)return;
+ const [phase,hm]=localTime(),c=forecast?.current.weather_code??0;
+ const weather=c>=95?5:(c===85||c===86||c>=71&&c<=77)?3:c>=51?2:c>=45?4:c>=2?1:0;
+ const breeze=forecast?clamp(forecast.current.wind_speed_10m/14,.1,2):.8;
+ paint(phase,weather,breeze);
+ if(forecast)el('status').textContent=city.name+' · '+hm+' · '+phase+' · '+(weather?el('weather').value:phase==='day'?'Sunshine':'Clear')+' · '+forecast.current.wind_speed_10m+' km/h';
 }
-async function sync(){
- const id=++seq;const loc=city;syncTime();el('status').textContent='Checking '+loc.name+'…';
+async function sync(id){
+ if(id!==seq||!city||activeLight!=='local')return;
+ const loc=city;const controller=new AbortController();pending=controller;
+ const timer=setTimeout(()=>controller.abort(),12000);
+ syncTime();el('status').textContent='Checking local time and weather…';
  try{
- const resp=await fetch('https://api.open-meteo.com/v1/forecast?latitude='+loc.lat+'&longitude='+loc.lon+'&current=temperature_2m,weather_code,is_day,wind_speed_10m&daily=sunrise,sunset&forecast_days=1&timezone=auto&timeformat=unixtime',{signal:AbortSignal.timeout(12000),credentials:'omit',referrerPolicy:'no-referrer'});
- if(!resp.ok)throw Error(resp.status);const f=await resp.json();if(id!==seq)return;
- const c=f.current.weather_code;if(!Number.isFinite(c)||!f.daily.sunrise.length)throw Error('invalid');
- forecast=f;
- el('weather').selectedIndex=c>=95?5:c>=85||c>=71&&c<=77?3:c>=51?2:c>=45?4:c>0?1:0;
- el('wind').value=clamp(f.current.wind_speed_10m/14,.11,2);syncTime();
- const date=new Date((f.current.time+f.utc_offset_seconds)*1000);
- el('status').textContent=loc.name+' · '+date.toISOString().slice(11,16)+' local · '+f.current.wind_speed_10m+' km/h · Open-Meteo'
- }catch(err){if(seq===id){el('status').textContent='Weather unavailable. '+(forecast?'Keeping the previous reading.':'Using local clock and preview weather.')+' Retrying every 15 min.';syncTime()}}
+  const query=new URLSearchParams({latitude:loc.lat,longitude:loc.lon,current:'temperature_2m,weather_code,is_day,wind_speed_10m',daily:'sunrise,sunset',forecast_days:2,timezone:'auto',timeformat:'unixtime'});
+  const resp=await fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+  if(!resp.ok)throw Error('Weather unavailable');
+  const f=await resp.json();if(id!==seq)return;
+  if(!Number.isFinite(f.current?.weather_code)||!Number.isFinite(f.current?.temperature_2m)||!Number.isFinite(f.current?.wind_speed_10m)||!Array.isArray(f.daily?.time)||!Number.isFinite(f.utc_offset_seconds))throw Error('Invalid weather data');
+  forecast=f;refreshed=Date.now();syncTime()
+ }catch{
+  if(id===seq){forecast=null;syncTime();el('status').textContent='Weather unavailable. Using local time and a clear sky. Retrying in 15 minutes.'}
+ }finally{clearTimeout(timer);if(pending===controller)pending=null}
 }
-function choose(loc){forecast=null;city=loc;sync()}
-el('city').onclick=()=>choose({name:'Suzhou',lat:31.30,lon:120.59,offset:28800});
-el('loc').onclick=()=>{
- if(!navigator.geolocation||!window.isSecureContext){el('status').textContent='Location needs HTTPS and permission. Try Suzhou or choose a preview.';return}
- const token=++seq;
- el('status').textContent='Waiting for your location…';
- navigator.geolocation.getCurrentPosition(p=>{if(token===seq)choose({name:'Local',lat:p.coords.latitude.toFixed(2),lon:p.coords.longitude.toFixed(2),offset:-new Date().getTimezoneOffset()*60})},()=>{if(token===seq)el('status').textContent='Location unavailable. Choose Suzhou or a preview.'},{maximumAge:300000,timeout:12000})
+function followLocal(suzhou=false){
+ cancelWeather();activeLight='local';const id=seq;
+ city={name:suzhou?'Suzhou':'Local',offset:suzhou?28800:-new Date().getTimezoneOffset()*60};
+ syncTime();
+ if(suzhou){remember('suzhou');city.lat='31.30';city.lon='120.59';sync(id);return}
+ if(!navigator.geolocation||!window.isSecureContext){fixed('day','Location requires HTTPS. Showing sunshine.');return}
+ el('status').textContent='Waiting for location permission…';
+ navigator.geolocation.getCurrentPosition(p=>{
+  if(id!==seq)return;
+  remember('local');city.lat=p.coords.latitude.toFixed(2);city.lon=p.coords.longitude.toFixed(2);sync(id)
+ },()=>{if(id===seq)fixed('day','Location unavailable. Showing sunshine. Select Local to try again.')},
+ {maximumAge:300000,timeout:12000,enableHighAccuracy:false})
+}
+buttons.forEach(b=>b.onclick=()=>b.dataset.mode==='local'?followLocal():fixed(b.dataset.mode));
+el('city').onclick=()=>followLocal(true);
+for(let id of ['phase','weather','wind'])el(id).oninput=()=>{
+ cancelWeather();activeLight='preview';remember('day');
+ paint(el('phase').value,el('weather').selectedIndex,Number(el('wind').value));
+ el('status').textContent='Custom preview. Select Day, Night or Local to leave preview.'
 };
-for(let id of ['weather','phase','wind'])el(id).oninput=()=>{seq++;city=forecast=null;el('status').textContent='Preview · live updates off';sky()};
 el('sky').onclick=()=>{$('aside').hidden=!$('aside').hidden};el('close').onclick=()=>$('aside').hidden=true;
-setInterval(()=>city&&sync(),900000);setInterval(syncTime,60000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden&&city){syncTime();if(!forecast||Date.now()/1000-forecast.current.time>1200)sync()}});
-sky();boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · '+e.message});
+function refresh(){
+ if(document.hidden||activeLight!=='local'||!city?.lat||pending)return;
+ if(city.name==='Suzhou')followLocal(true);else followLocal()
+}
+setInterval(refresh,900000);setInterval(syncTime,60000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&city){syncTime();if(refreshed&&Date.now()-refreshed>900000)refresh()}});
+let saved='day';try{saved=localStorage.getItem(preference)||'day'}catch{}
+el('quality').value='3';
+if(saved==='suzhou')followLocal(true);
+else if(saved==='local'){
+ fixed('day','Select Local to resume location sync.');
+ const starting=seq;
+ navigator.permissions?.query({name:'geolocation'}).then(p=>{if(seq===starting&&p.state==='granted')followLocal()}).catch(()=>{})
+}else fixed(saved==='night'?'night':'day');
+night.value=desiredNight;warm.value=desiredWarm;
+boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · '+e.message});
 </script>
