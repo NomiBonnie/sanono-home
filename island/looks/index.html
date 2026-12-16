@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="data:,">
+<title>Island · Haven and Lagoon</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf6ea;color:#173f46;font:15px/1.46 system-ui,sans-serif}
+main{max-width:1200px;margin:auto;padding:clamp(18px,3.8vw,55px) clamp(14px,4vw,52px) 36px}
+header,nav,footer,header div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+h1{font:400 clamp(33px,5.2vw,60px)/1.04 Georgia,serif;letter-spacing:-.047em;margin:7px 0}
+small{text-transform:uppercase;font-weight:650;font-size:11px;letter-spacing:.18em;color:#526965}
+nav{justify-content:flex-start;gap:5px;margin:20px 0 12px}
+button,a{color:inherit;cursor:pointer;min-height:42px;border:1px solid #b6c4b9;display:inline-flex;align-items:center;padding:0 15px;border-radius:24px;font:600 13px system-ui;text-decoration:none;background:transparent}
+[aria-pressed="true"],a.primary{background:#164d54;color:#fff9e5;border-color:transparent}
+button:hover:not([aria-pressed="true"]),a:hover:not(.primary){background:#e8ebda}
+figure{margin:0;aspect-ratio:135/87;position:relative;overflow:hidden;background:#d7ebe9;border-radius:14px;--cut:41%}
+img, input{position:absolute;inset:0;display:block;width:100%;height:100%;margin:0}
+#haven{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+b{position:absolute;top:14px;left:14px;padding:6px 12px;font-size:12px;background:#123a42cc;color:white;border-radius:24px}
+b+b{left:auto;right:14px}
+i{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fffdf1;box-shadow:0 0 7px #153a4544}
+i:after{content:"↔";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:100%;width:42px;text-align:center;background:#fffdf1;font:22px/42px system-ui;box-shadow:0 1px 8px #153a4530}
+input{opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid #ae643c;outline-offset:2px}
+p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
+@media(max-width:640px){button,a{padding:0 11px;min-height:40px}nav{margin-top:15px}b{top:8px;left:8px;padding:4px 9px}b+b{right:8px}i:after{width:32px;font:18px/32px system-ui}figure{border-radius:8px}}
+</style>
+<main>
+<header>
+ <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
+ <div><a href="../#haven">Visit Haven</a><a class="primary" href="../#lagoon">Play Lagoon ↗</a></div>
+</header>
+<nav aria-label="Viewpoint"></nav>
+<figure>
+ <img id="lagoon" src="views/lagoon-seaside.jpg" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg" alt="Haven by the sea">
+ <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
+ <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
+</figure>
+<p>Drag the divider to compare the same moment on the island. In the game, use the style menu to switch while you walk.</p>
+<footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
+</main>
+<script>
+const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',night:'Night'};
+const nav=document.querySelector('nav'),figure=document.querySelector('figure');
+let pending=0;
+for(const [key,title] of Object.entries(views)){
+ const button=document.createElement('button');
+ button.textContent=title;button.setAttribute('aria-pressed',key==='seaside');nav.append(button);
+ button.onclick=async()=>{
+  const id=++pending;
+  const images=[...figure.querySelectorAll('img')].map(img=>{
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg';return next
+  });
+  await Promise.all(images.map(im=>im.decode()));
+  if(pending!==id)return;
+  for(const img of images)document.getElementById(img.id).replaceWith(img);
+  for(const item of nav.children)item.setAttribute('aria-pressed',item===button)
+ }
+}
+figure.querySelector('input').oninput=e=>figure.style.setProperty('--cut',e.target.value+'%');
+</script>
+</html>
