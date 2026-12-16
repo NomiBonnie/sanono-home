@@ -36,16 +36,16 @@ details small{display:block;margin-top:4px;letter-spacing:.09em}
 <main>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../?v=tide12#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=tide12">Play Lagoon ↗</a></div>
+ <div><a href="../?v=porch13#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=porch13">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg?v=tide12" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg?v=tide12" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=porch13" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=porch13" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
-<p>Drag the divider to compare the same moment on the island. Open either island to see it move. Tap a resting gull, a butterfly or a starfish. Fireflies appear after dark.</p>
+<p>Drag the divider to compare the same moment on the island. Open either island to see it move. Tap a resting gull, a butterfly or a starfish. Fireflies appear after dark. Tap a bench, chair, swing or hammock to walk over. Tap again to sit or lie down. Use Swing or Rock for a push, and tap the ground to leave. The music note toggles the soundtrack.</p>
 <details id="motion">
  <summary>Watch the island move</summary>
  <small>Gulls and crabs · Starfish and river fish · Butterflies and fireflies</small>
@@ -56,7 +56,7 @@ details small{display:block;margin-top:4px;letter-spacing:.09em}
 <script>
 const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',meadow:'Meadow',shore:'Shell bay',hammock:'Hammock',gulls:'Gulls',crabs:'Crabs',flags:'Rooftop',wash:'Clothesline',stars:'Starfish',butterflies:'Butterflies',mouth:'River mouth',fireflies:'Fireflies',night:'Night'};
 const nav=document.querySelector('nav'),figure=document.querySelector('figure');
-const destinations=new Map(Object.entries({stars:'stars',butterflies:'butterflies',mouth:'mouth',fireflies:'fireflies',hammock:'hammock',gulls:'gulls',crabs:'crabs',flags:'flags',wash:'wash',meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
+const destinations=new Map(Object.entries({bridge:'bridge',stars:'stars',butterflies:'butterflies',mouth:'mouth',fireflies:'fireflies',hammock:'hammock',gulls:'gulls',crabs:'crabs',flags:'flags',wash:'wash',meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
 const entries=Array.from(document.querySelectorAll('header a'),link=>[link,link.href]);
 function linkView(key){
  for(const [link,start] of entries){
@@ -75,7 +75,7 @@ for(const [key,title] of Object.entries(views)){
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=tide12';return next
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=porch13';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
@@ -91,7 +91,7 @@ motion.ontoggle=()=>{
  if(!motion.open){reel.replaceChildren();return}
  const img=new Image();
  img.alt='Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.';
- img.src='motion/Island-breeze.webp?v=tide12';reel.replaceChildren(img)
+ img.src='motion/Island-breeze.webp?v=porch13';reel.replaceChildren(img)
 };
 const requested=location.hash.slice(1);
 if(requested==='motion'){motion.open=true;motion.scrollIntoView()}
