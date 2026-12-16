@@ -77574,7 +77574,8 @@ let shadowMat=new T.MeshBasicMaterial({side:T.DoubleSide});
 const lightPass={reflecting,mirrorVP,casts,shadowVP,castDepth:{value:sunMap.depthTexture},stage,haven,patina};
 const [,,seaMap,foamMap,cloudMap]=extraTextures;
 seaMap.wrapS=seaMap.wrapT=cloudMap.wrapS=T.RepeatWrapping;
-const sceneColor={stage,haven,lagoon,waterNoise:{value:seaMap},foamField:{value:foamMap},cloudSky:{value:cloudMap},quality,schools,mirrorVP,bankDistance,mirrorTex:{value:lakeMirror.texture},tissue:patina,touchPoint:tap};
+const maskPass={value:0};
+const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamField:{value:foamMap},cloudSky:{value:cloudMap},quality,schools,mirrorVP,bankDistance,mirrorTex:{value:lakeMirror.texture},tissue:patina,touchPoint:tap};
 
  const U={...lightPass,lagoon,mapEnabled:{value:0},legalGrid:{value:null},clock,night,warm,wind,cloud,pip,step,angle,far,turn:{value:0}};
  function orbit(c,x,y,z,e,a,d){
@@ -78023,7 +78024,7 @@ function swim(t){
  return (1.-smoothstep(.004,.047,abs(off.x)))*(1.-smoothstep(.08,.44,abs(off.y)))*smoothstep(.69,1.,v);}
 
  uniform sampler2D waterNoise,foamField,cloudSky;
- uniform float lagoon;
+ uniform float lagoon,maskPass;
 float ramp(float a,float b,float x){return smoothstep(a,b,x);}
 vec3 skyColor(vec3 dir){
  float yaw=atan(dir.x,-dir.z);
@@ -78275,7 +78276,7 @@ if(haven>.5&&stage>1.5){
  vec2 screen=uv*vec2(aspect,1.);
  if(rain>.01)c+=vec3(.75,.91,1.)*(drops(screen,1.,false)+drops(screen,1.74,false))*.41*rain;
  if(snow>.01)c=mix(c,vec3(.981,.984,1.),snow*clamp(drops(screen,1.,true)+drops(screen,1.94,true),0.,1.));
- gl_FragColor=vec4(c,water?0.:1.);}`});
+ gl_FragColor=vec4(c,water&&maskPass>.5?0.:1.);}`});
  screen.add(new T.Mesh(new T.PlaneGeometry(2,2),post));
 // Close branches use their own low-resolution pass. Their roots stay outside the playable area.
 const frameLayer=new T.Scene(),vignetteRT=new T.WebGLRenderTarget(360,240,{minFilter:T.LinearFilter,depthBuffer:true});
@@ -79037,7 +79038,8 @@ function lifecycle(t,dt){
  for(const [u,goal] of [[night,desiredNight],[warm,desiredWarm],[wind,desiredWind],[rain,kind===5?1.6:+(kind===2)],[snow,+(kind===3)],[fog,kind===4?1:kind===5?.38:0],[cloud,kind===0?0:1]])u.value=ease(u.value,goal,2);
  sprayGeo.setDrawRange(0,[63,117,198,285][+el("quality").value]);spray.material.uniforms.pixel.value=canvas.height/734;sunlight.intensity=2.76*(1-night.value*.895);ambient.intensity=1.84*(1-night.value*.76);swim(t);ocean(t);lifecycle(t,dt);environment();renderFringe();
  r.setRenderTarget(output);r.render(scene,cam);
- if(haven.value&&stage.value>=3&&quality.value>0){
+ maskPass.value=haven.value&&stage.value>=3&&quality.value>0?1:0;
+ if(maskPass.value){
  r.setRenderTarget(shaded);r.render(screen,flat);
  r.setRenderTarget(null);r.render(fxScene,flat)
  }else{r.setRenderTarget(null);r.render(screen,flat)}
