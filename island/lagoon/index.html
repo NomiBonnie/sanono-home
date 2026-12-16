@@ -77501,7 +77501,7 @@ exports.ZeroSlopeEnding = ZeroSlopeEnding;
 exports.ZeroStencilOp = ZeroStencilOp;
 exports.createCanvasElement = createCanvasElement;
 ;return exports})();
-const models=[{"plates": ["../d61c138eab79f2b1.jpg", "../46d98be45b1f4a2a.jpg", "../25eaf1ab174671b8.jpg", "../f4237c9715d1b492.jpg", "../63b4cb070478ec6b.jpg", "../cb136d13be9a990a.jpg", "../484e155a6579008f.jpg", "../a52fdc04bec1b71c.jpg"], "high": "../9df9dee7126216c4.bin", "packed": "../18b0be362acb2bd3.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../b57e5af2b279f4f6.bin", "packed": "../f8616f49dd08b255.bin"}];
+const models=[{"plates": ["../f6ff89a14d7a65ed.jpg", "../11b83c0a675687bf.jpg", "../fc68f2f181c57666.jpg", "../b8b4964e1f796334.jpg", "../3801f063986fe5e6.jpg", "../1b1dd3e2e8a09446.jpg", "../fd40d0c9d45a8e7a.jpg", "../2507141fdfcc3c93.jpg"], "high": "../9592cb16bc59fb0b.bin", "packed": "../71cce70433e2cc2c.bin"}, {"plates": ["../d3fde835687e4310.jpg", "../cce5987e49a092dc.jpg", "../ef76bde3a4b7b5f4.jpg", "../769a9d2862e482e2.jpg", "../c6ecee01f091266f.jpg", "../cf38b5c8325e8b0c.jpg", "../69b886116fc25d58.jpg", "../1dc6fbf4f3ede6d4.jpg"], "high": "../05b5d63308ce65fb.bin", "packed": "../635dad1356816183.bin"}, {"plates": [], "high": "../b57e5af2b279f4f6.bin", "packed": "../f8616f49dd08b255.bin"}];
 const $=q=>document.querySelector(q),el=id=>$('#'+id),canvas=$('canvas'),V=T.Vector3,rad=Math.PI/180,clamp=T.MathUtils.clamp;
 let focus=[0,0,0],shift=new V(),yaw=0,pitch=36,zoom=1.15,walking=false,follow=true,px=-3.56,dir=1,pace=0;
 let limit=12;const far={value:1};
@@ -77549,7 +77549,18 @@ async function boot(){
  for(let i=0;i<nv;i++){
  for(let j=0;j<3;j++){posA[3*i+j]=ints[5*i+j]/1700;color[3*i+j]=bytes[14+i*10+j]}
  tag[i]=bytes[17+i*10]&15}
- const g=new T.BufferGeometry();g.userData.kind=new Uint8Array(nv);for(let n=0;n<nv;n++)g.userData.kind[n]=bytes[n*10+17]>>4;
+ const g=new T.BufferGeometry();
+ const ground=new Uint8Array(nv);
+ if(index===0){
+  const slabs=new Set([0xd8be92,0xe6cb9d,0xd4af7e,0xefd8aa,0xc3bca5,0xdecfb1,0xbfb6a2,0xd4c4a8]);
+  const bank=new Set([0x887865,0x9c8c75,0xc4ab89,0xa5947e,0x6c7264,0x9e947f,0x716654,0x988972,0x7b8071,0x7f7965,0xceaf79]);
+  for(let i=0;i<nv;i++){
+   const rgb=(color[i*3]<<16)|(color[i*3+1]<<8)|color[i*3+2];
+   ground[i]=(bytes[i*10+17]>>4)===2&&slabs.has(rgb)?1:bank.has(rgb)?2:rgb===0xb1bb64?3:(bytes[i*10+17]>>4)===8?4:0;
+  }
+ }
+ g.setAttribute('groundKind',new T.BufferAttribute(ground,1));
+ g.userData.kind=new Uint8Array(nv);for(let n=0;n<nv;n++)g.userData.kind[n]=bytes[n*10+17]>>4;
  for(let [n,a,s] of [['position',posA,3],['tint',color,3],['zone',tag,1]])g.setAttribute(n,new T.BufferAttribute(a,s,n==='tint'));
  g.setIndex(new T.BufferAttribute(new Uint32Array(buf.slice(8+nv*10),0,ni),1));
  return {g,images}
@@ -77571,7 +77582,8 @@ const extraTextures=await Promise.all([aux.noise,aux.shore,aux.sea,aux.foam,aux.
 const patina={value:extraTextures[0]},bankDistance={value:extraTextures[1]};
 patina.value.wrapS=patina.value.wrapT=T.RepeatWrapping;patina.value.needsUpdate=true;
 let shadowMat=new T.MeshBasicMaterial({side:T.DoubleSide});
-const lightPass={reflecting,mirrorVP,casts,shadowVP,castDepth:{value:sunMap.depthTexture},stage,haven,patina};
+const wingRT=new T.WebGLRenderTarget(512,512,{depthBuffer:false,generateMipmaps:true,minFilter:T.LinearMipmapLinearFilter});
+const lightPass={wingMask:{value:wingRT.texture},reflecting,mirrorVP,casts,shadowVP,castDepth:{value:sunMap.depthTexture},stage,haven,patina};
 const [,,seaMap,foamMap,cloudMap]=extraTextures;
 seaMap.wrapS=seaMap.wrapT=cloudMap.wrapS=T.RepeatWrapping;
 const maskPass={value:0};
@@ -77592,11 +77604,11 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  }
  r.setRenderTarget(null);
  const plated=new T.ShaderMaterial({uniforms:U,side:T.DoubleSide,vertexShader:`
- attribute vec3 tint;attribute float zone; uniform vec4 contact;uniform vec3 gesture;uniform float stage,haven,lagoon;
+ attribute vec3 tint;attribute float groundKind;varying float ground;attribute float zone; uniform vec4 contact;uniform vec3 gesture;uniform float stage,haven,lagoon;
  uniform float clock,wind,step,angle;uniform vec3 pip;
  varying vec3 v,p,col; varying float who;
  void main(){
- v=position; p=v; col=tint; who=0.;
+ v=position; p=v; col=tint; who=0.;ground=groundKind;
  if(zone>11.5){
   who=zone;
   if(zone<12.5){
@@ -77639,16 +77651,33 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  gl_Position=projectionMatrix*viewMatrix*vec4(p,1.);}`,
  fragmentShader:`
  varying vec3 v,p,col;varying float who;
- uniform sampler2D patina,castDepth;uniform mat4 shadowVP;
+ varying float ground;uniform sampler2D patina,castDepth;uniform mat4 shadowVP;
  uniform float haven,stage,reflecting,casts;
  uniform float far; uniform mat4 vp3;uniform sampler2D d3,z3,n3; uniform mat4 vp0,vp1,vp2;uniform sampler2D z0,z1,z2,d0,d1,d2,n0,n1,n2;
  uniform float night,warm,turn,cloud,clock,mapEnabled;uniform sampler2D legalGrid; uniform vec3 pip;
- vec4 projectLight(mat4 vp,sampler2D dep,sampler2D d,sampler2D n,float weight){
+ // The wing mask contains the actual silhouette, isolated from ground contact shadows.
+// At their flight height a broad penumbra lets the ground color show through.
+uniform sampler2D wingMask;
+float wingShade(vec3 world) {
+ if(casts<.5 || reflecting>.5 || night>.97 || world.z>3.5)return 0.;
+ vec3 q=(shadowVP*vec4(world,1.)).xyz*.5+.5;
+ float margin=min(min(q.x,q.y),min(1.-q.x,1.-q.y));
+ if(margin<=.0)return 0.;
+ float level=clamp(1.89-.26*world.z,.89,2.18);
+ vec2 r=vec2(.0029,.0014)*(1.-clamp(world.z,-1.,3.)*.152);
+ float a=textureLod(wingMask,q.xy+r,level).r+textureLod(wingMask,q.xy-r,level).r;
+ r=vec2(-r.y,r.x);
+ a+=textureLod(wingMask,q.xy+r,level).r+textureLod(wingMask,q.xy-r,level).r;
+ return .25*a*smoothstep(.0,.036,margin)*(1.-smoothstep(2.75,3.5,world.z))*(1.-night)*(1.-.68*cloud);
+}
+
+vec4 projectLight(mat4 vp,sampler2D dep,sampler2D d,sampler2D n,float weight){
  vec4 h=vp*vec4(v,1.);vec3 uv=h.xyz/h.w*.5+.5;
  float error=(uv.z-texture2D(dep,uv.xy).r)*h.w*h.w;
  float bound=min(min(uv.x,1.-uv.x),min(uv.y,1.-uv.y));
  float a=smoothstep(.001,.03,bound)*(1.-smoothstep(.044,.18,error))*weight;
- return vec4(mix(texture2D(d,uv.xy).rgb,texture2D(n,uv.xy).rgb,night)*a,a);
+ float soften=ground>3.5?-.49:ground>.5&&ground<1.5?.56:ground>1.5&&ground<2.5?.19:0.;
+ return vec4(mix(texture2D(d,uv.xy,soften).rgb,texture2D(n,uv.xy).rgb,night)*a,a);
  }
  void main(){
  if(reflecting>.5&&p.z<-.723)discard;
@@ -77660,7 +77689,7 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  l=l*(1.-.88*far)+air;
  c=mix(c,l.rgb/max(.00001,l.a),smoothstep(.0,.051,l.a));
  float shade=length((v.xy-pip.xy-vec2(.06,.04))*vec2(1.,1.53));
- c*=1.-.53*(1.-smoothstep(.055,.46,shade))*(1.-smoothstep(.05,.33,abs(v.z-pip.z)));
+ c*=1.-mix(.53,.23,haven)*(1.-smoothstep(.055,.46,shade))*(1.-smoothstep(.05,.33,abs(v.z-pip.z)));
  }else c+=vec3(.32,.14,.045)*night;
  if(who>7.5&&who<9.5){
   float run=v.y+.86*v.z;
@@ -77695,7 +77724,7 @@ const sceneColor={maskPass,stage,haven,lagoon,waterNoise:{value:seaMap},foamFiel
  c*=mix(vec3(1.),vec3(.932,.956,.986),shadeLeaf*(1.-night)*(.08+.92*earth));
  float value=dot(c,vec3(.2126,.7152,.0722));
  vec3 sunlit=mix(vec3(value),c,1.047);
- sunlit*=1.-.059*smoothstep(.39,.84,value);
+ sunlit*=1.-mix(.059,.029,haven)*smoothstep(.39,.84,value);
  c=mix(c,sunlit,daylight);
  c=mix(c,c*vec3(1.31,.83,.57)+vec3(.06,.021,.018),warm);
  float shadeCloud=.5+.5*sin(.5*p.x+.47*p.y+clock*.31);
@@ -77712,7 +77741,7 @@ if(haven>.5 && stage>.5 && who<7.5){
  float wood=smoothstep(.1,.23,col.r-col.g)*smoothstep(.04,.19,col.g-col.b);
  float rock=(1.-smoothstep(.21,.42,abs(col.r-col.b)))*(1.-lime)*(1.-leafy);
  float stoneCoat=1.+.17*grain+.075*(chalk.g-.5)+.044*(chip.b-.5);
- float weathered=1.-.17*exp(-3.81*max(0.,v.z+.1))*(1.-norm.z*norm.z);
+ float weathered=1.-.063*exp(-3.81*max(0.,v.z+.1))*(1.-norm.z*norm.z);
  vec3 sepia=vec3(.76,.63,.463);
  float fiber=texture2D(patina,vec2(v.x*1.75+v.y*.87,v.z*.116+v.x*.02+chalk.r*.136)).r-.5;
  c*=1.+.18*wood*fiber+.065*grain*lime;
@@ -77750,6 +77779,51 @@ if(haven>.5 && stage>1.5 && who>7.5 && who<9.5){
  c=mix(c,cascade*mix(vec3(1.),vec3(.33,.462,.64),night),.879);
 }
 
+// Baked irradiance already has contact darkening. Return diffuse sky and meadow
+// bounce only on walking stones, bank rock and the small strip of adjacent grass.
+if(haven>.5&&who<.5){
+ float sunFill=daylight*(1.-.59*cloud);
+ float luma=dot(c,vec3(.2126,.7152,.0722));
+ float shadow=1.-smoothstep(.19,.71,luma);
+ float rim=1.-smoothstep(.24,.96,abs(norm.z));
+ if(ground>.5 && ground<1.5){
+  vec3 warmFloor=mix(vec3(.673,.607,.472),vec3(.876,.806,.655),abs(norm.z));
+  vec3 bounced=mix(c,warmFloor,(.052+.28*shadow+.196*rim)*sunFill);
+  c=mix(bounced,bounced*vec3(1.008,.992,.96),sunFill);
+ }else if(ground>1.5 && ground<2.5){
+  vec3 stoneLight=col*vec3(.82,.884,.918)+vec3(.046,.077,.098);
+  c=mix(c,max(c,stoneLight),(.03+.224*shadow+.069*rim)*sunFill);
+  vec2 grainUV=vec2(p.x+p.z*.47,p.y-p.z*.713);
+  vec3 vein=texture2D(patina,grainUV*.32).rgb;
+  float fleck=smoothstep(.539,.83,vein.r+.181*vein.b);
+  c+=vec3(.048,.051,.033)*fleck*sunFill*(.39+.61*abs(norm.z));
+ }else if(ground>3.5){
+  vec3 lightDir=normalize(vec3(-.84,-.343,.928));
+  float slope=dot(lightDir,norm);
+  float warmth=smoothstep(.079,.264,col.r-col.g);
+  vec3 relief=mix(vec3(.847,.897,.935),vec3(1.042,1.012,.974),smoothstep(-.05,.79,slope));
+  c*=mix(vec3(1.),relief,sunFill*(.46+.54*warmth));
+  c+=sunFill*(c-.604)*.121;
+ }else if(ground>2.5){
+  vec3 turf=texture2D(patina,p.xy*.139).rgb;
+  float detail=texture2D(patina,p.xy*.918).r-.5;
+  float grassLight=(turf.g-.52)*.114+(turf.r-.5)*.07+detail*.061;
+  vec2 edge=p.xy*.047+vec2(clock*.00081,clock*.0011);
+  float pocket=smoothstep(.46,.846,texture2D(patina,edge).g+.324*turf.b);
+  c*=1.+sunFill*(vec3(-.078,-.017,-.064)+grassLight-vec3(.093,.063,.021)*pocket);
+  c+=sunFill*vec3(.021,.031,.013)*shadow;
+ }
+ // Soft shoulder to preserve the warm plaster highlights.
+ vec3 color=c*mix(vec3(1.),vec3(.953,.959,.964),smoothstep(.31,.78,luma));
+ color+=vec3(.019,.022,.016)*(1.-smoothstep(.32,.74,luma))*smoothstep(.025,.29,luma);
+ float tree=smoothstep(.02,.108,col.g-col.r)*smoothstep(.044,.27,col.g-col.b)*smoothstep(.76,2.16,p.z);
+ color+=tree*((color-.475)*.192+vec3(-.012,.013,.012));
+ float chroma=dot(color,vec3(.213,.715,.072));
+ color=mix(vec3(chroma),color,1.085);
+ color-=max(color-.79,.0)*.21;
+ c=mix(c,color,sunFill);
+}
+
 if(haven>.5&&casts>.5&&reflecting<.5&&night<.92){
  vec4 d=shadowVP*vec4(p,1.);
  vec3 q=d.xyz/d.w*.5+.5;
@@ -77759,10 +77833,11 @@ if(haven>.5&&casts>.5&&reflecting<.5&&night<.92){
    float blocker=texture2D(castDepth,q.xy+vec2(float(ix),float(iy))*.000812).r;
    sh+=smoothstep(.00021,.00167,q.z-blocker);
   }
-  c*=1.-vec3(.39,.33,.259)*(sh/9.)*(1.-night);
+  c*=1.-vec3(.293,.25,.212)*(sh/9.)*(1.-night);
  }
 }
 
+ if(haven>.5)c*=1.-vec3(.106,.091,.078)*wingShade(p);
  if(mapEnabled>.5){
   float mask=texture2D(legalGrid,(v.xy*8.+128.5)/257.).r;
   float floorZ=abs(v.y)<.534&&abs(v.x)<3.12?max(.035,(.982-.104*v.x*v.x)*.78489):.024;
@@ -77778,6 +77853,22 @@ uniform sampler2D castDepth,legalGrid;
 uniform mat4 shadowVP;
 uniform float clock,warm,night,cloud,mapEnabled,reflecting,casts;
 uniform vec3 pip;
+// The wing mask contains the actual silhouette, isolated from ground contact shadows.
+// At their flight height a broad penumbra lets the ground color show through.
+uniform sampler2D wingMask;
+float wingShade(vec3 world) {
+ if(casts<.5 || reflecting>.5 || night>.97 || world.z>3.5)return 0.;
+ vec3 q=(shadowVP*vec4(world,1.)).xyz*.5+.5;
+ float margin=min(min(q.x,q.y),min(1.-q.x,1.-q.y));
+ if(margin<=.0)return 0.;
+ float level=clamp(1.89-.26*world.z,.89,2.18);
+ vec2 r=vec2(.0029,.0014)*(1.-clamp(world.z,-1.,3.)*.152);
+ float a=textureLod(wingMask,q.xy+r,level).r+textureLod(wingMask,q.xy-r,level).r;
+ r=vec2(-r.y,r.x);
+ a+=textureLod(wingMask,q.xy+r,level).r+textureLod(wingMask,q.xy-r,level).r;
+ return .25*a*smoothstep(.0,.036,margin)*(1.-smoothstep(2.75,3.5,world.z))*(1.-night)*(1.-.68*cloud);
+}
+
 float keyLight(vec3 x,vec3 n){
  vec3 q=(shadowVP*vec4(x+n*.019,1.)).xyz*.5+.5;
  if(casts<.5||min(q.x,q.y)<.003||max(q.x,q.y)>.997)return 1.;
@@ -77862,6 +77953,7 @@ void main(){
  c=mix(c,c*vec3(.325,.427,.766)+vec3(.028,.046,.105)+vec3(.81,.389,.069)*glow+glass*vec3(.99,.592,.126),night);
  c*=1.-cloud*vec3(.173,.109,.047);
  c=mix(c,vec3(.669,.829,.984),smoothstep(25.,83.,distance(cameraPosition,p))*.084*(1.-night));
+ c*=1.-vec3(.118,.099,.079)*wingShade(p);
  if(mapEnabled>.5){
   float m=texture2D(legalGrid,(v.xy*8.+128.5)/257.).r;
   c=m>.5&&abs(n.z)>.55&&v.z<1.?mix(c,vec3(.203,.87,.725),.6):c*.58;
@@ -78029,14 +78121,14 @@ float ramp(float a,float b,float x){return smoothstep(a,b,x);}
 vec3 skyColor(vec3 dir){
  float yaw=atan(dir.x,-dir.z);
  float alt=asin(clamp(dir.y,-1.,1.));
- float lite=clamp(1.-alt*2.89,0.,1.);
- vec3 sky=mix(vec3(.182,.561,.963),vec3(.565,.811,.999),pow(lite,2.14));
- sky=mix(sky,vec3(.579,.845,.993),.59*(1.-ramp(.0,.041,alt)));
+ float lite=clamp(1.-alt*6.53,0.,1.);
+ vec3 sky=mix(vec3(.199,.561,.964),vec3(.537,.746,.968),pow(lite,1.85));
+ sky=mix(sky,vec3(.638,.773,.955),.46*(1.-ramp(.0,.041,alt)));
  float sunGlow=pow(max(0.,dot(dir,normalize(vec3(-.62,.444,-.8)))),13.);
- sky+=vec3(.12,.079,.025)*sunGlow;
+ sky+=vec3(.097,.047,.012)*sunGlow;
  vec2 u=vec2(yaw/1.845+.325-t*.0027*(.38+.62*wind),(alt-.007)/.164);
  vec4 cloud=texture2D(cloudSky,vec2(fract(u.x),clamp(u.y,0.,1.)));
- sky=mix(sky,cloud.rgb,cloud.a*ramp(.0,.016,fract(u.x))*(1.-ramp(.984,1.,fract(u.x)))*(1.-ramp(.915,1.,u.y))*ramp(.0,.094,u.y));
+ sky=mix(sky,cloud.rgb*vec3(.996,.972,.997),cloud.a*ramp(.0,.016,fract(u.x))*(1.-ramp(.984,1.,fract(u.x)))*(1.-ramp(.915,1.,u.y))*ramp(.0,.094,u.y));
  float farBank=.015+.004*sin(yaw*32.)+.003*sin(15.*yaw+t*.08);
  sky=mix(sky,vec3(.75,.891,1.),(1.-ramp(.001,.005,abs(alt-farBank)))*.193);
  return sky;
@@ -78074,15 +78166,20 @@ vec3 paintBay(vec3 ray, vec2 edgePos, vec2 uv, vec3 pt, float z, float pixelWidt
  w+=tapWave*impulse/(length(impulse)+.0001)*.651;
  float d=mix(4.,texture2D(foamField,clamp(q,.0,1.)).r*3.985,1.-ramp(.442,.499,max(abs(q.x-.5),abs(q.y-.5))));
  float depth=max(0.,d*.576+.119*w.x+.079*w.y);
- vec3 deep=vec3(.022,.413,.712)+vec3(.002,.045,-.06)*ramp(.1,.563,-up);
- vec3 pool=mix(vec3(.425,.877,.845),vec3(.042,.674,.718),ramp(.043,.749,depth));
- vec3 col=mix(pool,deep,ramp(.36,2.32,depth+.195*w.x));
+ vec3 deep=vec3(.019,.366,.711)+vec3(.003,.039,-.031)*ramp(.1,.563,-up);
+ vec3 pool=mix(vec3(.381,.829,.796),vec3(.038,.633,.699),ramp(.043,.749,depth));
+ vec3 col=mix(pool,deep,ramp(.269,1.84,depth+.163*w.x));
  vec2 sc=vec2(yaw*4.15,-up*11.4);
  vec3 remote=texture2D(waterNoise,sc+vec2(-t*.009,t*.048)).rgb;
  vec3 cr=texture2D(waterNoise,sc*vec2(.41,1.45)+vec2(t*.018,-t*.027)).rgb;
  float band=ramp(.042,.144,-up)*(1.-ramp(.38,.59,-up))*ramp(1.7,3.,d);
  col+=band*(.093*(remote.r-.5)+.086*(cr.g-.5))*vec3(.68,.92,1.);
- col+=band*vec3(.275,.37,.43)*ramp(.769,.939,remote.b*.65+cr.r*.35);
+ col+=band*vec3(.269,.35,.49)*ramp(.701,.927,remote.b*.65+cr.r*.35);
+ // Sparse broken lines on the swells, with a different speed than the coast foam.
+ vec2 roll=vec2(yaw*3.97,-up*26.73);
+ vec3 crest=texture2D(waterNoise,roll+vec2(.009*t,-.046*t)).rgb;
+ float sunPath=ramp(.759,.903,crest.r*.786+remote.g*.294);
+ col+=band*vec3(.217,.287,.334)*sunPath;
  col+=nearWater*(.065*(w.y*.64+w.x*.53)+.027*(micro.b-.5))*vec3(.5,.96,1.);
  vec2 distort=w*vec2(.012/aspect,.012)*nearWater;
  vec3 below=texture2D(base,uv+distort*.4).rgb;
@@ -78104,7 +78201,7 @@ vec3 paintBay(vec3 ray, vec2 edgePos, vec2 uv, vec3 pt, float z, float pixelWidt
  float sparkle=pow(clamp((micro.g-g.g*.585+h.r*.145)*1.287,0.,1.),9.);
  col=mix(col,vec3(.917,1.,1.),clamp(foam*nearWater*.912,0.,1.));
  col+=vec3(.881,.972,.981)*sparkle*nearWater*.714+vec3(.27,.348,.36)*max(.0,tapWave);
- col=mix(col,vec3(.205,.622,.85),.55*(1.-ramp(.0,.078,-up)));
+ col=mix(col,vec3(.139,.552,.772),.413*(1.-ramp(.0,.056,-up)));
  col+=vec3(.19,.203,.206)*(1.-smoothstep(.007,.019,abs(up)))*.445;
  vec3 color=mix(col,skyTint,horizon);
  color=mix(color,rocks,min(1.,back)*.83);
@@ -78219,9 +78316,18 @@ if(haven>.5 && stage>1.5 && down>.001){
  vec3 silk=texture2D(tissue,cloudUV*vec2(.51,1.79)+vec2(.19,.002*t)).rgb;
  float horizonVeil=1.-smoothstep(.037,.325,down);
  float broad=exp(-pow(abs((arc+.105+.114*down)*3.1),1.32)-pow(abs((down-.26)*4.89),1.4));
- float veil=smoothstep(.25,.787,vap.g*.47+silk.r*.225+.424*broad+.13*surface.b);
- vec3 skyReflection=mix(vec3(.324,.418,.564),vec3(.77,.823,.96),veil);
- float skyLight=(.142+.466*pow(1.-angle,1.86)+.267*broad)*(1.-.45*shallow);
+ vec3 wisps=texture2D(tissue,cloudUV*vec2(1.51,2.57)+vec2(.016,-.008)*t).rgb;
+ float highCloud=.39*vap.g+.296*silk.r+.116*wisps.g+.255*broad+.123*surface.b;
+ float veil=smoothstep(.409,.836,highCloud);
+ float streak=exp(-pow(abs(arc+.129+down*.58+vap.b*.169)*5.85,1.37)-pow(abs(down-.26)*4.,1.67));
+ float reflectionLight=(1.-night)*(1.-cloud*.77)*(1.-warm*.59);
+ float reefLight=smoothstep(.032,.31,down)*(1.-smoothstep(.72,.97,down));
+
+ vec3 skyReflection=mix(vec3(.296,.432,.591),vec3(.758,.871,.989),veil);
+ skyReflection+=reflectionLight*vec3(.19,.17,.104)*streak*(.21+silk.g);
+
+ float skyLight=(.149+.488*pow(1.-angle,1.86)+.229*broad)*(1.-.45*shallow);
+ skyLight=clamp(skyLight+.122*reflectionLight*(veil-.319)*reefLight,.012,.91);
  skyReflection=mix(skyReflection,vec3(.861,.633,.494),warm*.6);
  skyReflection=mix(skyReflection,vec3(.182,.236,.416),night*.7);
 
@@ -78233,7 +78339,13 @@ if(haven>.5 && stage>1.5 && down>.001){
  wetColor=mix(wetColor,skyReflection,skyLight*(1.-.65*isKoi));
  wetColor=mix(wetColor,objects.rgb*vec3(.721,.805,.859),fresnel*reflectMask);
  wetColor+=vec3(.103,.151,.157)*(surface.b-.45)*waves;
- wetColor+=vec3(.027,.029,.047)*(silk.g-.449)*.9;
+ wetColor+=vec3(.029,.038,.05)*(silk.g-.449)*.92;
+ vec2 scud=vec2(arc*2.73,down*19.)+vec2(-t*.004,t*.056);
+ float ripple=texture2D(tissue,scud).r;
+ float sparkle=smoothstep(.817,.956,ripple*.72+wisps.b*.32);
+ wetColor+=vec3(.29,.333,.384)*reflectionLight*reefLight*(1.-.88*creek)*sparkle;
+ wetColor+=vec3(.035,.063,.078)*reflectionLight*(1.-creek)*reefLight*(.19+silk.b);
+
  float phase=depth+.074*sin(2.32*h.x+1.079*h.y+t*1.335)+.116*(reefNoise.b-.5);
  float strand=1.-smoothstep(.009,.079+footprint*.22,abs(phase-.108));
  float roll=1.-smoothstep(.008,.056+footprint*.22,abs(phase-.216-.095*surface.g));
@@ -78264,7 +78376,7 @@ if(haven>.5&&stage>1.5){
 
  }else{
  vec3 avg=texture2D(base,uv+texel*vec2(.57,.57)).rgb+texture2D(base,uv+texel*vec2(-.57,.57)).rgb+texture2D(base,uv+texel*vec2(.57,-.57)).rgb+texture2D(base,uv-texel*.57).rgb;
- c=mix(c,avg*.25,mix(.39,.13,lagoon));
+ c=mix(c,avg*.25,mix(mix(.39,.171,haven),.13,lagoon));
  }
  float haze=smoothstep(12.,38.,dist-length(eye)+14.)*(.097+.575*fog)+fog*.315; if(water)haze=.026+fog*.46;
  c=mix(c,sky,clamp(haze,0.,1.));
@@ -78374,7 +78486,7 @@ void main(){
   float nearBlur=smoothstep(.0,.36,max(.0,(focus-z)/focus-.065));
   float farBlur=smoothstep(.11,.62,(z-focus)/focus);
   float coc=clamp(nearBlur*.92+farBlur*.58,.0,1.);
-  float radius=(.49+smoothstep(.031,.98,coc)*4.82)*min(2.2,float(quality)*.68);
+  float radius=(.43+smoothstep(.041,.98,coc)*4.58)*min(2.2,float(quality)*.68);
   vec3 sum=col;float weight=1.,occ=0.;vec3 highlights=vec3(0.);
   int taps=quality==3?12:8;
   vec2 spoke=vec2(.843,.538);
@@ -78387,8 +78499,8 @@ void main(){
    float d1=linearZ(texture2D(depthMap,occUV).r);
    float d2=linearZ(texture2D(depthMap,uv-texel*offset*(1.96*localSize)).r);
    float dz=z-d1;float dz2=z-d2;
-   float occluder=smoothstep(.009,.094,max(dz,dz2))*(1.-smoothstep(.14,.56,max(dz,dz2)));
-   occ+=occluder*smoothstep(.001,.067,dz+dz2);
+   float occluder=smoothstep(.041,.158,max(dz,dz2))*(1.-smoothstep(.14,.56,max(dz,dz2)));
+   occ+=occluder*smoothstep(.029,.146,dz+dz2);
    vec2 at=uv+texel*radius*offset;
    float adj=linearZ(texture2D(depthMap,at).r);
    float w=1.-.948*smoothstep(.11,.74,abs(z-adj));
@@ -78399,14 +78511,17 @@ void main(){
    spoke=mat2(-.737369,.67549,-.67549,-.737369)*spoke;
   }
   col=mix(col,sum/weight,clamp(.052+coc*1.39,0.,1.));
-  if(src.a>.7)col*=1.-.346*occ/float(taps);
-  col+=(.24+.68*night)*highlights/float(taps);
+  if(src.a>.7){
+   float cavity=clamp(occ/float(taps),.0,1.);
+   col*=1.-vec3(.125,.107,.082)*cavity;
+  }
+  col+=(.106+.814*night)*highlights/float(taps);
   vec2 mid=uv-.5;
-  col*=1.-.352*pow(length(mid),2.28);
+  col*=1.-mix(.144,.352,night)*pow(length(mid),2.28);
   float value=dot(col,vec3(.2126,.7152,.0722));
   col=mix(col,col*vec3(1.023,1.004,.974)+vec3(-.008,.005,.016),1.-night);
   col+=vec3(.012,.021,.044)*(1.-smoothstep(.025,.451,value));
-  col=mix(vec3(dot(col,vec3(.213,.715,.072))),col,.945);
+  col=mix(vec3(dot(col,vec3(.213,.715,.072))),col,mix(1.021,.945,night));
  }
  if(fringe>.005&&uv.y<.408){
    vec4 tree=vec4(0.);
@@ -78429,7 +78544,9 @@ function environment(){
  casts.value=enabled?1:0;
  if(!enabled)return;
  if(quality.value>=1){
-  sunCam.layers.set(2);scene.overrideMaterial=shadowMat;
+  scene.overrideMaterial=shadowMat;
+  sunCam.layers.set(3);r.setRenderTarget(wingRT);r.setClearColor(0,0);r.render(scene,sunCam);
+  sunCam.layers.set(2);
   if(lagoon.value)land.material=movingDepth;
   r.setRenderTarget(sunMap);r.render(scene,sunCam);scene.overrideMaterial=null;
   if(lagoon.value)land.material=direct;
@@ -78874,6 +78991,16 @@ spray.frustumCulled=false;scene.add(spray);
  el('routesOff').onclick=()=>{el('showGrid').checked=false;el('showGrid').onchange()};
 // Individual egrets. The outer primaries lag the shoulder on each wing stroke.
 const flock=[],wingsMat=new T.MeshStandardMaterial({vertexColors:true,side:T.DoubleSide,roughness:.88});
+wingsMat.onBeforeCompile=shader=>{
+ shader.uniforms.birdNight=night;
+ shader.fragmentShader='uniform float birdNight;\n'+shader.fragmentShader.replace('#include <colorspace_fragment>',`
+  vec3 feather=pow(max(gl_FragColor.rgb,vec3(.0001)),vec3(.487));
+  float downLight=.5+.5*normal.y;
+  vec3 bounce=vec3(.085,.107,.141)*(.99-.51*downLight);
+  float ivory=smoothstep(.09,.53,vColor.r)*smoothstep(.10,.61,vColor.g);
+  feather=mix(feather*.899+bounce,feather*.772+vec3(.248,.245,.242)+bounce*.27,ivory);
+  gl_FragColor.rgb=feather*mix(vec3(1.025,1.022,1.03),vec3(.58,.68,.86),birdNight);`);
+};
 function heron(i){
  const root=new T.Group(),near=i===0;
  const bone=(a,b,r,c,r2=r)=>{
@@ -78881,7 +79008,7 @@ function heron(i){
   geo.applyQuaternion(new T.Quaternion().setFromUnitVectors(new V(0,1,0),d.normalize()));
   geo.translate(...a.clone().lerp(b,.5).toArray());return [geo,c]
  };
- const body=[[new T.SphereGeometry(1,14,9).scale(.335,.109,.116),0xe5e0cc],
+ const body=[[new T.SphereGeometry(1,14,9).scale(.335,.109,.116),0xfff9e9],
  [new T.SphereGeometry(.079,10,7).translate(.466,0,.147),0xfff7e9],
  bone(new V(.035,0,0),new V(.248,0,.118),.089,0xebe5ce,.06),
  bone(new V(.248,0,.118),new V(.41,0,.095),.061,0xf1e7d3,.04),
@@ -78890,7 +79017,7 @@ function heron(i){
  for(let k of [-1,1]){
   body.push([new T.SphereGeometry(.018,6,5).translate(.488,.069*k,.159),0x261b1a]);
   body.push(bone(new V(-.184,0,-.054),new V(-.789,.068*k,-.128),.017,0x493832,.01));
-  body.push(bone(new V(-.23,0,-.02),new V(-.421,.118*k,-.045),.067,0x394051,.014))
+  body.push(bone(new V(-.23,0,-.02),new V(-.421,.118*k,-.045),.067,0x697689,.014))
  }
  const positions=[],colors=[],tags=[];
  function vert(p,c,tag){positions.push(...p);colors.push(...new T.Color(c).toArray());tags.push(tag)}
@@ -78905,13 +79032,13 @@ function heron(i){
    const tip=[base[0]-dx,k*(base[1]*k+.146+q*q*.186),base[2]-.079-q*.051];
    const right=[base[0]-.017,base[1]+k*.139,base[2]-.009];
    const left=[tip[0]+.045,tip[1]+k*.094,tip[2]-.019];
-   const c=q>.72?0x49566b:j%3?0xfffaee:0xe8e6de;
+   const c=q>.72?0x758399:j%3?0xfffdf4:0xf3f5f6;
    for(let p of [base,tip,left,base,left,right])vert(p,c,1)
   }
  }
  let g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(positions,3));
  g.setAttribute('color',new T.Float32BufferAttribute(colors,3));g.computeVertexNormals();
- let m=new T.Mesh(g,wingsMat);m.layers.enable(1);m.layers.enable(2);m.frustumCulled=false;scene.add(m);
+ let m=new T.Mesh(g,wingsMat);m.layers.enable(1);m.layers.enable(3);m.frustumCulled=false;scene.add(m);
  m.scale.setScalar(near?.959:.667+.075*i);
  return {g,m,positions,tags}
 }

@@ -32,12 +32,12 @@ p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
 <main>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=water3">Play Lagoon ↗</a></div>
+ <div><a href="../?v=daylight4#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=daylight4">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=daylight4" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=daylight4" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
@@ -54,7 +54,7 @@ for(const [key,title] of Object.entries(views)){
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg';return next
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=daylight4';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
