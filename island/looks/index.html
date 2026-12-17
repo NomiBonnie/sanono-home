@@ -33,16 +33,24 @@ summary{font-weight:650;cursor:pointer;min-height:42px;line-height:42px}
 details img{position:static;display:block;width:min(100%,844px);height:auto;margin:14px auto;border-radius:12px;aspect-ratio:844/800}
 #life img{aspect-ratio:740/1112;width:min(100%,740px)}
 details small{display:block;margin-top:4px;letter-spacing:.09em}
-</style>
-<main>
+.languageSwitch{display:inline-flex;align-items:center;padding:3px;gap:1px;border-radius:30px;background:#e7ebdb}
+.languageSwitch button{min-height:36px;min-width:51px;padding:0 11px;border:none;color:#33564b;background:transparent;border-radius:22px;font:600 13px/1 system-ui;letter-spacing:.015em;touch-action:manipulation;margin:0}
+.languageSwitch button[aria-pressed=true]{color:#fffdf3;background:#205348;box-shadow:0 1px 3px #1c463820}
+.languageSwitch button:focus-visible{outline:2px solid #e99d41;outline-offset:1px}
+#galleryLanguage{display:flex;width:max-content;margin:0 0 12px auto}
+    :lang(zh) details small, :lang(zh) small{letter-spacing:.06em}
+    :lang(zh) p{line-height:1.72}</style>
+<main><div id="galleryLanguage" class="languageSwitch" role="group" aria-label="Language">
+    <button type="button" lang="zh-Hans" data-language="zh">中文</button>
+    <button type="button" lang="en" data-language="en">EN</button></div>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../?v=faces18#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=faces18">Play Lagoon ↗</a></div>
+ <div><a href="../?v=sun19#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=sun19">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg?v=faces18" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg?v=faces18" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=sun19" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=sun19" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
@@ -60,6 +68,61 @@ details small{display:block;margin-top:4px;letter-spacing:.09em}
 <footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
 </main>
 <script>
+// English is the source copy. Values used by gameplay, assets and storage
+// remain stable when display strings change.
+const islandLocale=(()=>{
+ const dictionary={"Island · The two greens": "小岛 · 两家人的草地", "Island · Two homes by the brook": "小岛 · 溪边的两家人", "Who’s playing?": "今天谁上岛？", "Language": "语言", "Dog": "小狗", "Bear": "小熊", "Opening the island…": "正在上岛…", "Could not start 3D": "三维场景加载失败", "Could not load {name}. Tap to retry.": "{name} 加载失败，点此重试。", "Retry": "重试", "Drag to orbit the island, pinch or scroll to zoom": "拖动旋转视角，双指捏合或滚动鼠标滚轮缩放", "Toggle interface": "显示或隐藏界面", "Viewpoint": "选择视角", "Island style": "小岛画风", "Settings, music and weather": "设置、音乐和天气", "Sunshine · Preview ▾": "晴天 · 预览 ▾", "Background music": "背景音乐", "Seaside": "海滨", "Vista": "远景", "Player": "人物", "Fishing pier": "钓鱼码头", "Story time": "故事时间", "Starfish": "海星", "Butterflies": "蝴蝶", "Fireflies": "萤火虫", "River mouth": "入海口", "Hammock": "吊床", "Gulls": "海鸥", "Crabs": "螃蟹", "Rooftop": "屋顶", "Clothesline": "晾衣绳", "Meadow": "草地", "Shell bay": "贝壳湾", "Supper": "晚餐", "Swing": "秋千", "West bench": "西屋长椅", "East bench": "东屋长椅", "Red door": "红门", "Blue door": "蓝门", "Sandcastle": "沙堡", "Grove": "小树林", "Riverbank": "溪边", "Porch": "门廊", "West home": "西屋", "East home": "东屋", "Koi pool": "锦鲤池", "Arch": "桥拱", "Pier detail": "栈桥近景", "Gardens": "两家庭院", "Island": "全岛", "Both lawns": "两岸草坪", "Waterfall": "瀑布", "Laundry": "晾衣区", "Table": "餐桌", "Picnic": "野餐", "West lawn": "西边草坪", "West plot": "西边空地", "Pier": "栈桥", "Garden": "菜地", "Play yard": "游乐区", "Sandpit": "沙坑", "East lawn": "东边草坪", "East plot": "东边空地", "Beach": "沙滩", "Island life": "岛上生活", "Close island life": "关闭岛上生活", "Play as": "选择角色", "Choose a player": "选择角色", "Watch everyone": "旁观大家", "Both families are on their own routines. Select a parent to play again.": "两家人都在各忙各的。选一个头像就能继续玩。", "Things to do": "可以做的事", "Neighbors": "岛上伙伴", "Progress saved on this device": "进度已保存在本机", "Session only · storage unavailable": "本机无法保存，进度仅本次有效", "Open": "留空", "Parasol": "遮阳伞", "Kayaks": "皮划艇", "Stand on seat": "站上去", "WASD / arrows to move · Tap to walk · Drag to orbit": "WASD 或方向键移动 · 点地面行走 · 拖动调整视角", "Camera orbit in degrees": "视角旋转角度", "Show island": "查看全岛", "Zoom": "缩放", "Close up": "放大", "Find me": "找到我", "Follow": "跟随", "Closer": "拉近", "Reset": "复位", "Play": "继续玩", "Stop": "停下", "Sit": "坐下", "Get up": "起来", "Step off": "下来", "Stand up": "起身", "Lie down": "躺下", "Rock": "摇一摇", "Push swing": "荡秋千", "Settings": "设置", "Close settings": "关闭设置", "Music": "音乐", "Previous track": "上一首", "Choose music": "选择音乐", "Next track": "下一首", "Play music": "播放音乐", "Pause music": "暂停音乐", "Music volume": "音乐音量", "Mute {title}": "静音 · {title}", "Play {title}": "播放 · {title}", "Mute Two Cups": "静音 · 两杯茶", "Tap play to retry": "点播放重试", "Paused": "已暂停", "Loading…": "加载中…", "Playing on repeat": "循环播放中", "Ready": "待播放", "Retry music": "重新加载音乐", "Kite Day": "放风筝的日子", "Pier Café": "码头咖啡馆", "Lantern Waltz": "灯火圆舞曲", "Pocket Ferry": "口袋渡轮", "Moon Pool": "月光池", "Two Cups": "两杯茶", "Flute & zither": "笛子与古筝", "Guitar & brushed drums": "吉他与刷鼓", "Music box & strings": "八音盒与弦乐", "Chiptune & bells": "复古电子音与铃声", "Handpan & soft synths": "手碟与轻柔合成音", "Piano & plucked strings": "钢琴与拨弦", "Light & weather": "光线与天气", "Light mode": "光照模式", "Always day": "始终白天", "Always night": "始终夜晚", "Follow my location": "跟随我的位置", "Day": "白天", "Night": "夜晚", "Local": "当地", "Suzhou": "苏州", "Dusk": "黄昏", "Sunshine": "晴天", "Clear": "晴朗", "Clouds": "多云", "Rain": "下雨", "Snow": "下雪", "Fog": "有雾", "Storm": "雷雨", "Always sunny. Time and local weather are off.": "现在是晴朗的白天，未跟随当地时间和天气。", "Always night. Time and local weather are off.": "现在是晴朗的夜晚，未跟随当地时间和天气。", "Local follows your position, sunrise and weather. Only rounded coordinates (0.01°) go to": "选择“当地”会跟随日出、日落和天气。每 15 分钟仅将取整到 0.01° 的经纬度发送给", ", every 15 minutes.": "。", "Location requires HTTPS. Showing sunshine.": "定位需要 HTTPS，已切换至晴天。", "Location unavailable. Showing sunshine. Select Local to try again.": "无法定位，已切换至晴天。点“当地”重试。", "Checking local time and weather…": "正在查询当地时间和天气…", "Waiting for location permission…": "正在等待定位权限…", "Weather unavailable. Using local time and a clear sky. Retrying in 15 minutes.": "天气暂时无法获取，先按当地时间显示晴天。15 分钟后重试。", "Custom preview. Select Day, Night or Local to leave preview.": "正在预览。选择白天、夜晚或当地即可退出。", "Wildlife preview. Choose Day, Night or Local to leave this preview.": "正在预览小动物。选择白天、夜晚或当地即可退出。", "Weather preview": "天气预览", "Light": "光线", "Weather": "天气", "Wind": "风力", "Suzhou now": "苏州实时天气", "Layers": "渲染层次", "1 · Geometry": "1 · 模型", "2 · Materials": "2 · 材质", "3 · Reflection": "3 · 倒影", "4 · Full light": "4 · 完整光影", "Orbit limit": "旋转范围", "Walkable ground": "显示可行走区域", "Rendering": "画质", "Balanced": "均衡", "Fine": "精细", "Finest": "极致", "Eco": "省电", "Walkable ground · ×": "可行走区域 · ×", "Clear the plot before placing an item.": "先离开这块空地，再放置物品。", "Welcome back": "欢迎回来", "Watching · press Play to take control.": "正在旁观，点“继续玩”接手角色。", "Island · Haven and Lagoon": "小岛 · Haven 和 Lagoon", "Island   /   Two homes": "小岛   /   两户人家", "Visit Haven": "进入 Haven", "Play Lagoon ↗": "进入 Lagoon ↗", "Haven by the sea": "Haven 海滨", "Lagoon by the sea": "Lagoon 海滨", "Haven share of the image": "调整 Haven 画面占比", "Bridge": "小桥", "Bench": "长椅", "Swing seat": "秋千", "Drag the divider to compare the same moment on the island. Open either island to see it move. Tap a resting gull, a butterfly or a starfish. Fireflies appear after dark. Tap a bench, chair, swing or hammock once to walk over and settle in. Use Swing or Rock for a push, and tap the ground to leave. Open Settings to choose a soundtrack. The music note toggles sound.": "拖动分隔线，对比两种画风下的同一时刻。进入小岛后，试着点一点停歇的海鸥、蝴蝶和海星。天黑后还能见到萤火虫。轻点长椅、餐椅、秋千或吊床，人物会走过去坐下或躺下。点“秋千”或“摇一摇”可以加把劲，点地面就能离开。在设置里选择音乐，点音符可以静音。", "A day together": "一起在岛上过一天", "Watch the garden grow, bring in the laundry and build a castle. Look for the bobber, the little dog and a story on the grass. The growth interval is shortened for this preview.": "看菜苗长大，收衣服，堆沙堡。找找水上的浮漂、活泼的小狗和草地上的故事。预览中缩短了作物生长时间。", "Watch the island move": "看看小岛上的生灵", "Gulls and crabs · Starfish and river fish · Butterflies and fireflies": "海鸥和螃蟹 · 海星和游鱼 · 蝴蝶和萤火虫", "Planting, laundry, sand play, catch and release, petting a dog and reading.": "播种、收晾衣物、玩沙、钓鱼放流、摸狗和读书。", "Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.": "海鸥落地、螃蟹横行、海星钻沙、溪中游鱼、蝴蝶与萤火虫。", "Two families   /   One island": "两个家庭   /   一座小岛", "Haven lighting study": "Haven 光影对比", "Haven · Island light studies": "Haven · 小岛光影对比", "Island · Rendering study": "小岛 · 渲染对比", "Enter Haven": "进入 Haven", "Open Lagoon": "进入 Lagoon", "Compare styles": "对比画风", "The same place, seen again": "同一座小岛，不同的光影", "New landscape": "新版景观", "Previous landscape": "旧版景观", "Split between the two views": "调整两版画面占比", "Drag the divider over the trees, stonework and reflections. Both sides use the same viewpoint. The residents and water keep moving between takes.": "拖动分隔线，看看树木、石砌细节和倒影的变化。两侧视角一致，人物和水面在两次拍摄之间仍在活动。", "Light and motion": "光影与动态", "Build up the scene": "逐层看场景效果", "Render pass": "渲染阶段", "Two families · One island": "两个家庭 · 一座小岛", "Walk across the bridge": "走过小桥", "Homes": "房屋", "1 · Scene": "1 · 场景", "3 · Reflections": "3 · 倒影", "4 · Finish": "4 · 最终效果", "The new geometry and its precomputed light, including the open branch structure and fern clusters.": "新的模型和预先计算的光照，可以看见舒展的树枝和成簇的蕨类。", "Add weathering, wet stone, a timber grain and finer surface colors.": "加入风化痕迹、湿润的石面、木纹和细腻的色彩变化。", "Add the mirrored view, wake response, contact shadows and water falling over three ledges.": "加入水面倒影、尾波、接触阴影和三级跌水。", "Keep the full scene in focus. Add contact shadows, warm night lights and the flock. Soft framing leaves appear only in Vista.": "保持全景清晰，加入接触阴影、温暖的夜灯和飞鸟。只有远景视角会出现柔和的前景树叶。"};
+ const key='island.language.v1',supported=['zh','en'];
+ let language=/^zh(?:-|$)/i.test(navigator.language||'')?'zh':'en';
+ try{
+  const stored=localStorage.getItem(key);
+  if(supported.includes(stored))language=stored
+ }catch{}
+ const updates=[];
+ function text(source,fields){
+  if(typeof source==='object'&&source)return text(source.message,source.fields);
+  const copy=language==='zh'&&Object.hasOwn(dictionary,source)?dictionary[source]:source;
+  return fields?copy.replace(/\{(\w+)\}/g,(_,id)=>typeof fields[id]==='number'?String(fields[id]):text(fields[id])):copy
+ }
+ function bind(update){updates.push(update);update()}
+ function apply(lang,save){
+  if(!supported.includes(lang))return;
+  language=lang;
+  if(save)try{localStorage.setItem(key,language)}catch{}
+  document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
+  for(const b of document.querySelectorAll('[data-language]')){
+   b.setAttribute('aria-pressed',String(b.dataset.language===lang))
+  }
+  for(const update of updates)update()
+ }
+ // Remember the original labels just once, before any translated text is used.
+ // Weather options originally derive their values from their display strings.
+ for(const opt of document.querySelectorAll('option:not([value])'))opt.value=opt.textContent;
+ const nodes=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ for(let n=nodes.nextNode();n;n=nodes.nextNode()){
+  if(!n.parentElement||n.parentElement.closest('script,style,[data-language]'))continue;
+  const raw=n.data,source=raw.trim();
+  if(!source||!Object.hasOwn(dictionary,source))continue;
+  const node=n;
+  updates.push(()=>{if(node.isConnected)node.data=raw.replace(source,text(source))})
+ }
+ for(const node of document.querySelectorAll('[aria-label],[title],[alt]')){
+  for(const attr of ['aria-label','title','alt']){
+   const source=node.getAttribute(attr);
+   if(source&&Object.hasOwn(dictionary,source))updates.push(()=>node.setAttribute(attr,text(source)))
+  }
+ }
+ for(const b of document.querySelectorAll('[data-language]')){
+  b.onclick=()=>apply(b.dataset.language,true)
+ }
+ window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==language)apply(e.newValue,false)});
+ apply(language,false);
+ return {text,bind,get language(){return language}}
+})();
+const tr=islandLocale.text;
+const message=(message,fields)=>({message,fields});
+
+
 const views={seaside:'Seaside',garden:'Garden',fishing:'Fishing pier',story:'Story time',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',meadow:'Meadow',shore:'Shell bay',hammock:'Hammock',gulls:'Gulls',crabs:'Crabs',flags:'Rooftop',wash:'Clothesline',stars:'Starfish',butterflies:'Butterflies',mouth:'River mouth',fireflies:'Fireflies',night:'Night'};
 const nav=document.querySelector('nav'),figure=document.querySelector('figure');
 const destinations=new Map(Object.entries({garden:'garden',fishing:'fishing',story:'story',bridge:'bridge',stars:'stars',butterflies:'butterflies',mouth:'mouth',fireflies:'fireflies',hammock:'hammock',gulls:'gulls',crabs:'crabs',flags:'flags',wash:'wash',meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
@@ -74,13 +137,18 @@ function linkView(key){
  }
 }
 let pending=0;
+islandLocale.bind(()=>{
+ for(const img of document.querySelectorAll('img[data-caption]')){
+  img.alt=(img.id?img.id+' · ':'')+tr(img.dataset.caption)
+ }
+});
 for(const [key,title] of Object.entries(views)){
  const button=document.createElement('button');button.dataset.view=key;
- button.textContent=title;button.setAttribute('aria-pressed',key==='seaside');nav.append(button);
+ islandLocale.bind(()=>{button.textContent=tr(title)});button.setAttribute('aria-pressed',key==='seaside');nav.append(button);
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=faces18';return next
+   const next=new Image();next.id=img.id;next.dataset.caption=title;next.alt=img.id+' · '+tr(title);next.src='views/'+img.id+'-'+key+'.jpg?v=sun19';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
@@ -95,16 +163,16 @@ motion.ontoggle=()=>{
  const reel=document.getElementById('reel');
  if(!motion.open){reel.replaceChildren();return}
  const img=new Image();
- img.alt='Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.';
- img.src='motion/Island-breeze.webp?v=faces18';reel.replaceChildren(img)
+ img.dataset.caption='Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.';
+ img.src='motion/Island-breeze.webp?v=sun19';img.alt=tr(img.dataset.caption);reel.replaceChildren(img)
 };
 const life=document.getElementById('life');
 life.ontoggle=()=>{
  const reel=document.getElementById('dayReel');
  if(!life.open){reel.replaceChildren();return}
  const img=new Image();
- img.alt='Planting, laundry, sand play, catch and release, petting a dog and reading.';
- img.src='days/A-day-together.webp?v=faces18';reel.replaceChildren(img)
+ img.dataset.caption='Planting, laundry, sand play, catch and release, petting a dog and reading.';
+ img.src='days/A-day-together.webp?v=sun19';img.alt=tr(img.dataset.caption);reel.replaceChildren(img)
 };
 const requested=location.hash.slice(1);
 if(requested==='life'){life.open=true;life.scrollIntoView()}

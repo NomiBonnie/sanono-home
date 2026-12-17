@@ -128,9 +128,35 @@ body:has(#faceGate[open]) :is(header,footer,#you,#quiet,#dayFeedback,#dayOpen,#j
 #you{padding:3px;width:39px;height:39px;display:grid;place-items:center;border-radius:50%;background:#fff8e7;box-shadow:0 2px 9px #14372c31}
 #you img{width:32px;height:32px;object-fit:contain}
 #you:after{border-top-color:#fff8e7}
+.languageSwitch{display:inline-flex;align-items:center;padding:3px;gap:1px;border-radius:30px;background:#e7ebdb}
+.languageSwitch button{min-height:36px;min-width:51px;padding:0 11px;border:none;color:#33564b;background:transparent;border-radius:22px;font:600 13px/1 system-ui;letter-spacing:.015em;touch-action:manipulation;margin:0}
+.languageSwitch button[aria-pressed=true]{color:#fffdf3;background:#205348;box-shadow:0 1px 3px #1c463820}
+.languageSwitch button:focus-visible{outline:2px solid #e99d41;outline-offset:1px}
+#entryLanguage{position:absolute;top:12px;right:13px;z-index:1;background:#fffbefed;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 1px 8px #0d323219}
+#languageRow{display:flex;align-items:center;justify-content:space-between;clear:both;margin:0 3px 13px;font-size:15px;font-weight:650}
+:lang(zh) #faceTitle{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:clamp(26px,7.4vw,32px);font-weight:650;letter-spacing:.035em}
+:lang(zh) .journalHead h2,:lang(zh) aside h2,:lang(zh) .musicHeading strong{font-family:"Songti SC","Noto Serif CJK SC",serif;font-weight:650}
+:lang(zh) #dayFeedback{line-height:1.55}
+:lang(zh) #journal .visit small{line-height:1.52}
+:lang(zh) #languageRow,:lang(zh) #soundtrack .musicHeading{font-size:15px}
+:lang(zh) #track{font-size:14px}
+:lang(zh) #place{letter-spacing:.02em}
+:lang(zh) #dayMessage{overflow-wrap:anywhere}
+@media(max-height:560px){
+ #entryLanguage{left:9px;right:auto;top:10px}
+ :lang(zh) #faceTitle{font-size:25px}
+}
+@media(max-height:560px) and (max-width:380px){
+ .languageSwitch button{min-width:39px;padding:0 7px}
+ #entryLanguage{left:5px}
+ :lang(zh) #faceTitle{font-size:21px}
+}
 </style><dialog id="faceGate" closedby="none" aria-labelledby="faceTitle" aria-modal="true">
  <div class="entryCard">
-  <div class="entryScene" aria-hidden="true"></div>
+  <div class="languageSwitch" id="entryLanguage" role="group" aria-label="Language">
+<button type="button" lang="zh-Hans" data-language="zh">中文</button>
+<button type="button" lang="en" data-language="en">EN</button>
+</div><div class="entryScene" aria-hidden="true"></div>
   <div class="entryContent">
    <h1 id="faceTitle" tabindex="-1" autofocus>Who’s playing?</h1>
    <div class="entryChoices">
@@ -163,7 +189,10 @@ body:has(#faceGate[open]) :is(header,footer,#you,#quiet,#dayFeedback,#dayOpen,#j
 <div id="dayFeedback" hidden><span id="dayMessage" role="status"></span><button hidden id="dayNext"></button><i id="dayBar"></i></div>
 
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><div id="seating"><button id="seatAction" hidden>Stand on seat</button><button id="pump" hidden>Swing</button></div><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
-<aside hidden><button id=close>✕</button><h2>Settings</h2>
+<aside hidden><button id=close aria-label="Close settings">✕</button><h2>Settings</h2><div id="languageRow"><span>Language</span><div class="languageSwitch" id="gameLanguage" role="group" aria-label="Language">
+<button type="button" lang="zh-Hans" data-language="zh">中文</button>
+<button type="button" lang="en" data-language="en">EN</button>
+</div></div>
 <section id="soundtrack" aria-label="Music">
  <div class="musicHeading"><strong>Music</strong><span id="trackState" aria-live="polite"></span></div>
  <div class="turntable">
@@ -77663,6 +77692,60 @@ let desiredNight=0,desiredWind=.8,kind=0,desiredWarm=0;
 const clock={value:0},night={value:0},warm={value:0},wind={value:.8},rain={value:0},snow={value:0},fog={value:0},cloud={value:0},tap={value:new V(0,0,-10)},pip={value:new V()},step={value:0},angle={value:0};
 // A fresh document always waits for a deliberate tap. The choice lives only
 // in this page. It is never read from a profile, a URL or local storage.
+// English is the source copy. Values used by gameplay, assets and storage
+// remain stable when display strings change.
+const islandLocale=(()=>{
+ const dictionary={"Island · The two greens": "小岛 · 两家人的草地", "Island · Two homes by the brook": "小岛 · 溪边的两家人", "Who’s playing?": "今天谁上岛？", "Language": "语言", "Dog": "小狗", "Bear": "小熊", "Opening the island…": "正在上岛…", "Could not start 3D": "三维场景加载失败", "Could not load {name}. Tap to retry.": "{name} 加载失败，点此重试。", "Retry": "重试", "Drag to orbit the island, pinch or scroll to zoom": "拖动旋转视角，双指捏合或滚动鼠标滚轮缩放", "Toggle interface": "显示或隐藏界面", "Viewpoint": "选择视角", "Island style": "小岛画风", "Settings, music and weather": "设置、音乐和天气", "Sunshine · Preview ▾": "晴天 · 预览 ▾", "Background music": "背景音乐", "Seaside": "海滨", "Vista": "远景", "Player": "人物", "Fishing pier": "钓鱼码头", "Story time": "故事时间", "Starfish": "海星", "Butterflies": "蝴蝶", "Fireflies": "萤火虫", "River mouth": "入海口", "Hammock": "吊床", "Gulls": "海鸥", "Crabs": "螃蟹", "Rooftop": "屋顶", "Clothesline": "晾衣绳", "Meadow": "草地", "Shell bay": "贝壳湾", "Supper": "晚餐", "Swing": "秋千", "West bench": "西屋长椅", "East bench": "东屋长椅", "Red door": "红门", "Blue door": "蓝门", "Sandcastle": "沙堡", "Grove": "小树林", "Riverbank": "溪边", "Porch": "门廊", "West home": "西屋", "East home": "东屋", "Koi pool": "锦鲤池", "Arch": "桥拱", "Pier detail": "栈桥近景", "Gardens": "两家庭院", "Island": "全岛", "Both lawns": "两岸草坪", "Waterfall": "瀑布", "Laundry": "晾衣区", "Table": "餐桌", "Picnic": "野餐", "West lawn": "西边草坪", "West plot": "西边空地", "Pier": "栈桥", "Garden": "菜地", "Play yard": "游乐区", "Sandpit": "沙坑", "East lawn": "东边草坪", "East plot": "东边空地", "Beach": "沙滩", "Island life": "岛上生活", "Close island life": "关闭岛上生活", "Play as": "选择角色", "Choose a player": "选择角色", "Watch everyone": "旁观大家", "Both families are on their own routines. Select a parent to play again.": "两家人都在各忙各的。选一个头像就能继续玩。", "Things to do": "可以做的事", "Neighbors": "岛上伙伴", "Progress saved on this device": "进度已保存在本机", "Session only · storage unavailable": "本机无法保存，进度仅本次有效", "Open": "留空", "Parasol": "遮阳伞", "Kayaks": "皮划艇", "Stand on seat": "站上去", "WASD / arrows to move · Tap to walk · Drag to orbit": "WASD 或方向键移动 · 点地面行走 · 拖动调整视角", "Camera orbit in degrees": "视角旋转角度", "Show island": "查看全岛", "Zoom": "缩放", "Close up": "放大", "Find me": "找到我", "Follow": "跟随", "Closer": "拉近", "Reset": "复位", "Play": "继续玩", "Stop": "停下", "Sit": "坐下", "Get up": "起来", "Step off": "下来", "Stand up": "起身", "Lie down": "躺下", "Rock": "摇一摇", "Push swing": "荡秋千", "Settings": "设置", "Close settings": "关闭设置", "Music": "音乐", "Previous track": "上一首", "Choose music": "选择音乐", "Next track": "下一首", "Play music": "播放音乐", "Pause music": "暂停音乐", "Music volume": "音乐音量", "Mute {title}": "静音 · {title}", "Play {title}": "播放 · {title}", "Mute Two Cups": "静音 · 两杯茶", "Tap play to retry": "点播放重试", "Paused": "已暂停", "Loading…": "加载中…", "Playing on repeat": "循环播放中", "Ready": "待播放", "Retry music": "重新加载音乐", "Kite Day": "放风筝的日子", "Pier Café": "码头咖啡馆", "Lantern Waltz": "灯火圆舞曲", "Pocket Ferry": "口袋渡轮", "Moon Pool": "月光池", "Two Cups": "两杯茶", "Flute & zither": "笛子与古筝", "Guitar & brushed drums": "吉他与刷鼓", "Music box & strings": "八音盒与弦乐", "Chiptune & bells": "复古电子音与铃声", "Handpan & soft synths": "手碟与轻柔合成音", "Piano & plucked strings": "钢琴与拨弦", "Light & weather": "光线与天气", "Light mode": "光照模式", "Always day": "始终白天", "Always night": "始终夜晚", "Follow my location": "跟随我的位置", "Day": "白天", "Night": "夜晚", "Local": "当地", "Suzhou": "苏州", "Dusk": "黄昏", "Sunshine": "晴天", "Clear": "晴朗", "Clouds": "多云", "Rain": "下雨", "Snow": "下雪", "Fog": "有雾", "Storm": "雷雨", "Always sunny. Time and local weather are off.": "现在是晴朗的白天，未跟随当地时间和天气。", "Always night. Time and local weather are off.": "现在是晴朗的夜晚，未跟随当地时间和天气。", "Local follows your position, sunrise and weather. Only rounded coordinates (0.01°) go to": "选择“当地”会跟随日出、日落和天气。每 15 分钟仅将取整到 0.01° 的经纬度发送给", ", every 15 minutes.": "。", "Location requires HTTPS. Showing sunshine.": "定位需要 HTTPS，已切换至晴天。", "Location unavailable. Showing sunshine. Select Local to try again.": "无法定位，已切换至晴天。点“当地”重试。", "Checking local time and weather…": "正在查询当地时间和天气…", "Waiting for location permission…": "正在等待定位权限…", "Weather unavailable. Using local time and a clear sky. Retrying in 15 minutes.": "天气暂时无法获取，先按当地时间显示晴天。15 分钟后重试。", "Custom preview. Select Day, Night or Local to leave preview.": "正在预览。选择白天、夜晚或当地即可退出。", "Wildlife preview. Choose Day, Night or Local to leave this preview.": "正在预览小动物。选择白天、夜晚或当地即可退出。", "Weather preview": "天气预览", "Light": "光线", "Weather": "天气", "Wind": "风力", "Suzhou now": "苏州实时天气", "Layers": "渲染层次", "1 · Geometry": "1 · 模型", "2 · Materials": "2 · 材质", "3 · Reflection": "3 · 倒影", "4 · Full light": "4 · 完整光影", "Orbit limit": "旋转范围", "Walkable ground": "显示可行走区域", "Rendering": "画质", "Balanced": "均衡", "Fine": "精细", "Finest": "极致", "Eco": "省电", "Walkable ground · ×": "可行走区域 · ×", "Clear the plot before placing an item.": "先离开这块空地，再放置物品。", "Welcome back": "欢迎回来", "Watching · press Play to take control.": "正在旁观，点“继续玩”接手角色。", "Tomato bed": "番茄地", "Carrot bed": "胡萝卜地", "Shell beach": "贝壳沙滩", "Family table": "家庭餐桌", "Flower patch": "花圃", "Picnic music": "野餐小调", "Mochi": "麻薯", "Nori": "海苔", "West mum": "西屋妈妈", "East mum": "东屋妈妈", "West child": "西屋小朋友", "East child": "东屋小朋友", "A tune for the tide": "潮汐小调", "He listens to the waves, tries a few casts and brings a new tune back to the picnic rug.": "到海边听听浪，钓一会儿鱼，再带着新编的小曲回到野餐垫上。", "In before the rain": "赶在下雨前", "She takes down the dry washing, folds it by the tub and checks the flowers on her way home.": "把晾干的衣服收下来，在木盆边叠好，回家路上再去看看花。", "From soil to supper": "从菜地到餐桌", "He fills the watering can, tends the two plots and carries ripe vegetables over the bridge.": "灌满水壶，打理两块菜地，再把刚摘的菜送到桥对岸。", "A story by the sea": "海边的故事", "She reads by the grass, helps with the castle and looks for a shell to mark the gate.": "在草地上讲故事，帮忙堆沙堡，再挑一枚贝壳装点城门。", "The shell collector": "贝壳收藏家", "Collecting shells with Nori, building towers and running back for a story.": "和海苔一起捡贝壳、堆高塔，玩累了就跑回来听故事。", "The pier inspector": "码头小巡逻员", "Mochi follows the sound of the guitar and checks the pier for familiar footsteps.": "麻薯循着吉他声跑来，又去码头听听有没有熟悉的脚步声。", "A sandy nose": "鼻尖沾了沙", "Nori races between the sandpit, the shore and the bridge, stopping for a scratch behind the ears.": "海苔在沙坑、海边和小桥之间跑来跑去，停下来等你挠挠耳朵。", "The paper boat": "一只小纸船", "A tiny sail goes from the picnic to the riverbank, then over the bridge to visit the sandpit.": "带着小纸船从野餐垫走到溪边，再过桥去沙坑玩。", "Plant seeds": "播种", "Water sprouts": "给幼苗浇水", "Check growth": "查看长势", "Harvest": "收获", "Plant tomatoes": "种番茄", "Plant carrots": "种胡萝卜", "Water tomatoes": "给番茄浇水", "Water carrots": "给胡萝卜浇水", "Check tomatoes": "看看番茄", "Check carrots": "看看胡萝卜", "Pick tomatoes": "摘番茄", "Pick carrots": "拔胡萝卜", "Hang laundry": "晾衣服", "Bring it in": "收衣服", "Rescue the washing": "赶紧收衣服", "Check the washing": "看看衣服干了没", "Shape a tower": "堆一座塔", "Decorate with shells": "用贝壳装饰", "Dig a moat": "挖护城河", "Cast a line": "抛竿钓鱼", "Pet the dog": "摸摸小狗", "Pet Mochi": "摸摸麻薯", "Pet Nori": "摸摸海苔", "Say hello": "打个招呼", "Find a shell": "捡贝壳", "Set out a snack": "摆上点心", "Share the harvest": "分享收获", "Play a tune": "弹一首小曲", "Fill the can": "装满水壶", "Water flowers": "浇花", "Read a story": "讲个故事", "Wave across": "隔岸招手", "Fold towels": "叠毛巾", "Watch the tide": "看潮水", "Visit home": "回家看看", "Check the porch": "看看门廊", "Skip by the sea": "在海边蹦跳", "Sniff the reeds": "闻闻芦苇", "Visit the picnic": "去野餐", "Explore the garden": "逛逛花园", "Watch the fish": "看小鱼", "Follow the path": "沿着小路散步", "Play together": "一起玩", "Bring a snack": "带上点心", "Listen to the guitar": "听吉他", "Explore the meadow": "去草地转转", "Rest by the pier": "在码头歇脚", "Check the garden": "看看菜地", "Make room": "让一让", "Sniff around": "四处闻闻", "Rest in the shade": "在树荫下打盹", "Taking a little break": "休息一会儿", "Walking with you": "陪你散步", "You · playing now": "你正在控制这个角色", "On the way · {action}": "前往 · {action}", "Now · {action}": "正在 · {action}", "Growing · {n}s": "生长中 · 还有 {n} 秒", "Drying · {n}s": "晾晒中 · 还有 {n} 秒", "Cast a line · reel in when it dips": "抛竿后，等浮漂下沉再收线", "Pet and walk together · {visits}": "摸摸它，一起散步 · {visits}", "{n} harvest": "收获 {n} 次", "{n} harvests": "收获 {n} 次", "{n} shell": "贝壳 {n} 枚", "{n} shells": "贝壳 {n} 枚", "{n} fish released": "放流 {n} 条鱼", "{n} visit": "{n} 次", "{n} visits": "{n} 次", "Tomatoes": "番茄", "Carrots": "胡萝卜", "{crop} planted. Water the sprouts.": "{crop}种好了，给小苗浇点水吧。", "{crop} are ripe.": "{crop}成熟了。", "{crop} in {n}s": "{crop}还有 {n} 秒成熟", "{crop} picked. A basket for the table!": "收获了一篮{crop}，端上餐桌吧！", "Watered. Ready in 18 seconds.": "浇好水了，18 秒后成熟。", "On the line. Dry in 32 seconds.": "衣服晾好了，32 秒后就干了。", "Washing safe from the rain.": "衣服收好了，没淋到雨。", "Folded into the basket.": "衣服叠好放进篮子了。", "Still drying · {n}s": "还在晾晒 · 还有 {n} 秒", "Towels tucked away until the rain clears.": "毛巾收好了，等雨停再晾。", "Towels folded.": "毛巾叠好了。", "A moat around the castle!": "沙堡有护城河啦！", "A new tower!": "新塔堆好啦！", "Shells around the gate!": "城门装饰上贝壳啦！", "A shell for the sandcastle.": "捡到一枚贝壳，带去装饰沙堡吧。", "A fresh drink for the flowers.": "花儿喝饱水了。", "A fresh plate to share.": "刚摘的菜上桌了。", "Tea and fruit are on the table.": "茶和水果都摆好了。", "{dog} is following you for a little walk.": "{dog}跟上来了，一起散散步吧。", "All done.": "完成了。", "No clear path right now.": "现在没有路可以过去。", "That path is busy.": "这条路暂时走不通。", "Wait for the bobber to dip.": "等浮漂下沉再收线。", "A little fish! Let it swim home.": "钓到一条小鱼，放它回家吧。", "A bite!": "鱼上钩了！", "Reel in": "收线", "Watch the float…": "留意浮漂…", "Cast again": "再抛一竿", "Caught and released · {n}": "已放流 · 共 {n} 条", "It slipped away. Try another cast.": "小鱼溜走了，再抛一竿吧。", "A friendly wave back.": "对方也朝你挥了挥手。", "A little boat found its way home.": "小船找到了回家的路。", "A melody for the neighbors.": "给邻居弹了一首小曲。"};
+ const key='island.language.v1',supported=['zh','en'];
+ let language=/^zh(?:-|$)/i.test(navigator.language||'')?'zh':'en';
+ try{
+  const stored=localStorage.getItem(key);
+  if(supported.includes(stored))language=stored
+ }catch{}
+ const updates=[];
+ function text(source,fields){
+  if(typeof source==='object'&&source)return text(source.message,source.fields);
+  const copy=language==='zh'&&Object.hasOwn(dictionary,source)?dictionary[source]:source;
+  return fields?copy.replace(/\{(\w+)\}/g,(_,id)=>typeof fields[id]==='number'?String(fields[id]):text(fields[id])):copy
+ }
+ function bind(update){updates.push(update);update()}
+ function apply(lang,save){
+  if(!supported.includes(lang))return;
+  language=lang;
+  if(save)try{localStorage.setItem(key,language)}catch{}
+  document.documentElement.lang=lang==='zh'?'zh-Hans':'en';
+  for(const b of document.querySelectorAll('[data-language]')){
+   b.setAttribute('aria-pressed',String(b.dataset.language===lang))
+  }
+  for(const update of updates)update()
+ }
+ // Remember the original labels just once, before any translated text is used.
+ // Weather options originally derive their values from their display strings.
+ for(const opt of document.querySelectorAll('option:not([value])'))opt.value=opt.textContent;
+ const nodes=document.createTreeWalker(document.documentElement,NodeFilter.SHOW_TEXT);
+ for(let n=nodes.nextNode();n;n=nodes.nextNode()){
+  if(!n.parentElement||n.parentElement.closest('script,style,[data-language]'))continue;
+  const raw=n.data,source=raw.trim();
+  if(!source||!Object.hasOwn(dictionary,source))continue;
+  const node=n;
+  updates.push(()=>{if(node.isConnected)node.data=raw.replace(source,text(source))})
+ }
+ for(const node of document.querySelectorAll('[aria-label],[title],[alt]')){
+  for(const attr of ['aria-label','title','alt']){
+   const source=node.getAttribute(attr);
+   if(source&&Object.hasOwn(dictionary,source))updates.push(()=>node.setAttribute(attr,text(source)))
+  }
+ }
+ for(const b of document.querySelectorAll('[data-language]')){
+  b.onclick=()=>apply(b.dataset.language,true)
+ }
+ window.addEventListener('storage',e=>{if(e.key===key&&e.newValue!==language)apply(e.newValue,false)});
+ apply(language,false);
+ return {text,bind,get language(){return language}}
+})();
+const tr=islandLocale.text;
+const message=(message,fields)=>({message,fields});
+
 const faceGate=el('faceGate');
 const ownerFace=key=>faceGate.querySelector('[data-owner="'+key+'"] img').cloneNode();
 function requestAvatar(){
@@ -79161,7 +79244,8 @@ function tickCarriage(t,dt){
   console.error(e);label();
   const retry=el('retryLook');
   const option=Array.from(toggle.options).find(item=>item.value===styles[next]);
-  retry.textContent='Could not load '+option.text+'. Tap to retry.';
+  retry.dataset.look=option.text;
+  retry.textContent=tr('Could not load {name}. Tap to retry.',{name:option.text});
   retry.hidden=false;retry.onclick=()=>switchLook(next,true);
  }finally{
   toggle.disabled=false;el('quality').disabled=false;
@@ -80438,10 +80522,10 @@ function updateSeatControls(){
  const action=el('seatAction'),pump=el('pump');
  const allowStanding=!!seat&&!seat.hammock;
  if(action.hidden===allowStanding)action.hidden=!allowStanding;
- const caption=resting.down&&resting.upright?'Sit':'Stand on seat';
+ const caption=tr(resting.down&&resting.upright?'Sit':'Stand on seat');
  if(action.textContent!==caption)action.textContent=caption;
  const playing=resting.down&&(seat?.swing||seat?.hammock)&&!resting.upright;
- const verb=seat?.hammock?'Rock':'Swing';
+ const verb=tr(seat?.hammock?'Rock':'Swing');
  if(pump.textContent!==verb)pump.textContent=verb;
  if(pump.hidden===!!playing)pump.hidden=!playing;
  return seat
@@ -80653,7 +80737,7 @@ let lastPick=null,flash=0;
 function drive(t,dt){
  if(observing){
   advanceGrowth(t);goal.visible=false;
-  if(el('walk').textContent!=='Play')el('walk').textContent='Play';
+  if(el('walk').textContent!==tr('Play'))el('walk').textContent=tr('Play');
   el('seatAction').hidden=true;el('pump').hidden=true;
   return
  }
@@ -80675,7 +80759,7 @@ function drive(t,dt){
  hero.z=hero.z===undefined?heightAt(hero.x,hero.y):T.MathUtils.lerp(hero.z,heightAt(hero.x,hero.y),1-Math.exp(-24*dt));
  pip.value.set(hero.x,hero.y,hero.z);px=hero.x;
  goal.visible=hero.path.length>0;if(goal.visible){const [u,v]=hero.path[hero.path.length-1];goal.position.set(u,v,heightAt(u,v)+.053);goal.scale.setScalar(.92+.088*Math.sin(t*6))}
- const caption=seatingCaption(updateSeatControls());
+ const caption=tr(seatingCaption(updateSeatControls()));
  if(el('walk').textContent!==caption)el('walk').textContent=caption;
 }
 const goal=new T.Mesh(new T.RingGeometry(.181,.227,42),new T.MeshBasicMaterial({color:0xfff4bc,side:T.DoubleSide}));scene.add(goal);
@@ -80985,17 +81069,17 @@ function finishWork(key,action,player){
  let note='';
  if(index>=0){
   const bed=w.beds[index],name=index?'Carrots':'Tomatoes';
-  if(action==='plant'&&bed.step===0){bed.step=1;note=name+' planted. Water the sprouts.'}
+  if(action==='plant'&&bed.step===0){bed.step=1;note=message('{crop} planted. Water the sprouts.',{crop:name})}
   if(action==='water'&&bed.step===1){bed.step=2;bed.ready=now+18;note='Watered. Ready in 18 seconds.'}
-  if(action==='grow')note=bed.step===3?name+' are ripe.':name+' in '+Math.max(1,Math.ceil(bed.ready-now))+'s';
+  if(action==='grow')note=bed.step===3?message('{crop} are ripe.',{crop:name}):message('{crop} in {n}s',{crop:name,n:Math.max(1,Math.ceil(bed.ready-now))});
   if(action==='pick'&&bed.step===3){
-   bed.step=0;bed.ready=0;w.basket++;w.harvest++;note=name+' picked. A basket for the table!'
+   bed.step=0;bed.ready=0;w.basket++;w.harvest++;note=message('{crop} picked. A basket for the table!',{crop:name})
   }
  }else if(action==='hang'&&!w.hung&&!dayRain()){
   w.hung=true;w.dryAt=now+32;note='On the line. Dry in 32 seconds.'
  }else if(action==='gather'&&w.hung){
   w.hung=false;w.loads++;note=dayRain()?'Washing safe from the rain.':'Folded into the basket.'
- }else if(action==='dry')note='Still drying · '+Math.max(1,Math.ceil(w.dryAt-now))+'s';
+ }else if(action==='dry')note=message('Still drying · {n}s',{n:Math.max(1,Math.ceil(w.dryAt-now))});
  else if(action==='fold')note=dayRain()?'Towels tucked away until the rain clears.':'Towels folded.';
  else if(key==='sand'||key==='build'){
   w.built=true;w.castle=(w.castle+1)%3;
@@ -81008,7 +81092,7 @@ function finishWork(key,action,player){
   else note='Tea and fruit are on the table.'
  }else if(action==='pet'){
   const id=+key.slice(3)-5;
-  w.pets[id]++;note=neighbors[id+5][0]+' is following you for a little walk.'
+  w.pets[id]++;note=message('{dog} is following you for a little walk.',{dog:neighbors[id+5][0]})
  }
  if(player||note)storeDay();
  return note||'All done.'
@@ -81190,7 +81274,7 @@ function playerActivity(t,dt){
  }
  if(e.elapsed<e.seconds)return;
  let result;
- if(e.action==='fish')result=e.caught?'Caught and released · '+dayWorld.fishing:'It slipped away. Try another cast.';
+ if(e.action==='fish')result=e.caught?message('Caught and released · {n}',{n:dayWorld.fishing}):'It slipped away. Try another cast.';
  else if(e.action==='greet')result='A friendly wave back.';
  else if(e.action==='read')result='A little boat found its way home.';
  else if(e.action==='song')result='A melody for the neighbors.';
@@ -81652,7 +81736,7 @@ const journal=el('journal'),errands={},stories=[];
 function visitButton(parent,id,key,tone,name,click){
  const row=document.createElement('button');row.className='visit';row.dataset.visit=id;
  row.innerHTML='<svg aria-hidden="true" viewBox="0 0 40 40" stroke-linecap="round" stroke-width="1.8" style="background:'+tone+'">'+stamps[key]+'</svg><span><b></b><small></small></span>';
- row.querySelector('b').textContent=name;row.onclick=click;
+ islandLocale.bind(()=>{row.querySelector('b').textContent=typeof name==='function'?name():tr(name)});row.onclick=click;
  el(parent).append(row);return row.querySelector('small')
 }
 const paperTones=['#f8e2ca','#e4ecd2','#dcefea','#faebc9','#daeae6'];
@@ -81660,15 +81744,14 @@ Object.keys(dayNames).forEach((key,i)=>{
  errands[key]=visitButton('errands',key,key.startsWith('pet')?'pet':key,paperTones[i%5],dayNames[key],()=>startDayAction(key,true))
 });
 neighbors.forEach(([name,title,story],i)=>{
- const detail=visitButton('portraits','person'+i,['song','washing','tomato','read','sand','pet','pet','shell'][i],paperTones[i%5],name+' · '+title,()=>{
+ const detail=visitButton('portraits','person'+i,['song','washing','tomato','read','sand','pet','pet','shell'][i],paperTones[i%5],()=>name?tr(name)+' · '+tr(title):tr(title),()=>{
   closeJournal();startDayAction((crowd[i].tail?'pet':'guest')+i,true)
  });
- detail.textContent=story;
+ islandLocale.bind(()=>{detail.textContent=tr(story)});
  if(i===0||i===2){
   const row=detail.closest('button'),img=ownerFace(i===0?'west':'east');
-  img.className='miniFace';img.alt=i===0?'Dog':'Bear';
-  row.querySelector('svg').replaceWith(img);
-  row.querySelector('b').textContent=title
+  img.className='miniFace';islandLocale.bind(()=>{img.alt=tr(i===0?'Dog':'Bear')});
+  row.querySelector('svg').replaceWith(img)
  }
  const status=document.createElement('small');status.style.cssText='font-weight:600;color:#276e60';
  detail.after(status);stories.push(status)
@@ -81693,22 +81776,22 @@ canvas.addEventListener('pointerdown',closeJournal);
 window.addEventListener('keydown',e=>{if(e.key==='Escape')closeJournal()});
 function updateJournal(){
  const w=dayWorld;
- const counted=(n,label)=>n+' '+label+(n===1?'':'s');
- el('dailyTotals').textContent=counted(w.harvest,'harvest')+' · '+counted(w.shells,'shell')+' · '+w.fishing+' fish released';
- el('dayStorage').textContent=daySaved?'Progress saved on this device':'Session only · storage unavailable';
+ const counted=(n,label)=>tr('{n} '+label+(n===1?'':'s'),{n});
+ el('dailyTotals').textContent=counted(w.harvest,'harvest')+' · '+counted(w.shells,'shell')+' · '+tr('{n} fish released',{n:w.fishing});
+ el('dayStorage').textContent=tr(daySaved?'Progress saved on this device':'Session only · storage unavailable');
  for(const [key,row] of Object.entries(errands)){
   const act=actionFor(key);
-  let line=actionName(key);
-  if(act==='grow')line='Growing · '+Math.max(1,Math.ceil(w.beds[farmKeys.indexOf(key)].ready-worldNow()))+'s';
-  if(act==='dry')line='Drying · '+Math.max(1,Math.ceil(w.dryAt-worldNow()))+'s';
-  if(act==='fish')line='Cast a line · reel in when it dips';
-  if(key.startsWith('pet'))line='Pet and walk together · '+counted(w.pets[+key.at(-1)-5],'visit');
+  let line=tr(actionName(key));
+  if(act==='grow')line=tr('Growing · {n}s',{n:Math.max(1,Math.ceil(w.beds[farmKeys.indexOf(key)].ready-worldNow()))});
+  if(act==='dry')line=tr('Drying · {n}s',{n:Math.max(1,Math.ceil(w.dryAt-worldNow()))});
+  if(act==='fish')line=tr('Cast a line · reel in when it dips');
+  if(key.startsWith('pet'))line=tr('Pet and walk together · {visits}',{visits:counted(w.pets[+key.at(-1)-5],'visit')});
   row.textContent=line
  }
  for(const a of crowd){
   const e=a.errand;
-  const activity=!observing&&a===hero?'You · playing now':a.tail&&a.followUntil>clock.value?'Walking with you':e?(e.mode==='walk'?'On the way · ':'Now · ')+(dayText[e.action]||e.action):'Taking a little break';
-  stories[a.index].textContent=activity
+  const activity=!observing&&a===hero?'You · playing now':a.tail&&a.followUntil>clock.value?'Walking with you':e?tr(e.mode==='walk'?'On the way · {action}':'Now · {action}',{action:tr(dayText[e.action]||e.action)}):'Taking a little break';
+  stories[a.index].textContent=tr(activity)
  }
 }
 const feedback=el('dayFeedback'),nextAction=el('dayNext'),jobText=el('dayMessage');
@@ -81718,7 +81801,7 @@ function dayHUD(t){
  const e=dayJob.current,done=dayJob.until>t;
  let text='',button='',progress=0;nextKey='';
  if(e){
-  if(e.mode==='walk')text='On the way · '+e.label;
+  if(e.mode==='walk')text=tr('On the way · {action}',{action:tr(e.label)});
   else{
    text=e.label;progress=clamp(e.elapsed/e.seconds,0,1);
    if(e.action==='fish'){
@@ -81734,10 +81817,12 @@ function dayHUD(t){
  if(!journal.hidden||!$('aside').hidden)text='';
  feedback.hidden=!text;
  if(!text)return;
+ text=tr(text);button=tr(button);
  if(jobText.textContent!==text)jobText.textContent=text;
  if(nextAction.textContent!==button)nextAction.textContent=button;
  nextAction.hidden=!button;el('dayBar').style.transform='scaleX('+progress+')'
 }
+islandLocale.bind(()=>{if(!journal.hidden)updateJournal();dayHUD(clock.value)});
 nextAction.onclick=()=>{if(nextKey==='reel')tug();else if(nextKey)startDayAction(nextKey,true)};
 
 // A local controller owns one existing adult at a time. No network identity
@@ -82348,7 +82433,7 @@ spray.frustumCulled=false;scene.add(spray);
  if((k===42&&desiredNight<.75)||(k===41&&desiredNight>.55)){
   cancelWeather();activeLight='preview';paint(k===42?'night':'day',0,.72);
   if(clock.value===0){night.value=desiredNight;warm.value=0}
-  el('status').textContent='Wildlife preview. Choose Day, Night or Local to leave this preview.'
+  showWeather('Wildlife preview. Choose Day, Night or Local to leave this preview.')
  }
 coastLook=slowLook=0;
  if(k===18){
@@ -82452,14 +82537,28 @@ coastLook=slowLook=0;
  atmosphere();
  cnt++;if(now-stamp>1000){fps=Math.round(1000*cnt/(now-stamp));cnt=0;stamp=now}
  el('arc').value=yaw;el('readout').textContent='↔ '+Math.round(ay)+'°   ·   ↕ '+Math.round(elev)+'°   ·   '+az.toFixed(2)+'×   ·   '+fps+' fps';
- el('near').textContent=zoom<.8?'Closer':zoom>1.27?'Island':'Closer';el('scale').value=zoom;el('load').hidden=true;if(t>6)el('tip').style.opacity=0;el('you').style.opacity=!observing&&t<markUntil&&!walking&&follow?1:0;const pin=hero.root.position.clone().add(new V(0,0,1.4)).project(cam);el('you').style.left=((pin.x+1)*50)+'%';el('you').style.top=((1-pin.y)*50)+'%'}
+ const nearCopy=tr(zoom>1.27?'Island':'Closer');
+ if(el('near').textContent!==nearCopy)el('near').textContent=nearCopy;el('scale').value=zoom;el('load').hidden=true;if(t>6)el('tip').style.opacity=0;el('you').style.opacity=!observing&&t<markUntil&&!walking&&follow?1:0;const pin=hero.root.position.clone().add(new V(0,0,1.4)).project(cam);el('you').style.left=((pin.x+1)*50)+'%';el('you').style.top=((1-pin.y)*50)+'%'}
  requestAnimationFrame(draw)
 }
 // A pinned sky never reads a location or schedules a weather request.
 let seq=0,forecast=null,city=null,activeLight='day',pending=null,refreshed=0;
-const preference='island.light.v1';
 const buttons=[...document.querySelectorAll('#lighting button')];
-function remember(mode){try{localStorage.setItem(preference,mode)}catch{}}
+let skyPhase='day',weatherNote='';
+function showWeather(note){
+ weatherNote=note;
+ el('status').textContent=tr(note)
+}
+function renderSky(){
+ const tag=skyPhase==='day'?'Day':skyPhase==='night'?'Night':'Dusk';
+ const skyName=kind===0&&skyPhase!=='day'?'Clear':el('weather').value;
+ const live=activeLight==='local'&&forecast;
+ el('sky').textContent=(live?tr(city.name)+' '+forecast.current.temperature_2m+'°':tr(tag))+' · '+tr(skyName)+' ▾';
+ if(live){
+  const hm=localTime()[1];
+  el('status').textContent=tr(city.name)+' · '+hm+' · '+tr(tag)+' · '+tr(skyName)+' · '+forecast.current.wind_speed_10m+' km/h'
+ }else el('status').textContent=tr(weatherNote)
+}
 function cancelWeather(){
  seq++;pending?.abort();pending=null;forecast=null;city=null;refreshed=0;
 }
@@ -82468,15 +82567,14 @@ function paint(light,weather,windValue){
  desiredWarm=light==='sunset'?1:0;
  kind=weather;desiredWind=windValue;
  el('phase').value=light;el('weather').selectedIndex=weather;el('wind').value=windValue;
- const tag=light==='day'?'Day':light==='night'?'Night':'Dusk';
- const skyName=weather===0&&light!=='day'?'Clear':el('weather').value;
- el('sky').textContent=(activeLight==='local'&&forecast?city.name+' '+forecast.current.temperature_2m+'°':tag)+' · '+skyName+' ▾';
+ skyPhase=light;
+ renderSky();
  buttons.forEach(b=>b.setAttribute('aria-pressed',b.dataset.mode===activeLight));
 }
 function fixed(mode,note=''){
- cancelWeather();activeLight=mode;remember(mode);
+ cancelWeather();activeLight=mode;
  paint(mode,0,.8);
- el('status').textContent=note||(mode==='day'?'Always sunny. Time and local weather are off.':'Always night. Time and local weather are off.');
+ showWeather(note||(mode==='day'?'Always sunny. Time and local weather are off.':'Always night. Time and local weather are off.'));
 }
 function localTime(){
  let now=Date.now()/1000;
@@ -82494,17 +82592,17 @@ function localTime(){
 }
 function syncTime(){
  if(activeLight!=='local'||!city)return;
- const [phase,hm]=localTime(),c=forecast?.current.weather_code??0;
+ const [phase]=localTime(),c=forecast?.current.weather_code??0;
  const weather=c>=95?5:(c===85||c===86||c>=71&&c<=77)?3:c>=51?2:c>=45?4:c>=2?1:0;
  const breeze=forecast?clamp(forecast.current.wind_speed_10m/14,.1,2):.8;
  paint(phase,weather,breeze);
- if(forecast)el('status').textContent=city.name+' · '+hm+' · '+phase+' · '+(weather?el('weather').value:phase==='day'?'Sunshine':'Clear')+' · '+forecast.current.wind_speed_10m+' km/h';
+
 }
 async function sync(id){
  if(id!==seq||!city||activeLight!=='local')return;
  const loc=city;const controller=new AbortController();pending=controller;
  const timer=setTimeout(()=>controller.abort(),12000);
- syncTime();el('status').textContent='Checking local time and weather…';
+ syncTime();showWeather('Checking local time and weather…');
  try{
   const query=new URLSearchParams({latitude:loc.lat,longitude:loc.lon,current:'temperature_2m,weather_code,is_day,wind_speed_10m',daily:'sunrise,sunset',forecast_days:2,timezone:'auto',timeformat:'unixtime'});
   const resp=await fetch('https://api.open-meteo.com/v1/forecast?'+query,{signal:controller.signal,credentials:'omit',referrerPolicy:'no-referrer'});
@@ -82513,28 +82611,28 @@ async function sync(id){
   if(!Number.isFinite(f.current?.weather_code)||!Number.isFinite(f.current?.temperature_2m)||!Number.isFinite(f.current?.wind_speed_10m)||!Array.isArray(f.daily?.time)||!Number.isFinite(f.utc_offset_seconds))throw Error('Invalid weather data');
   forecast=f;refreshed=Date.now();syncTime()
  }catch{
-  if(id===seq){forecast=null;syncTime();el('status').textContent='Weather unavailable. Using local time and a clear sky. Retrying in 15 minutes.'}
+  if(id===seq){forecast=null;syncTime();showWeather('Weather unavailable. Using local time and a clear sky. Retrying in 15 minutes.')}
  }finally{clearTimeout(timer);if(pending===controller)pending=null}
 }
 function followLocal(suzhou=false){
  cancelWeather();activeLight='local';const id=seq;
  city={name:suzhou?'Suzhou':'Local',offset:suzhou?28800:-new Date().getTimezoneOffset()*60};
  syncTime();
- if(suzhou){remember('suzhou');city.lat='31.30';city.lon='120.59';sync(id);return}
+ if(suzhou){city.lat='31.30';city.lon='120.59';sync(id);return}
  if(!navigator.geolocation||!window.isSecureContext){fixed('day','Location requires HTTPS. Showing sunshine.');return}
- el('status').textContent='Waiting for location permission…';
+ showWeather('Waiting for location permission…');
  navigator.geolocation.getCurrentPosition(p=>{
   if(id!==seq)return;
-  remember('local');city.lat=p.coords.latitude.toFixed(2);city.lon=p.coords.longitude.toFixed(2);sync(id)
+  city.lat=p.coords.latitude.toFixed(2);city.lon=p.coords.longitude.toFixed(2);sync(id)
  },()=>{if(id===seq)fixed('day','Location unavailable. Showing sunshine. Select Local to try again.')},
  {maximumAge:300000,timeout:12000,enableHighAccuracy:false})
 }
 buttons.forEach(b=>b.onclick=()=>b.dataset.mode==='local'?followLocal():fixed(b.dataset.mode));
 el('city').onclick=()=>followLocal(true);
 for(let id of ['phase','weather','wind'])el(id).oninput=()=>{
- cancelWeather();activeLight='preview';remember('day');
+ cancelWeather();activeLight='preview';
  paint(el('phase').value,el('weather').selectedIndex,Number(el('wind').value));
- el('status').textContent='Custom preview. Select Day, Night or Local to leave preview.'
+ showWeather('Custom preview. Select Day, Night or Local to leave preview.')
 };
 el('sky').onclick=()=>{$('aside').hidden=!$('aside').hidden};el('close').onclick=()=>$('aside').hidden=true;
 function refresh(){
@@ -82543,16 +82641,20 @@ function refresh(){
 }
 setInterval(refresh,900000);setInterval(syncTime,60000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&city){syncTime();if(refreshed&&Date.now()-refreshed>900000)refresh()}});
-let saved='day';try{saved=localStorage.getItem(preference)||'day'}catch{}
 el('quality').value='3';
-if(saved==='suzhou')followLocal(true);
-else if(saved==='local'){
- fixed('day','Select Local to resume location sync.');
- const starting=seq;
- navigator.permissions?.query({name:'geolocation'}).then(p=>{if(seq===starting&&p.state==='granted')followLocal()}).catch(()=>{})
-}else fixed(saved==='night'?'night':'day');
-night.value=desiredNight;warm.value=desiredWarm;
-boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · '+e.message});
+function startDaylight(){
+ fixed('day');
+ night.value=desiredNight;warm.value=desiredWarm;
+ rain.value=snow.value=fog.value=cloud.value=0
+}
+startDaylight();
+window.addEventListener('pageshow',e=>{if(e.persisted)startDaylight()});
+islandLocale.bind(()=>{
+ renderSky();
+ const retry=el('retryLook');
+ if(retry.dataset.look)retry.textContent=tr('Could not load {name}. Tap to retry.',{name:retry.dataset.look})
+});
+boot().catch(e=>{console.error(e);el('load').textContent=tr('Could not start 3D')+' · '+e.message});
 
 // One persistent Web Audio graph. Switching a selection never restarts the island.
 (()=>{
@@ -82577,12 +82679,12 @@ boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · 
   const song=catalog[selected],on=!!(enabled&&ctx&&ctx.state==='running'&&!document.hidden);
   button.setAttribute('aria-pressed',String(enabled));
   button.dataset.playing=String(!!(on&&current));
-  button.title=enabled?'Mute '+song.title:'Play '+song.title;
+  button.title=failed?tr('Retry music'):tr(enabled?'Mute {title}':'Play {title}',{title:song.title});
   toggle.dataset.on=String(on);
-  toggle.setAttribute('aria-label',on?'Pause music':'Play music');
+  toggle.setAttribute('aria-label',tr(on?'Pause music':'Play music'));
   selector.value=song.id;
-  info.textContent=song.sound+' · '+Math.floor(song.seconds/60)+':'+String(song.seconds%60).padStart(2,'0');
-  status.textContent=failed?'Tap play to retry':!enabled?'Paused':request?'Loading…':on&&current?'Playing on repeat':'Ready';
+  info.textContent=tr(song.sound)+' · '+Math.floor(song.seconds/60)+':'+String(song.seconds%60).padStart(2,'0');
+  status.textContent=tr(failed?'Tap play to retry':!enabled?'Paused':request?'Loading…':on&&current?'Playing on repeat':'Ready');
   el('volumeValue').textContent=volume.value+'%';
  }
  function fade(gain,target,seconds){
@@ -82673,7 +82775,7 @@ boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · 
   switchSong();indicate()
  }
  function gesture(e){
-  if(!e.isTrusted||button.contains(e.target)||panel.contains(e.target)||e.repeat||!enabled)return;
+  if(e.target.closest?.('[data-language]')||!e.isTrusted||button.contains(e.target)||panel.contains(e.target)||e.repeat||!enabled)return;
   if(!ctx||ctx.state!=='running')play()
  }
  function select(i){
@@ -82701,6 +82803,9 @@ boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · 
  window.addEventListener('pagehide',quiet);
  window.addEventListener('pageshow',()=>{if(ctx)play()});
  if(new URLSearchParams(location.search).get('settings')==='music')$('aside').hidden=false;
- indicate()
+ islandLocale.bind(()=>{
+  catalog.forEach((song,i)=>selector.options[i].textContent=tr(song.title));
+  indicate()
+ })
 })();
 </script>
