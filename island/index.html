@@ -70,7 +70,7 @@ aside h3{font-size:15px;margin:17px 1px 10px}
 @media(max-width:365px){#soundtrack{padding-inline:6px}#soundtrack .turntable{gap:0}#soundtrack #track{font-size:13px;padding-inline:3px}}
 </style>
 <button hidden id="retryLook" role="alert" style="position:fixed;bottom:28%;left:50%;transform:translateX(-50%);z-index:4">Retry</button><canvas aria-label="Drag to orbit the island, pinch or scroll to zoom"></canvas>
-<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="40">Starfish</option><option value="41">Butterflies</option><option value="42">Fireflies</option><option value="43">River mouth</option><option value="35">Hammock</option><option value="36">Gulls</option><option value="37">Crabs</option><option value="38">Rooftop</option><option value="39">Clothesline</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">West bench</option><option value="44">East bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon>Lagoon</option></select><button id=sky aria-label="Settings, music and weather" title="Settings, music and weather">Sunshine · Preview ▾</button><button id="music" aria-label="Background music" aria-pressed="true" title="Mute Two Cups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6.1" cy="17.6" rx="2.9" ry="2.15"/><ellipse cx="17.1" cy="15.6" rx="2.9" ry="2.15"/><path class="mute" d="M3 3l18 18"/></svg></button>
+<button id=quiet aria-label="Toggle interface" title="Toggle interface" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></svg></button><div id=you>YOU</div><header><select id=place aria-label="Viewpoint"><option value="18">Seaside</option><option value="17">Vista</option><option value="16" selected>Player</option><option value="40">Starfish</option><option value="41">Butterflies</option><option value="42">Fireflies</option><option value="43">River mouth</option><option value="35">Hammock</option><option value="36">Gulls</option><option value="37">Crabs</option><option value="38">Rooftop</option><option value="39">Clothesline</option><option value="33">Meadow</option><option value="34">Shell bay</option><option value="27">Supper</option><option value="28">Swing</option><option value="29">West bench</option><option value="44">East bench</option><option value="30">Red door</option><option value="31">Blue door</option><option value="32">Sandcastle</option><option value="24">Grove</option><option value="25">Riverbank</option><option value="26">Porch</option><option value="19">West home</option><option value="20">East home</option><option value="21">Koi pool</option><option value="22">Arch</option><option value="23">Pier detail</option><option value="11">Gardens</option><option value="0" >Island</option><option value="6" >Both lawns</option><option value="1" >Waterfall</option><option value="9" >Laundry</option><option value="7" >Table</option><option value="2" >Picnic</option><option value="14" >West lawn</option><option value="12" >West plot</option><option value="4" >Pier</option><option value="10" >Watering</option><option value="3" >Play yard</option><option value="8" >Sandpit</option><option value="15" >East lawn</option><option value="13" >East plot</option><option value="5" >Beach</option></select><select id=style aria-label="Island style"><option value=miniature>Haven</option><option value=lagoon selected>Lagoon</option></select><button id=sky aria-label="Settings, music and weather" title="Settings, music and weather">Sunshine · Preview ▾</button><button id="music" aria-label="Background music" aria-pressed="true" title="Mute Two Cups"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-2v11M9 9l11-2"/><ellipse cx="6.1" cy="17.6" rx="2.9" ry="2.15"/><ellipse cx="17.1" cy="15.6" rx="2.9" ry="2.15"/><path class="mute" d="M3 3l18 18"/></svg></button>
 </header>
 <div id=plotbar hidden><button>Open</button><button>Parasol</button><button>Kayaks</button></div><footer><div id="seating"><button id="seatAction" hidden>Stand on seat</button><button id="pump" hidden>Swing</button></div><span id=tip>WASD / arrows to move · Tap to walk · Drag to orbit</span><input id=arc hidden type=range min=-12 max=12 value=0 step=1 aria-label="Camera orbit in degrees"><button id=readout aria-expanded=false></button><div id=rail><button id=out aria-label="Show island">−</button><input aria-label="Zoom" id=scale type=range min=.35 max=2.18 step=.01 value=1.15><button id=in aria-label="Close up">+</button></div><nav><button id=walk>Find me</button><button id=follow aria-pressed=true>Follow</button><button id=near>Closer</button><button id=home>Reset</button></nav></footer>
 <aside hidden><button id=close>✕</button><h2>Settings</h2>
@@ -77582,12 +77582,15 @@ async function boot(){
   if(id>=0&&models[id])return id;
   // Retired links use the current page's default without changing its viewpoint query.
   if(id>=0&&location.protocol!=='file:')history.replaceState(null,'',location.pathname+location.search);
-  return document.documentElement.dataset.entry==='lagoon'?2:0
+  return 2
  }
  let activeStyle=readStyle();
  const haven={value:+(activeStyle===0)},lagoon={value:+(activeStyle===2)},stage={value:3};
  const startPlayer=new URLSearchParams(location.search).get('view')==='player';
- const opening=!startPlayer&&location.hash==='#haven',seaside=!startPlayer&&activeStyle===2;
+ // The main link starts close to the player. Explicit scene links keep their cameras.
+ const hasView=new URLSearchParams(location.search).has('view');
+ const opening=!hasView&&location.hash==='#haven';
+ const seaside=!startPlayer&&activeStyle===2&&(location.hash==='#lagoon'||document.documentElement.dataset.entry==='lagoon');
  el('style').value=styles[activeStyle];el('style').disabled=true;
  let slowLook=+opening,look=slowLook,coastLook=+seaside,coast=coastLook;
  if(opening||seaside){
@@ -80556,6 +80559,38 @@ function rejectPoint(rx,ry){
  mark.getAnimations().forEach(a=>a.cancel());
  mark.animate([{opacity:1,transform:'translate(-50%,-50%) scale(.82)'},{opacity:1,offset:.45},{opacity:0,transform:'translate(-50%,-50%) scale(1.12)'}],{duration:640})
 }
+// The arched crossing is one destination. A ray through the open railings
+// should work just like a hit on masonry. Keep the nearest solid in front.
+const bridgeBands=[],bridgeHit=new V();
+for(let i=0;i<24;i++){
+ const x=-3+i*.25;
+ const top=u=>Math.max(.025,(.982-.104*u*u)*.78489);
+ const z0=top(x),z1=top(x+.25);
+ bridgeBands.push(new T.Box3(
+  new V(x,-.947,Math.min(z0,z1)-.24),
+  new V(x+.25,.947,Math.max(z0,z1)+.734)))
+}
+function onBridge(ray,hit){
+ if(hit&&land.geometry.userData.kind[hit.face.a]===3)return true;
+ for(const box of bridgeBands){
+  if(ray.intersectBox(box,bridgeHit)&&(!hit||bridgeHit.distanceTo(ray.origin)<=hit.distance+.015))return true
+ }
+ return false
+}
+function crossBridge(){
+ // Keep the intended bank on a repeat tap partway through a crossing.
+ const last=hero.path.at(-1);
+ const underway=last&&Math.abs(last[0])===3.875&&last[1]===0;
+ const side=underway?Math.sign(last[0]):Math.abs(hero.x)<3.09&&Math.abs(hero.y)<.4&&Math.abs(Math.sin(hero.heading))>.45
+    ?Math.sign(Math.sin(hero.heading)):hero.x<0?1:-1;
+ const target=side*3.875;
+ const route=pathTo(hero.x,hero.y,target,0,0);
+ if(!route.length)return;
+ stand();held.clear();hero.path=route;lastPick=route.at(-1);
+ if(follow)leave();
+ el('tip').style.opacity=0
+}
+
 const pickingRay=new T.Raycaster(),tapUV=new T.Vector2();
 function pointTo(rx,ry){
  const hit=pickingRay;hit.setFromCamera(tapUV.set(rx,ry),cam);
@@ -80566,6 +80601,7 @@ function pointTo(rx,ry){
  const pad=hit.intersectObjects(plots.filter(o=>o.visible),true)[0];
  if(pad&&pad.distance<(solid?.distance??Infinity))return deny();
  const ripple=()=>{resting.approach=null;const q=ray.intersectPlane(new T.Plane(new V(0,0,1),.75),new V());if(q)tap.value.set(q.x,q.y,clock.value);if(q)disturb(q,clock.value,clamp(.87+(performance.now()-downTime)*.00271,.86,2.27));hero.path=[];goal.visible=false;lastPick=null};
+ if(onBridge(ray,solid)){crossBridge();return}
  if(wildTouch(ray,solid))return;
  if(!solid||solid.point.z<-.729)return ripple();
  const p=solid.point,{x,y,z}=p;
@@ -80589,11 +80625,10 @@ function pointTo(rx,ry){
  if(layer===6)return z<-.56?ripple():deny();
  const flat=Math.abs(solid.face.normal.z)>.54;
  const decking=layer===4&&pier(x,y)&&z>.314&&z<.39;
- const bridge=layer===3&&Math.abs(y)<.351&&Math.abs(x)<3.1&&Math.abs(z-heightAt(x,y))<.094;
  const grass=layer===2&&z>=-.17&&z<.109;
  const sand=layer===5&&z>-.644&&z<.054&&y< -3.82;
  if(layer===7&&z>.11&&(lagoon.value||(haven.value&&stage.value===3))){touchLeaf(p,clamp(.59+(performance.now()-downTime)*.0027,.6,1.81));return}
- if(!flat||!(decking||bridge||grass||sand))return deny();
+ if(!flat||!(decking||grass||sand))return deny();
  const cell=at(x,y);
  if(!field[cell]||Math.abs(z-heightAt(gx(cell),gy(cell)))>.149)return deny();
  const route=pathTo(hero.x,hero.y,x,y,0);
@@ -81400,7 +81435,12 @@ boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · 
  if(!Mixer){button.hidden=panel.hidden=true;return}
  const read=key=>{try{return localStorage.getItem('island.music.'+key)}catch{return null}};
  const save=(key,value)=>{try{localStorage.setItem('island.music.'+key,value)}catch{}};
- let enabled=read('v1')!=='off',selected=Math.max(0,catalog.findIndex(s=>s.id===read('track')));
+ // The first release saved even its automatic default as a preference.
+ // Persist only deliberate choices going forward. Keep non-default legacy picks.
+ const previous=read('track');
+ const preferred=read('choice')||(previous!=='kite-day'&&previous)||'two-cups';
+ let enabled=read('v1')!=='off',selected=catalog.findIndex(s=>s.id===preferred);
+ if(selected<0)selected=catalog.findIndex(s=>s.id==='two-cups');
  let ctx,master,current,request,timer,failed=false;
  const buffers=new Map();
  for(const song of catalog)selector.add(new Option(song.title,song.id));
@@ -81458,7 +81498,7 @@ boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · 
     fade(current.bus.gain,0,.071);
     current.source.stop(ctx.currentTime+.43)
    }
-   current={song,source,bus};request=null;save('track',song.id);indicate()
+   current={song,source,bus};request=null;indicate()
   }catch{
    if(request!==pending)return;
    request=null;enabled=false;failed=true;quiet()
@@ -81482,7 +81522,7 @@ boot().catch(e=>{console.error(e);el('load').textContent='Could not start 3D · 
  }
  function select(i){
   selected=(i+catalog.length)%catalog.length;
-  enabled=true;save('v1','on');selector.blur();play()
+  enabled=true;save('v1','on');save('choice',catalog[selected].id);selector.blur();play()
  }
  selector.onchange=()=>select(selector.selectedIndex);
  el('nextSong').onclick=()=>select(selected+1);
