@@ -37,12 +37,12 @@ details small{display:block;margin-top:4px;letter-spacing:.09em}
 <main>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../?v=life16#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=life16">Play Lagoon ↗</a></div>
+ <div><a href="../?v=family17#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=family17">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg?v=life16" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg?v=life16" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=family17" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=family17" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
@@ -80,7 +80,7 @@ for(const [key,title] of Object.entries(views)){
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=life16';return next
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=family17';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
@@ -96,7 +96,7 @@ motion.ontoggle=()=>{
  if(!motion.open){reel.replaceChildren();return}
  const img=new Image();
  img.alt='Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.';
- img.src='motion/Island-breeze.webp?v=life16';reel.replaceChildren(img)
+ img.src='motion/Island-breeze.webp?v=family17';reel.replaceChildren(img)
 };
 const life=document.getElementById('life');
 life.ontoggle=()=>{
@@ -104,7 +104,7 @@ life.ontoggle=()=>{
  if(!life.open){reel.replaceChildren();return}
  const img=new Image();
  img.alt='Planting, laundry, sand play, catch and release, petting a dog and reading.';
- img.src='days/A-day-together.webp?v=life16';reel.replaceChildren(img)
+ img.src='days/A-day-together.webp?v=family17';reel.replaceChildren(img)
 };
 const requested=location.hash.slice(1);
 if(requested==='life'){life.open=true;life.scrollIntoView()}
