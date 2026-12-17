@@ -31,21 +31,27 @@ p{color:#48605e;margin:.8em 0}footer{padding-top:14px}
 details{margin:18px 0 8px;padding:14px 0;border-block:1px solid #d8d7c8}
 summary{font-weight:650;cursor:pointer;min-height:42px;line-height:42px}
 details img{position:static;display:block;width:min(100%,844px);height:auto;margin:14px auto;border-radius:12px;aspect-ratio:844/800}
+#life img{aspect-ratio:740/1112;width:min(100%,740px)}
 details small{display:block;margin-top:4px;letter-spacing:.09em}
 </style>
 <main>
 <header>
  <section><small>Island &nbsp; / &nbsp; Two homes</small><h1>Haven &amp; Lagoon</h1></section>
- <div><a href="../?v=brook15#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=brook15">Play Lagoon ↗</a></div>
+ <div><a href="../?v=life16#haven">Visit Haven</a><a class="primary" href="../lagoon/?v=life16">Play Lagoon ↗</a></div>
 </header>
 <nav aria-label="Viewpoint"></nav>
 <figure>
- <img id="lagoon" src="views/lagoon-seaside.jpg?v=brook15" alt="Lagoon by the sea">
- <img id="haven" src="views/haven-seaside.jpg?v=brook15" alt="Haven by the sea">
+ <img id="lagoon" src="views/lagoon-seaside.jpg?v=life16" alt="Lagoon by the sea">
+ <img id="haven" src="views/haven-seaside.jpg?v=life16" alt="Haven by the sea">
  <b>Haven</b><b>Lagoon</b><i aria-hidden="true"></i>
  <input type="range" min="0" max="100" value="41" aria-label="Haven share of the image">
 </figure>
 <p>Drag the divider to compare the same moment on the island. Open either island to see it move. Tap a resting gull, a butterfly or a starfish. Fireflies appear after dark. Tap a bench, chair, swing or hammock once to walk over and settle in. Use Swing or Rock for a push, and tap the ground to leave. Open Settings to choose a soundtrack. The music note toggles sound.</p>
+<details id="life">
+ <summary>A day together</summary>
+ <small>Watch the garden grow, bring in the laundry and build a castle. Look for the bobber, the little dog and a story on the grass. The growth interval is shortened for this preview.</small>
+ <div id="dayReel"></div>
+</details>
 <details id="motion">
  <summary>Watch the island move</summary>
  <small>Gulls and crabs · Starfish and river fish · Butterflies and fireflies</small>
@@ -54,9 +60,9 @@ details small{display:block;margin-top:4px;letter-spacing:.09em}
 <footer><small>Two families &nbsp; / &nbsp; One island</small><a href="../study/">Haven lighting study</a></footer>
 </main>
 <script>
-const views={seaside:'Seaside',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',meadow:'Meadow',shore:'Shell bay',hammock:'Hammock',gulls:'Gulls',crabs:'Crabs',flags:'Rooftop',wash:'Clothesline',stars:'Starfish',butterflies:'Butterflies',mouth:'River mouth',fireflies:'Fireflies',night:'Night'};
+const views={seaside:'Seaside',garden:'Garden',fishing:'Fishing pier',story:'Story time',island:'Vista',bridge:'Bridge',player:'Player',falls:'Waterfall',pier:'Pier',west:'West home',east:'East home',koi:'Koi pool',arch:'Arch',timber:'Pier detail',grove:'Grove',bank:'Riverbank',porch:'Porch',table:'Supper',swing:'Swing seat',bench:'Bench',red:'Red door',blue:'Blue door',sandcastle:'Sandcastle',meadow:'Meadow',shore:'Shell bay',hammock:'Hammock',gulls:'Gulls',crabs:'Crabs',flags:'Rooftop',wash:'Clothesline',stars:'Starfish',butterflies:'Butterflies',mouth:'River mouth',fireflies:'Fireflies',night:'Night'};
 const nav=document.querySelector('nav'),figure=document.querySelector('figure');
-const destinations=new Map(Object.entries({bridge:'bridge',stars:'stars',butterflies:'butterflies',mouth:'mouth',fireflies:'fireflies',hammock:'hammock',gulls:'gulls',crabs:'crabs',flags:'flags',wash:'wash',meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
+const destinations=new Map(Object.entries({garden:'garden',fishing:'fishing',story:'story',bridge:'bridge',stars:'stars',butterflies:'butterflies',mouth:'mouth',fireflies:'fireflies',hammock:'hammock',gulls:'gulls',crabs:'crabs',flags:'flags',wash:'wash',meadow:'meadow',shore:'shore',player:'player',table:'table',swing:'swing',bench:'bench',red:'west',blue:'east',sandcastle:'sandpit',grove:'grove',bank:'bank',koi:'pool',porch:'porch',timber:'pier'}));
 const entries=Array.from(document.querySelectorAll('header a'),link=>[link,link.href]);
 function linkView(key){
  for(const [link,start] of entries){
@@ -74,7 +80,7 @@ for(const [key,title] of Object.entries(views)){
  button.onclick=async()=>{
   const id=++pending;
   const images=[...figure.querySelectorAll('img')].map(img=>{
-   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=brook15';return next
+   const next=new Image();next.id=img.id;next.alt=img.id+' · '+title;next.src='views/'+img.id+'-'+key+'.jpg?v=life16';return next
   });
   await Promise.all(images.map(im=>im.decode()));
   if(pending!==id)return;
@@ -90,9 +96,18 @@ motion.ontoggle=()=>{
  if(!motion.open){reel.replaceChildren();return}
  const img=new Image();
  img.alt='Gulls landing, crabs scuttling, a burrowing starfish, river fish, butterflies and fireflies.';
- img.src='motion/Island-breeze.webp?v=brook15';reel.replaceChildren(img)
+ img.src='motion/Island-breeze.webp?v=life16';reel.replaceChildren(img)
+};
+const life=document.getElementById('life');
+life.ontoggle=()=>{
+ const reel=document.getElementById('dayReel');
+ if(!life.open){reel.replaceChildren();return}
+ const img=new Image();
+ img.alt='Planting, laundry, sand play, catch and release, petting a dog and reading.';
+ img.src='days/A-day-together.webp?v=life16';reel.replaceChildren(img)
 };
 const requested=location.hash.slice(1);
+if(requested==='life'){life.open=true;life.scrollIntoView()}
 if(requested==='motion'){motion.open=true;motion.scrollIntoView()}
 if(Object.hasOwn(views,requested))nav.querySelector('[data-view="'+requested+'"]').click();
 figure.querySelector('input').oninput=e=>figure.style.setProperty('--cut',e.target.value+'%');
